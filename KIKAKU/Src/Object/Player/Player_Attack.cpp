@@ -53,7 +53,7 @@ void Player::UpdateAttack(void)
 
 	const bool pushAttack = attackBuffer_ > 0.0f;
 
-	// 追撃できる間に攻撃ボタン(ヒートアップ中は自動)で追撃する
+	// 追撃できる間に攻撃ボタンで追撃する
 	if (pursuitWindow_ > 0.0f &&
 		!pursuitPending_ &&
 		!kamehame_.IsActive() &&
@@ -356,7 +356,7 @@ bool Player::IsKamehame(void) const
 	return kamehame_.IsActive();
 }
 
-// 気溜め(T 長押し / パッドの△長押し)
+// 気溜め
 void Player::UpdateKiCharge(void)
 {
 	auto& ins = InputManager::GetInstance();

@@ -254,9 +254,11 @@ void Player::Draw(void)
 	}
 
 	// 本体
-	SetUseLighting(false);
-	MV1DrawModel(transform_.modelId);
+	const VECTOR oldLightDir = GetLightDirection();            // 今のライトの向きを控える
+	SetLightDirection(GetCameraFrontVector());                 // カメラの向きに合わせて照らす
 	SetUseLighting(true);
+	MV1DrawModel(transform_.modelId);
+	SetLightDirection(oldLightDir);                            // 元に戻す
 
 	DrawHeatAura();
 	DrawKiBlast();
@@ -273,7 +275,7 @@ float Player::GetHeatActivateElapsed(void) const
 	return cfg::HeatUp::ACTIVATE_TIME - heatActivate_;
 }
 
-// ヒートアップ発動の演出中で、まだ金色になる前(光がはじけ終わる前)か
+
 bool Player::IsBeforeGold(void) const
 {
 	return heatActivate_ > 0.0f &&
