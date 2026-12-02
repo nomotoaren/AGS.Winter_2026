@@ -9,11 +9,11 @@
 #include "../Player.h"
 #include "../definition/PlayerConfig.h"
 #include "../../Common/HudDraw.h"
+#include "../../Common/HudImage.h"
 #include "PlayerHud.h"
 
 using HudDraw::DrawStringRight;
 using HudDraw::HpLayerColor;
-using HudDraw::DrawLayeredHp;
 
 namespace
 {
@@ -126,6 +126,12 @@ namespace
 		float rate, unsigned int color, unsigned int frameColor, float frameThick)
 	{
 		rate = std::clamp(rate, 0.0f, 1.0f);
+
+		// 画像で描く(画像が無いときは、下のコード描画)
+		if (PlayerHudImage::DrawThinGauge(x, y, w, h, s, rate, color, false))
+		{
+			return;
+		}
 
 		// 影
 		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 170);
@@ -295,6 +301,8 @@ void PlayerHud::Update(const Player& player)
 
 	prevHp_ = hp;
 
+	UpdateCommandPage();
+
 	// コマンドのページ(L1/TAB=必殺技パレット、L2+R2=フォームチェンジ)
 	const bool tabHeld = InputManager::GetInstance().IsNew(KEY_INPUT_TAB);
 
@@ -377,19 +385,9 @@ void PlayerHud::Draw(const Player& player)
 	DrawStringRight((int)textRight, (int)(barY - 38.0f * s),
 		name_.c_str(), GetColor(255, 255, 255), fontName_);
 
-	// ---- HPバー ----
-	unsigned int frameColor = GetColor(165, 135, 70);
-	float frameThick = 2.0f * s;
-
-	if (flashTimer_ > 0.0f)
-	{
-		frameColor = GetColor(255, 90, 70);
-		frameThick = 3.5f * s;
-	}
-
-	// 重なる体力ゲージ(層ごとに色が違い、減った分は赤い)
-	const int layerNum = DrawLayeredHp(barX, barY, barW, barH, s,
-		hp, delayedHp_, maxHp, frameColor, frameThick);
+	// ---- HPバー(画像。重なる体力ゲージで、層ごとに色が違い、減った分は赤い) ----
+	const int layerNum = HudImage::DrawLayeredHp(barX, barY, barW, barH, s,
+		hp, delayedHp_, maxHp, flashTimer_ > 0.0f);
 
 	// 残りの層の数(「x4」)をバーの左に出す
 	if (layerNum > 0)
@@ -461,8 +459,6 @@ void PlayerHud::Draw(const Player& player)
 		DrawStringRight((int)textRight, (int)(kiY + kiH + 2.0f * s),
 			buf, GetColor(170, 225, 255), fontNum_);
 	}
-
-
 
 	// ---- テンションゲージ(アイコンの右側の三日月。満タン+気力MAXで長押しするとヒートアップ) ----
 	{
@@ -537,9 +533,28 @@ void PlayerHud::Draw(const Player& player)
 	DrawCircleAA(iconX, iconY - iconR * 0.28f, iconR * 0.72f, 48, GetColor(255, 255, 255), TRUE);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	DrawCircleAA(iconX, iconY, iconR, 48, GetColor(255, 200, 70), FALSE, 5.0f * s);
-	DrawCircleAA(iconX, iconY, iconR + 6.0f * s, 48,
-		flashTimer_ > 0.0f ? GetColor(255, 90, 70) : GetColor(225, 232, 245), FALSE, 2.0f * s);
+	// 飾り枠(画像。リングの外側が iconR + 6 になるように大きさをそろえる)
+	const int ring = PlayerHudImage::Load("hud_ring_player.png");
+
+	if (ring != -1)
+	{
+		const float half = (iconR + 6.0f * s) * (80.0f / 74.0f);
+
+		DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, ring, TRUE);
+
+		if (flashTimer_ > 0.0f)
+		{
+			SetDrawBlendMode(DX_BLENDMODE_ADD, 150);
+			DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, ring, TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+	}
+	else
+	{
+		DrawCircleAA(iconX, iconY, iconR, 48, GetColor(255, 200, 70), FALSE, 5.0f * s);
+		DrawCircleAA(iconX, iconY, iconR + 6.0f * s, 48,
+			flashTimer_ > 0.0f ? GetColor(255, 90, 70) : GetColor(225, 232, 245), FALSE, 2.0f * s);
+	}
 
 	// 変身中は頭の上に輪っか
 	if (isSuper)

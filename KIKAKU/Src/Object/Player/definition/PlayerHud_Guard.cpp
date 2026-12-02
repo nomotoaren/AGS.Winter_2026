@@ -51,6 +51,12 @@ void PlayerHud::DrawGuardGauge(const Player& player, float x, float y, float w, 
 	// ラベル(ゲージの上、右寄せ)
 	DrawStringRight((int)(x + w), (int)(y - 24.0f * s), label, labelColor, fontSmall_);
 
+	// 画像で描く(画像が無いときは、下のコード描画)
+	if (PlayerHudImage::DrawThinGauge(x, y, w, h, s, rate, color, isBreak))
+	{
+		return;
+	}
+
 	// 影
 	SetDrawBlendMode(DX_BLENDMODE_ALPHA, 170);
 	DrawBoxAA(x - 3.0f * s, y - 3.0f * s, x + w + 3.0f * s, y + h + 3.0f * s,

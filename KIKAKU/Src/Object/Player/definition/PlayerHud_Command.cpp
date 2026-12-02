@@ -1,6 +1,5 @@
-#include <cmath>
-#include <cstdio>
 #include <cstring>
+#include <string>
 #include <DxLib.h>
 #include "../Player.h"
 #include "PlayerConfig.h"
@@ -8,126 +7,125 @@
 #include "PlayerHud.h"
 
 using HudDraw::DrawStringRight;
+using PlayerHudImage::Load;
 
 namespace
 {
 	// 左下のコマンド一覧
 	constexpr float CMD_LEFT = 40.0f;
 	constexpr float CMD_BOTTOM = 40.0f;
-	constexpr float CMD_WIDTH = 380.0f;
-	constexpr float CMD_ROW_H = 32.0f;
-	constexpr float CMD_ROW_GAP = 4.0f;
-	constexpr float CMD_TITLE_H = 36.0f;
-	constexpr float CMD_KEY_MIN_W = 32.0f;
-	constexpr int CMD_MAX_ROWS = 8;
+	constexpr float CMD_WIDTH = 360.0f;		// 帯の見えている幅
+	constexpr float CMD_ROW_H = 30.0f;		// 帯の見えている高さ
+	constexpr float CMD_ROW_GAP = 12.0f;	// 帯と帯のあいだ(画像の光る余白ぶんを含む)
+	constexpr float CMD_HEADER_H = 28.0f;
+	constexpr float CMD_HEADER_GAP = 10.0f;
+	constexpr int CMD_ROWS = 4;				// 行数(枠の高さの基準)
 
-	// コマンド一覧に出すコントローラーのボタンの絵
-	enum class PadIcon
+	// コマンド一覧の帯
+	enum class RowKind
 	{
-		B,		// 右(赤)
-		A,		// 下(緑)
-		X,		// 左(青)
-		Y,		// 上(黄)
-		LB,
-		LT,
-		RT,
-		LS,		// 左スティックの押し込み
-		PLUS	// 「+」(同時押し)
+		NORMAL,		// 通常
+		ACTIVE,		// 実行中(光る)
+		DISABLED	// 今は使えない
 	};
 
-	bool IsFaceButton(PadIcon icon)
+	// 帯を描く(x,y,w,h = 見えている帯の大きさ。画像の光る余白ぶんは、中でふくらませる)
+	void DrawRow(RowKind kind, float x, float y, float w, float h)
 	{
-		return icon == PadIcon::B || icon == PadIcon::A ||
-			icon == PadIcon::X || icon == PadIcon::Y;
-	}
+		const char* file = "hud_cmd_row_normal.png";
+		unsigned int color = GetColor(34, 40, 90);
 
-	const char* PadIconText(PadIcon icon)
-	{
-		switch (icon)
+		if (kind == RowKind::ACTIVE)
 		{
-		case PadIcon::LB: return "LB";
-		case PadIcon::LT: return "LT";
-		case PadIcon::RT: return "RT";
-		case PadIcon::LS: return "LS";
-		default: return "";
+			file = "hud_cmd_row_active.png";
+			color = GetColor(250, 200, 60);
 		}
-	}
-
-	// ボタンの絵の横幅(h = 高さ)
-	float PadIconWidth(PadIcon icon, float h, float s, int font)
-	{
-		if (IsFaceButton(icon))
+		else if (kind == RowKind::DISABLED)
 		{
-			return h;
+			file = "hud_cmd_row_disabled.png";
+			color = GetColor(70, 72, 84);
 		}
 
-		if (icon == PadIcon::PLUS)
+		const int handle = Load(file);
+
+		// 画像が無いときは、四角い帯にする
+		if (handle == -1)
 		{
-			return 14.0f * s;
-		}
-
-		const char* text = PadIconText(icon);
-		return GetDrawStringWidthToHandle(text, (int)std::strlen(text), font) + 14.0f * s;
-	}
-
-	// ボタンの絵を描く(x = 左端、cy = 縦の中心)
-	void DrawPadIcon(PadIcon icon, float x, float cy, float h, float s, int font)
-	{
-		const float r = h * 0.5f;
-		const float cx = x + r;
-
-		if (IsFaceButton(icon))
-		{
-			unsigned int color = GetColor(255, 255, 255);
-			const char* letter = "";
-
-			switch (icon)
-			{
-			case PadIcon::B: color = GetColor(235, 70, 60);  letter = "B"; break;
-			case PadIcon::A: color = GetColor(90, 205, 95);  letter = "A"; break;
-			case PadIcon::X: color = GetColor(75, 140, 245); letter = "X"; break;
-			case PadIcon::Y: color = GetColor(250, 205, 50); letter = "Y"; break;
-			default: break;
-			}
-
-			DrawCircleAA(cx, cy, r, 28, GetColor(22, 24, 38), TRUE);
-			DrawCircleAA(cx, cy, r, 28, GetColor(190, 195, 210), FALSE, 1.5f * s);
-
-			// Xbox のボタンと同じ、色付きの文字
-			const int tw = GetDrawStringWidthToHandle(letter, 1, font);
-
-			DrawStringToHandle((int)(cx - tw * 0.5f), (int)(cy - 10.0f * s),
-				letter, color, font, GetColor(22, 24, 38));
-
+			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 200);
+			DrawBoxAA(x, y, x + w, y + h, color, TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 			return;
 		}
 
-		if (icon == PadIcon::PLUS)
+		// 画像(300x36)は、上下左右に6pxずつ余白(光る部分)がある。見えている帯(288x24)が w x h になるよう広げる
+		const float padX = w * (6.0f / 288.0f);
+		const float padY = h * (6.0f / 24.0f);
+		DrawExtendGraphF(x - padX, y - padY, x + w + padX, y + h + padY, handle, TRUE);
+	}
+
+	// 見出しの背景
+	void DrawHeader(float x, float y, float w, float h)
+	{
+		const int handle = Load("hud_cmd_header.png");
+
+		if (handle == -1)
 		{
-			const float g = 4.5f * s;
-			DrawLineAA(cx - g, cy, cx + g, cy, GetColor(255, 255, 255), 2.0f * s);
-			DrawLineAA(cx, cy - g, cx, cy + g, GetColor(255, 255, 255), 2.0f * s);
+			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 190);
+			DrawBoxAA(x, y, x + w, y + h, GetColor(12, 16, 30), TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 			return;
 		}
 
-		// LB / LT / RT / LS は丸い角のボタン + 文字
-		const float w = PadIconWidth(icon, h, s, font);
-		const float bh = h * 0.86f;
+		DrawExtendGraphF(x, y, x + w, y + h, handle, TRUE);
+	}
 
-		DrawRoundRectAA(x, cy - bh * 0.5f, x + w, cy + bh * 0.5f, bh * 0.4f, bh * 0.4f, 8,
-			GetColor(235, 238, 248), TRUE);
-		DrawRoundRectAA(x, cy - bh * 0.5f, x + w, cy + bh * 0.5f, bh * 0.4f, bh * 0.4f, 8,
-			GetColor(90, 95, 115), FALSE, 1.5f * s);
+	// ボタンの絵(例: "key_f" "pad_a" "pad_plus" "hold")。Data/Image/UI/icon_○○.png
+	// 高さ h にそろえた横幅を返す(画像が無いときは 0)
+	float IconWidth(const char* name, float h)
+	{
+		const int handle = Load((std::string("icon_") + name + ".png").c_str());
+		if (handle == -1)
+		{
+			return 0.0f;
+		}
 
-		const char* text = PadIconText(icon);
-		const int tw = GetDrawStringWidthToHandle(text, (int)std::strlen(text), font);
+		int gw = 0;
+		int gh = 0;
+		GetGraphSize(handle, &gw, &gh);
+		return h * (float)gw / (float)gh;
+	}
 
-		DrawStringToHandle((int)(x + (w - tw) * 0.5f), (int)(cy - 10.0f * s),
-			text, GetColor(25, 30, 50), font, GetColor(235, 238, 248));
+	// 絵を描いて、描いた横幅を返す(x = 左端、cy = 縦の中心)
+	float DrawIcon(const char* name, float x, float cy, float h)
+	{
+		const int handle = Load((std::string("icon_") + name + ".png").c_str());
+		if (handle == -1)
+		{
+			return 0.0f;
+		}
+
+		const float w = IconWidth(name, h);
+		DrawExtendGraphF(x, cy - h * 0.5f, x + w, cy + h * 0.5f, handle, TRUE);
+		return w;
 	}
 }
 
-// 左下のコマンド一覧
+// 使っている入力機器(最後に触った方の絵を出す)
+void PlayerHud::UpdateCommandPage(void)
+{
+	const int padState = (GetJoypadNum() > 0) ? GetJoypadInputState(DX_INPUT_PAD1) : 0;
+
+	if (padState != 0)
+	{
+		usePadIcons_ = true;
+	}
+	else if (CheckHitKeyAll(DX_CHECKINPUT_KEY) != 0)
+	{
+		usePadIcons_ = false;
+	}
+}
+
+// 左下のコマンド一覧(最低限の4つだけ。必殺技とフォームは、見出しの案内から押している間に切り替わる)
 void PlayerHud::DrawCommandPanel(const Player& player) const
 {
 	int sw = 0;
@@ -140,9 +138,9 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 
 	struct Command
 	{
-		const char* key;		// キーボードのキー
-		PadIcon icons[4];		// パッドのボタン(PLUS でつなぐ)
-		int iconCount;
+		const char* key;		// キーボードの絵の名前
+		const char* pad[4];		// パッドの絵の名前(pad_plus でつなぐ)
+		int padCount;
 		bool hold;				// 長押しか
 		const char* name;
 		bool enabled;			// 今使えるか
@@ -150,210 +148,185 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 	};
 
 	// 通常
-	const Command pageNormal[] =
+	const Command pageBasic[] =
 	{
-		{ "F",      { PadIcon::X },   1, false, "攻撃",     true, player.IsAttack() },
-		{ "U",      { PadIcon::B },   1, false, "気弾",     true, false },
-		{ "SPACE",  { PadIcon::LS },       1, false, "高速接近", true, false },
-		{ "J", { PadIcon::A },    1, false, "回避",     true, player.IsDodging() },
-		{ "T",      { PadIcon::Y }, 1, true,  "気溜め",   true, false },
-		{ "L",      { PadIcon::LT },       1, true,  "ガード",   true, player.IsGuard() },
-		{ "TAB",    { PadIcon::LB },       1, true,  "必殺技",   true, false },
-		{ "H",      { PadIcon::LT, PadIcon::PLUS, PadIcon::RT }, 3, true, "フォーム", true, false },
+		{ "key_f",     { "pad_x" },  1, false, "攻撃",     true, player.IsAttack() },
+		{ "key_u",     { "pad_b" },  1, false, "気弾",     true, false },
+		{ "key_space", { "pad_ls" }, 1, false, "高速接近", true, false },
+		{ "key_j",     { "pad_a" },  1, false, "回避",     true, player.IsDodging() },
 	};
 
-	// 必殺技パレット
+	// 必殺技パレット(TAB / LB を押している間)
 	const Command pageSpecial[] =
 	{
-		{ "R", { PadIcon::X }, 1, false, "かめはめ波",
+		{ "key_r", { "pad_x" }, 1, false, "かめはめ波",
 			ki >= Player::KAMEHAME_KI_COST, player.IsKamehame() },
-		{ "U", { PadIcon::B }, 1, false, "連続気弾",
+		{ "key_u", { "pad_b" }, 1, false, "連続気弾",
 			ki >= PlayerConfig::Barrage::KI_COST, player.IsBarrageActive() },
 	};
 
-	// フォームチェンジパレット
+	// フォームチェンジパレット(H / LT+RT を押している間)
 	const Command pageForm[] =
 	{
-		{ "G", { PadIcon::X }, 1, false,
+		{ "key_g", { "pad_x" }, 1, false,
 			isSuper ? "元に戻る" : "変身",
 			isSuper || ki >= PlayerConfig::Transform::KI_COST, player.IsTransforming() },
 	};
 
-	const Command* commands = pageNormal;
-	int count = (int)(sizeof(pageNormal) / sizeof(pageNormal[0]));
+	const Command* commands = pageBasic;
+	int count = (int)(sizeof(pageBasic) / sizeof(pageBasic[0]));
 	const char* title = "コマンド";
-	const char* hint = "";
 	unsigned int titleColor = GetColor(255, 255, 255);
+	const bool isPalette = (palette_ != 0);
 
 	if (palette_ == 2)
 	{
 		commands = pageForm;
 		count = (int)(sizeof(pageForm) / sizeof(pageForm[0]));
 		title = "フォームチェンジ";
-		hint = "押している間";
 		titleColor = GetColor(150, 225, 255);
 	}
 	else if (palette_ == 1)
 	{
 		commands = pageSpecial;
 		count = (int)(sizeof(pageSpecial) / sizeof(pageSpecial[0]));
-
 		title = "必殺技パレット";
-		hint = "押している間";
 		titleColor = GetColor(255, 235, 120);
 	}
 
 	const float rowH = CMD_ROW_H * s;
-	const float rowGap = CMD_ROW_GAP * s;
-	const float titleH = CMD_TITLE_H * s;
+	const float rowStep = (CMD_ROW_H + CMD_ROW_GAP) * s;
+	const float headerH = CMD_HEADER_H * s;
 	const float w = CMD_WIDTH * s;
-	const float h = titleH + (rowH + rowGap) * (float)CMD_MAX_ROWS;	// 高さはページによらず固定
+	const float h = headerH + CMD_HEADER_GAP * s + rowStep * (float)CMD_ROWS;	// 高さはパレットによらず固定
 	const float x = CMD_LEFT * s;
 	const float y = sh - CMD_BOTTOM * s - h;
 
 	// ---- 見出し ----
 	{
-		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 190);
-		DrawBoxAA(x, y, x + w, y + titleH - 4.0f * s, GetColor(12, 16, 30), TRUE);
-		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-		DrawBoxAA(x, y, x + 5.0f * s, y + titleH - 4.0f * s, GetColor(255, 205, 80), TRUE);
+		DrawHeader(x, y, w, headerH);
 
-		DrawStringToHandle((int)(x + 16.0f * s), (int)(y + 4.0f * s), title, titleColor, fontSmall_);
+		const int ty = (int)(y + headerH * 0.5f - 10.0f * s);
+		if (isPalette)
+		{
+			DrawStringToHandle((int)(x + 18.0f * s), ty, title, titleColor, fontSmall_);
+			DrawStringRight((int)(x + w - 12.0f * s), ty, "押している間",
+				GetColor(255, 210, 90), fontCmd_);
+		}
+		else
+		{
+			// 通常のときは、パレットを開くボタンの案内(「必殺技 [TAB]」「フォーム [H]」)
+			const float hy = y + headerH * 0.5f;
+			const float hIcon = headerH - 6.0f * s;
+			const float hGap = 4.0f * s;
+			float hx = x + 18.0f * s;
 
-		// 切り替えの案内(右寄せ)
-		DrawStringRight((int)(x + w - 12.0f * s), (int)(y + 6.0f * s), hint,
-			GetColor(255, 210, 90), fontCmd_);
+			auto hint = [&](const char* key, const char* const* pad, int padCount, const char* label)
+				{
+					if (!usePadIcons_)
+					{
+						hx += DrawIcon(key, hx, hy, hIcon);
+					}
+					else
+					{
+						for (int k = 0; k < padCount; k++)
+						{
+							if (k > 0) { hx += hGap; }
+							hx += DrawIcon(pad[k], hx, hy, hIcon);
+						}
+					}
+
+					hx += hGap * 2.0f;
+					DrawStringToHandle((int)hx, ty, label, GetColor(255, 235, 150), fontCmd_);
+					hx += GetDrawStringWidthToHandle(label, (int)std::strlen(label), fontCmd_) + 18.0f * s;
+				};
+
+			const char* const specialPad[] = { "pad_lb" };
+			const char* const formPad[] = { "pad_lt", "pad_plus", "pad_rt" };
+
+			hint("key_tab", specialPad, 1, "必殺技");
+			hint("key_h", formPad, 3, "フォーム");
+		}
 	}
 
-	// ---- 列をそろえる(キーボードのキー / パッドのボタン / 名前の位置を全行で同じにする) ----
-	const float keyH = rowH - 8.0f * s;
-	const float iconH = keyH - 4.0f * s;
-	const float iconGap = 3.0f * s;
-	const float iconPadX = 8.0f * s;
+	// ---- 列をそろえる(ボタン表示 / 名前の位置を全行で同じにする) ----
+	const float iconH = rowH - 4.0f * s;
+	const float gap = 4.0f * s;
 
-	auto calcPadW = [&](const Command& c) -> float
+	// 1行ぶんの、ボタンの絵の横幅(長押しの札は含めない)
+	auto calcInputW = [&](const Command& c) -> float
 		{
+			if (!usePadIcons_)
+			{
+				return IconWidth(c.key, iconH);
+			}
+
 			float inner = 0.0f;
 
-			for (int k = 0; k < c.iconCount; k++)
+			for (int k = 0; k < c.padCount; k++)
 			{
-				inner += PadIconWidth(c.icons[k], iconH, s, fontCmd_);
-				if (k > 0) { inner += iconGap; }
+				inner += IconWidth(c.pad[k], iconH);
+				if (k > 0) { inner += gap; }
 			}
 
-			if (c.hold)
-			{
-				inner += iconGap + (float)GetDrawStringWidthToHandle("長押し", (int)std::strlen("長押し"), fontCmd_);
-			}
-
-			return inner + iconPadX * 2.0f;
+			return inner;
 		};
 
-	float maxPadW = 0.0f;
+	const float holdW = IconWidth("hold", iconH);
+
+	float maxInputW = 0.0f;
 	for (int i = 0; i < count; i++)
 	{
-		const float pw = calcPadW(commands[i]);
-		if (pw > maxPadW) { maxPadW = pw; }
+		const float iw = calcInputW(commands[i]) + (commands[i].hold ? gap + holdW : 0.0f);
+		if (iw > maxInputW) { maxInputW = iw; }
 	}
 
-	// 一番長いキー名(LSHIFT)の幅にそろえる
-	const float keyColW = GetDrawStringWidthToHandle("LSHIFT", (int)std::strlen("LSHIFT"), fontCmd_) + 16.0f * s;
-	const float padStartX = x + 12.0f * s + keyColW + 6.0f * s;
-	const float nameX = padStartX + maxPadW + 14.0f * s;
+	const float inputX = x + 20.0f * s;
+	const float nameX = inputX + maxInputW + 16.0f * s;
 
 	// ---- 各行 ----
 	for (int i = 0; i < count; i++)
 	{
 		const Command& cmd = commands[i];
 
-		const float ry = y + titleH + (rowH + rowGap) * (float)i;
+		const float ry = y + headerH + CMD_HEADER_GAP * s + rowStep * (float)i + 2.0f * s;
 
-		// 帯の色(通常=濃いオレンジ / 実行中=明るい黄 / 使えない=灰色)
-		int r = 215;
-		int g = 110;
-		int b = 25;
+		RowKind kind = RowKind::NORMAL;
 
 		if (cmd.active)
 		{
-			r = 250; g = 200; b = 60;
+			kind = RowKind::ACTIVE;
 		}
 		else if (!cmd.enabled)
 		{
-			r = 85; g = 88; b = 98;
+			kind = RowKind::DISABLED;
 		}
 
-		// 右へいくほど少し透明になる帯(左は濃くして読みやすく)
-		for (int k = 0; k < 24; k++)
-		{
-			const float t0 = (float)k / 24.0f;
-			const float t1 = (float)(k + 1) / 24.0f;
+		DrawRow(kind, x, ry, w, rowH);
 
-			SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(235.0f * (1.0f - t0 * 0.6f)));
-			DrawBoxAA(x + w * t0, ry, x + w * t1, ry + rowH, GetColor(r, g, b), TRUE);
+		const float cy = ry + rowH * 0.5f;
+		float ix = inputX;
+
+		if (!usePadIcons_)
+		{
+			ix += DrawIcon(cmd.key, ix, cy, iconH);
 		}
-
-		// 上下の金色の線
-		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 220);
-		DrawLineAA(x, ry, x + w * 0.95f, ry, GetColor(255, 228, 140), 1.5f * s);
-		DrawLineAA(x, ry + rowH, x + w * 0.95f, ry + rowH, GetColor(255, 228, 140), 1.5f * s);
-		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-
-		float cursor = x + 12.0f * s;
-		const float ky = ry + 4.0f * s;
-		const float cy = ky + keyH * 0.5f;
-
-		// キーボードのキー(丸い角の枠)
+		else
 		{
-			const int kw = GetDrawStringWidthToHandle(cmd.key, (int)std::strlen(cmd.key), fontCmd_);
-
-			// (Windows.h の max マクロと衝突するので std::max は使わない)
-			const float keyMin = CMD_KEY_MIN_W * s;
-			const float keyText = kw + 16.0f * s;
-			const float keyW = (keyText > keyMin) ? keyText : keyMin;
-
-			DrawRoundRectAA(cursor, ky, cursor + keyW, ky + keyH, keyH * 0.5f, keyH * 0.5f, 10,
-				GetColor(245, 246, 250), TRUE);
-			DrawRoundRectAA(cursor, ky, cursor + keyW, ky + keyH, keyH * 0.5f, keyH * 0.5f, 10,
-				GetColor(90, 95, 115), FALSE, 1.5f * s);
-
-			// キーの文字は縁を白地と同じ色にして、濃い文字だけが見えるようにする
-			DrawStringToHandle((int)(cursor + (keyW - kw) * 0.5f), (int)(cy - 10.0f * s),
-				cmd.key, GetColor(25, 30, 50), fontCmd_, GetColor(245, 246, 250));
-
-		}
-
-		cursor = padStartX;
-
-		// コントローラーのボタンの絵(暗い丸い枠の中に並べる)
-		{
-			const float padW = calcPadW(cmd);
-
-			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 215);
-			DrawRoundRectAA(cursor, ky, cursor + padW, ky + keyH, keyH * 0.5f, keyH * 0.5f, 10,
-				GetColor(14, 18, 32), TRUE);
-			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-			DrawRoundRectAA(cursor, ky, cursor + padW, ky + keyH, keyH * 0.5f, keyH * 0.5f, 10,
-				GetColor(255, 228, 140), FALSE, 1.5f * s);
-
-			float ix = cursor + iconPadX;
-
-			for (int k = 0; k < cmd.iconCount; k++)
+			for (int k = 0; k < cmd.padCount; k++)
 			{
-				if (k > 0) { ix += iconGap; }
-
-				DrawPadIcon(cmd.icons[k], ix, cy, iconH, s, fontCmd_);
-				ix += PadIconWidth(cmd.icons[k], iconH, s, fontCmd_);
-			}
-
-			if (cmd.hold)
-			{
-				DrawStringToHandle((int)(ix + iconGap), (int)(cy - 10.0f * s),
-					"長押し", GetColor(255, 235, 150), fontCmd_);
+				if (k > 0) { ix += gap; }
+				ix += DrawIcon(cmd.pad[k], ix, cy, iconH);
 			}
 		}
 
-		// 名前
-		DrawStringToHandle((int)nameX, (int)(cy - 10.0f * s),
-			cmd.name, GetColor(255, 255, 255), fontCmd_);
+		if (cmd.hold)
+		{
+			DrawIcon("hold", ix + gap, cy, iconH);
+		}
+
+		// 名前(使えないときは暗くする)
+		DrawStringToHandle((int)nameX, (int)(cy - 10.0f * s), cmd.name,
+			cmd.enabled ? GetColor(255, 255, 255) : GetColor(170, 172, 182), fontCmd_);
 	}
 }

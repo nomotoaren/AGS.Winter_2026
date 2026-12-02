@@ -1,9 +1,94 @@
 #pragma once
+#include <map>
 #include <string>
 #include <vector>
 #include <DxLib.h>
 
 class Player;
+
+// HUDの画像を読む道具(この HUD の中だけで使う)
+//   画像は Data/Image/UI/ に置く。見つからないときは -1 を返すので、呼ぶ側でコード描画に切り替える
+namespace PlayerHudImage
+{
+	inline constexpr const char* DIR = "Data/Image/UI/";
+
+	// 読み込み(読み込み済みなら、そのまま返す。消えていたら、読み直す)
+	inline int Load(const char* file)
+	{
+		static std::map<std::string, int> cache;
+
+		int& handle = cache.emplace(file, -1).first->second;
+		int w = 0;
+		int h = 0;
+
+		if (handle == -1 || GetGraphSize(handle, &w, &h) == -1)
+		{
+			handle = LoadGraph((std::string(DIR) + file).c_str());
+		}
+
+		return handle;
+	}
+
+	// 右端をそろえて、frac(0~1)の幅だけ描く。color で色を付ける(白い画像に色を掛ける)
+	inline void DrawFill(int handle, float x, float y, float w, float h, float frac, unsigned int color)
+	{
+		int iw = 0;
+		int ih = 0;
+		GetGraphSize(handle, &iw, &ih);
+
+		const int cut = (int)(iw * frac);
+		if (frac <= 0.0f || cut <= 0)
+		{
+			return;
+		}
+
+		int r = 255;
+		int g = 255;
+		int b = 255;
+		GetColor2(color, &r, &g, &b);
+
+		SetDrawBright(r, g, b);
+		DrawRectExtendGraphF(x + w * (1.0f - frac), y, x + w, y + h, iw - cut, 0, cut, ih, handle, TRUE);
+		SetDrawBright(255, 255, 255);
+	}
+
+	// 細いゲージ(気 / ガード)。右から左へ減る。画像が無ければ false を返す
+	inline bool DrawThinGauge(float x, float y, float w, float h, float s,
+		float rate, unsigned int color, bool flash)
+	{
+		const int back = Load("hud_thin_back.png");
+		const int fill = Load("hud_thin_fill.png");
+		const int gloss = Load("hud_thin_gloss.png");
+		const int frame = Load("hud_thin_frame.png");
+
+		if (back == -1 || fill == -1 || gloss == -1 || frame == -1)
+		{
+			return false;
+		}
+
+		DrawExtendGraphF(x, y, x + w, y + h, back, TRUE);
+
+		if (rate > 0.0f)
+		{
+			DrawFill(fill, x, y, w, h, rate, color);
+			DrawFill(gloss, x, y, w, h, rate, GetColor(255, 255, 255));
+		}
+
+		// 枠はゲージより少し大きく描く(画像の中の窓がゲージに重なる)
+		const float padX = 10.0f * s;
+		const float padY = 4.0f * s;
+		DrawExtendGraphF(x - padX, y - padY, x + w + padX, y + h + padY, frame, TRUE);
+
+		if (flash)
+		{
+			SetDrawBlendMode(DX_BLENDMODE_ADD, 150);
+			DrawExtendGraphF(x - padX, y - padY, x + w + padX, y + h + padY, frame, TRUE);
+			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+
+		return true;
+	}
+}
 
 // プレイヤーのHUD(ドラゴンボール カカロット風)
 //   右下 : 名前 / HP / 気 / アイコン
@@ -52,6 +137,7 @@ private:
 	void DrawBattleHints(const Player& player) const;	// 追撃の案内・相殺勝負のゲージ
 	void DrawGuardGauge(const Player& player, float x, float y, float w, float h, float s) const;
 	void DrawDamagePopups(void) const;
+	void UpdateCommandPage(void);		// コマンド一覧の入力機器
 
 
 	// 作ったフォントを消す
@@ -79,7 +165,9 @@ private:
 	float comboHold_;	// コンボが終わったあと表示を残す時間
 	float comboPop_;	// コンボが増えた瞬間の演出
 
-	int palette_;		// コマンド一覧のページ
+	int palette_;		// コマンド一覧のパレット(0=通常 1=必殺技 2=フォーム)
+
+	bool usePadIcons_ = false;		// true=パッドの絵 / false=キーの絵
 
 	std::vector<DamagePopup> popups_;
 };
