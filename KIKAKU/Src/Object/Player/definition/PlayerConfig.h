@@ -3,13 +3,14 @@
 // プレイヤーの調整用の数値（PlayerConfig::機能名::定数名 で参照する）
 namespace PlayerConfig
 {
-	// 変身（溜めモーションを1回流し、途中でモデルを差し替える）
+	// 変身（変身アニメ Transform.mv1 を1回流し、途中でモデルを差し替える）
+	//   Transform.mv1: 腕を胸の前でクロスして気を溜める → 27F 両腕を広げ始めて光る → 32F 変身 → 構え → 90F 終わり
 	namespace Transform
 	{
-		inline constexpr float ANIM_SPEED = 40.0f;			// InitAnimation の値と合わせる
-		inline constexpr float ANIM_END_STEP = 70.0f;
-		inline constexpr float SWAP_STEP = 45.0f;			// モデルを差し替えるフレーム
-		inline constexpr float BURST_STEP = 8.0f;			// 光を出すフレーム
+		inline constexpr float ANIM_SPEED = 30.0f;			// Transform.mv1 は 30fps で作ってある
+		inline constexpr float ANIM_END_STEP = 90.0f;
+		inline constexpr float SWAP_STEP = 32.0f;			// モデルを差し替えるフレーム(腕を広げきったところ)
+		inline constexpr float BURST_STEP = 27.0f;			// 光を出すフレーム(腕を広げ始めるところ)
 		inline constexpr float MAX_TIME = 5.0f;			// 保険のタイムアウト(秒)
 		inline constexpr float KI_COST = 30.0f;
 	}
@@ -120,7 +121,7 @@ namespace PlayerConfig
 	namespace Charge
 	{
 		inline constexpr float END_MAX_TIME = 1.5f;		// 保険のタイムアウト(秒)
-		inline constexpr float VISUAL_YAW_DEG = -65.0f;
+		inline constexpr float VISUAL_YAW_DEG = 0.0f;
 		inline constexpr float ANIM_LOOP_START = 40.0f;
 		inline constexpr float ANIM_LOOP_END = 45.0f;
 		inline constexpr float ANIM_LOOP_SPEED = 5.0f;
@@ -182,8 +183,13 @@ namespace PlayerConfig
 		inline constexpr float CHARGE_TIME = 3.0f;
 		inline constexpr float FINISH_MIN_SCALE = 0.6;
 		inline constexpr float HOLD_DECIDE_TIME = 0.08f;
-		inline constexpr float THROW_MAX_TIME = 1.0f;
+		inline constexpr float THROW_MAX_TIME = 1.6f;		// 保険。気弾アニメ(42フレーム / 30fps = 1.4秒)が腕を下ろし終わるまで待つ
 		inline constexpr float MIN_CHARGE_TIME = 0.35f;
+
+		// 気弾アニメ(KiBlast.mv1, 30fps / 42フレーム)
+		inline constexpr float ANIM_SPEED = 30.0f;			// InitAnimation の値。30 で作ったとおりの速さ
+		inline constexpr float ANIM_FIRE_STEP = 6.0f;		// 腕が伸びきるフレーム(連打はここから再生し直す)
+		inline constexpr float CHAIN_QUEUE_DELAY = 0.05f;	// 1発目の前に押された分を、撃ってから何秒後に出すか
 	}
 
 	// 回避ステップ

@@ -534,6 +534,10 @@ void Player::UpdateKiBlast(void)
 		(ins.IsNew(KEY_INPUT_U) && !ins.IsNew(KEY_INPUT_TAB)) ||
 		PadInput::IsKiBlastHold();
 
+	const bool kiTrg =
+		(ins.IsTrgDown(KEY_INPUT_U) && !ins.IsNew(KEY_INPUT_TAB)) ||
+		PadInput::IsKiBlastTrg();
+
 	// 気弾を撃ち始める
 	if (!isKiBlast_ &&
 		!attack_.IsAttack() &&
@@ -547,9 +551,23 @@ void Player::UpdateKiBlast(void)
 		isKiBlastShot_ = false;
 		kiBlastTimer_ = 0.0f;
 		kiAnimStarted_ = false;
+		kiChainQueued_ = false;
 		kiPendingRate_ = -1.0f;
 
 		animationController_->Play((int)ANIM_TYPE::KI_BLAST, false);
+	}
+	// 連打: 気弾のモーション中にもう一度押した
+	//   アニメを最初に戻さず、腕が伸びきったフレームから再生し直す(腕は上げたまま)
+	else if (isKiBlast_ && !barrage_.IsActive() && !isKiHold_ && kiTrg)
+	{
+		if (kiAnimStarted_ && isKiBlastShot_)
+		{
+			ChainKiBlast();			// 撃った後 → すぐ次を撃つ
+		}
+		else
+		{
+			kiChainQueued_ = true;	// まだ1発目を撃っていない → 撃ったら続けて出す
+		}
 	}
 
 	// 気弾のモーション中
@@ -572,9 +590,9 @@ void Player::UpdateKiBlast(void)
 				}
 				else
 				{
+					// 押した時に再生を始めたアニメを、そのまま続ける
+					//   (ここで再生し直すと、腕がもう一度最初から動いてしまう)
 					kiAnimStarted_ = true;
-					kiBlastTimer_ = 0.0f;
-					animationController_->Play((int)ANIM_TYPE::KI_BLAST, false);
 				}
 			}
 
@@ -583,6 +601,13 @@ void Player::UpdateKiBlast(void)
 			{
 				ShotKiBlast(kiPendingRate_);
 				kiPendingRate_ = -1.0f;
+			}
+
+			// 1発目の前に押されていた分
+			if (kiChainQueued_ && isKiBlastShot_ &&
+				kiBlastTimer_ >= Constants::KiBlastShotTime + cfg::KiShot::CHAIN_QUEUE_DELAY)
+			{
+				ChainKiBlast();
 			}
 
 			// モーションの終わり
@@ -594,6 +619,7 @@ void Player::UpdateKiBlast(void)
 				isKiBlast_ = false;
 				isKiBlastShot_ = false;
 				kiAnimStarted_ = false;
+				kiChainQueued_ = false;
 				kiBlastTimer_ = 0.0f;
 
 				if (!IsMoveKeyDown(ins))
@@ -657,7 +683,7 @@ void Player::UpdateBarrage(void)
 	ctx.targetPos = attackTargetPos_;
 
 	float x = PadInput::RStickX();
-	float y = PadInput::RStickY();	
+	float y = PadInput::RStickY();
 
 	if (ins.IsNew(KEY_INPUT_RIGHT)) { x += 1.0f; }
 	if (ins.IsNew(KEY_INPUT_LEFT)) { x -= 1.0f; }
@@ -693,6 +719,22 @@ void Player::UpdateBarrage(void)
 			animationController_->Play((int)ANIM_TYPE::IDLE);
 		}
 	}
+}
+
+// 連打の2発目以降
+//   アニメを付け直さず、腕が伸びきったフレーム(ANIM_FIRE_STEP)から再生し直して、すぐ撃つ
+void Player::ChainKiBlast(void)
+{
+	kiChainQueued_ = false;
+
+	// isForce = true: 同じ気弾アニメでも、指定したフレームから再生し直す
+	animationController_->Play((int)ANIM_TYPE::KI_BLAST, false,
+		cfg::KiShot::ANIM_FIRE_STEP, -1.0f, false, true);
+
+	// 撃ったところから時間を数え直す(終わりの判定もここから)
+	kiBlastTimer_ = Constants::KiBlastShotTime;
+
+	ShotKiBlast(-1.0f);
 }
 
 // 気弾を撃つ

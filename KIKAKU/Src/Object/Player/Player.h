@@ -121,6 +121,7 @@ public:
 		GUARD_BREAK,
 		GUARD_BURST,
 		BARRAGE,
+		TRANSFORM,		// スーパーサイヤ人への変身(元に戻るときも同じ)
 	};
 
 	struct BoostAfterImage
@@ -467,6 +468,7 @@ private:
 	void UpdateKiBlast(void);
 	void UpdateBarrage(void);
 	void ShotKiBlast(float chargeRate = -1.0f);
+	void ChainKiBlast(void);				// 連打の2発目以降(腕を上げたまま撃つ)
 	void BeginKiHold(void);
 	void UpdateKiHold(bool held);
 	void EndKiHold(void);
@@ -582,6 +584,7 @@ private:
 	float kiBlastChainTimer_ = 0.0f;
 	bool isKiHold_ = false;
 	bool kiAnimStarted_ = false;
+	bool kiChainQueued_ = false;	// 1発目を撃つ前に、もう一度押された(撃ったらすぐ次を出す)
 	float kiPendingRate_ = -1.0f;
 	float KiHoldTime_ = 0.0f;
 	std::vector<std::unique_ptr<PlayerFinishBlast>> finishBlasts_;

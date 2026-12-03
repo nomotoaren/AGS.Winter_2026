@@ -185,10 +185,11 @@ void Player::InitAnimation(const std::string& animDir)
 	add(ANIM_TYPE::ATTACK08, "Attack08.mv1", 65.0f);
 
 	// 気弾・かめはめ波・気溜め
-	add(ANIM_TYPE::KI_BLAST, "KiBlast.mv1", 60.0f);
+	add(ANIM_TYPE::KI_BLAST, "KiBlast.mv1", cfg::KiShot::ANIM_SPEED);
 	add(ANIM_TYPE::KAMEHAME, "Special.mv1", 40.0f);
 	add(ANIM_TYPE::BARRAGE, "Special2.mv1", 40.0f);
 	add(ANIM_TYPE::CHARGE, "pawer.mv1", 40.0f);
+	add(ANIM_TYPE::TRANSFORM, "Transform.mv1", cfg::Transform::ANIM_SPEED);
 
 	// ダメージ・ガード
 	add(ANIM_TYPE::DAMAGE, "Damege.mv1", 60.0f);
@@ -269,9 +270,9 @@ void Player::UpdateTransform(void)
 
 			movePow_ = AsoUtility::VECTOR_ZERO;
 
-			// 溜めモーションを1回だけ流す
+			// 変身アニメを1回だけ流す
 			animationController_->ClearEndLoop();
-			animationController_->Play((int)ANIM_TYPE::CHARGE, false,
+			animationController_->Play((int)ANIM_TYPE::TRANSFORM, false,
 				0.0f, cfg::Transform::ANIM_END_STEP, false, true);
 
 			formChange_.Start(next == FORM::SUPER, transform_.pos);
@@ -293,9 +294,9 @@ void Player::UpdateTransform(void)
 	{
 		ApplyForm(nextForm_);
 
-		// 差し替えたモデルで、溜めモーションの続きを流す
+		// 差し替えたモデルで、変身アニメの続きを流す
 		animationController_->ClearEndLoop();
-		animationController_->Play((int)ANIM_TYPE::CHARGE, false,
+		animationController_->Play((int)ANIM_TYPE::TRANSFORM, false,
 			result.step, cfg::Transform::ANIM_END_STEP, false, true);
 
 		// 変身するときだけ画面を揺らす

@@ -137,6 +137,10 @@ void AnimationController::Play(int type, bool isLoop,
 		const int animIdx = FindMainAnimIndex(playAnim_.model);
 		playAnim_.attachNo = MV1AttachAnim(modelId_, animIdx, playAnim_.model);
 
+		// 開始フレームの姿勢をすぐ反映する
+		//   (付けた直後は 0 フレーム目の姿勢なので、Update() の前に手の位置などを取ると、ずれてしまう)
+		MV1SetAttachAnimTime(modelId_, playAnim_.attachNo, playAnim_.step);
+
 		// アニメーション総時間の取得
 		if (endStep > 0.0f)
 		{

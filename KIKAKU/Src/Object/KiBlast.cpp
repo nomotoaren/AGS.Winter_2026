@@ -126,6 +126,10 @@ void KiBlast::Update(void)
 	}
 }
 
+// 光の玉として描く
+//   ライティングを切る → 影がつかず黒っぽくならない
+//   加算ブレンド      → 光って見える
+//   Zバッファに書かない → 外側の光が後ろの物を四角く消さない
 void KiBlast::Draw(void)const
 {
 	if (isDead_)
@@ -133,14 +137,25 @@ void KiBlast::Draw(void)const
 		return;
 	}
 
-	DrawSphere3D(
-		pos_,
-		12.0f,
-		16,
-		GetColor(80, 180, 255),
-		GetColor(255, 255, 255),
-		true
-	);
+	SetUseLighting(FALSE);
+	SetWriteZBuffer3D(FALSE);
+
+	// 外側のぼんやりした光
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 90);
+	DrawSphere3D(pos_, RADIUS * GLOW_SCALE, 16, GetColor(60, 140, 255), GetColor(0, 0, 0), TRUE);
+
+	// 真ん中の光
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 220);
+	DrawSphere3D(pos_, RADIUS, 16, GetColor(110, 200, 255), GetColor(0, 0, 0), TRUE);
+
+	// いちばん明るい芯
+	SetDrawBlendMode(DX_BLENDMODE_ADD, 255);
+	DrawSphere3D(pos_, RADIUS * 0.55f, 12, GetColor(230, 250, 255), GetColor(0, 0, 0), TRUE);
+
+	// 元に戻す
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	SetWriteZBuffer3D(TRUE);
+	SetUseLighting(TRUE);
 }
 
 bool KiBlast::IsDead(void) const
@@ -156,4 +171,111 @@ VECTOR KiBlast::GetPos(void) const
 void KiBlast::Hit(void)
 {
 	isDead_ = true;
+}
+
+// ---------------------------------------------------------------------------
+// 発射位置
+// ---------------------------------------------------------------------------
+int KiBlast::FindRightHandFrame(int modelHandle)
+{
+	int frame = MV1SearchFrame(modelHandle, "mixamorig:RightHand");
+	if (frame < 0)
+	{
+		// 変換で ':' が別の文字になっている場合の予備
+		frame = MV1SearchFrame(modelHandle, "mixamorig_RightHand");
+	}
+	return frame;
+}
+
+VECTOR KiBlast::GetMuzzlePos(int modelHandle, const VECTOR& dir, float forward)
+{
+	const int frame = FindRightHandFrame(modelHandle);
+	if (frame < 0)
+	{
+		return MV1GetPosition(modelHandle);
+	}
+
+	const VECTOR hand = MV1GetFramePosition(modelHandle, frame);
+
+	if (VSize(dir) < 0.001f)
+	{
+		return hand;
+	}
+
+	return VAdd(hand, VScale(VNorm(dir), forward));
+}
+
+VECTOR KiBlast::GetAimDir(int modelHandle, const VECTOR& targetPos, bool hasTarget, const VECTOR& fallbackDir)
+{
+	if (hasTarget)
+	{
+		const int frame = FindRightHandFrame(modelHandle);
+		const VECTOR from = (frame >= 0) ? MV1GetFramePosition(modelHandle, frame) : MV1GetPosition(modelHandle);
+		const VECTOR to = VSub(targetPos, from);
+		if (VSize(to) > 0.001f)
+		{
+			return VNorm(to);
+		}
+	}
+
+	if (VSize(fallbackDir) > 0.001f)
+	{
+		return VNorm(fallbackDir);
+	}
+	return VGet(0.0f, 0.0f, 1.0f);
+}
+// ---------------------------------------------------------------------------
+// 撃つアニメの連打処理
+// ---------------------------------------------------------------------------
+float KiBlast::OnShotPressed(bool isPlaying, float animTime, bool& queued, float& sinceLastPress, bool& fire)
+{
+	sinceLastPress = 0.0f;
+	fire = false;
+
+	// 1発目: 最初から再生 (腕が伸びきった時に OnShotUpdate が fire を返す)
+	if (!isPlaying)
+	{
+		queued = false;
+		return 0.0f;
+	}
+
+	// 2発目以降: 最初に戻さず、腕が伸びきった所(ANIM_FIRE)に戻す
+	//   → 腕は上げたまま、反動の動きだけ繰り返す
+	if (animTime >= ANIM_FIRE)
+	{
+		fire = true;
+		return ANIM_FIRE;
+	}
+
+	// 腕を上げている途中 → 予約しておき、1発目の直後に撃つ
+	queued = true;
+	return animTime;
+}
+
+float KiBlast::OnShotUpdate(float prevTime, float animTime, float deltaTime, bool& queued, float& sinceLastPress, bool& fire)
+{
+	fire = false;
+	sinceLastPress += deltaTime;
+
+	// 腕が伸びきった瞬間 (1発目)
+	if (prevTime < ANIM_FIRE && animTime >= ANIM_FIRE)
+	{
+		fire = true;
+	}
+
+	// 予約分: 1発目の少し後に撃つ
+	if (queued && animTime >= ANIM_FIRE + 1.0f)
+	{
+		queued = false;
+		fire = true;
+		return ANIM_FIRE;
+	}
+
+	// 連打中は、腕を伸ばしたままの区間をループして腕を下ろさない
+	if (animTime >= ANIM_LOOP_END && sinceLastPress < KEEP_SEC)
+	{
+		return ANIM_LOOP_BEGIN + fmodf(animTime - ANIM_LOOP_END, ANIM_LOOP_END - ANIM_LOOP_BEGIN);
+	}
+
+	return animTime;
 }

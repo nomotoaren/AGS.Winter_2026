@@ -15,8 +15,8 @@ namespace
 	constexpr float CMD_LEFT = 40.0f;
 	constexpr float CMD_BOTTOM = 40.0f;
 	constexpr float CMD_WIDTH = 360.0f;		// 帯の見えている幅
-	constexpr float CMD_ROW_H = 30.0f;		// 帯の見えている高さ
-	constexpr float CMD_ROW_GAP = 12.0f;	// 帯と帯のあいだ(画像の光る余白ぶんを含む)
+	constexpr float CMD_ROW_H = 38.0f;		// 帯の見えている高さ
+	constexpr float CMD_ROW_GAP = 14.0f;	// 帯と帯のあいだ(画像の光る余白ぶんを含む)
 	constexpr float CMD_HEADER_H = 28.0f;
 	constexpr float CMD_HEADER_GAP = 10.0f;
 	constexpr int CMD_ROWS = 4;				// 行数(枠の高さの基準)
@@ -108,6 +108,13 @@ namespace
 		DrawExtendGraphF(x, cy - h * 0.5f, x + w, cy + h * 0.5f, handle, TRUE);
 		return w;
 	}
+
+	// 文字を縦の中心 cy にそろえて描く
+	void DrawTextCenter(float x, float cy, const char* text, unsigned int color, int font, float s, float nudge = 0.0f)
+	{
+		const float size = (float)GetFontSizeToHandle(font);
+		DrawStringToHandle((int)x, (int)(cy - size * 0.5f + nudge * s), text, color, font);
+	}
 }
 
 // 使っている入力機器(最後に触った方の絵を出す)
@@ -183,14 +190,14 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 	{
 		commands = pageForm;
 		count = (int)(sizeof(pageForm) / sizeof(pageForm[0]));
-		title = "フォームチェンジ";
+		title = "フォーム";
 		titleColor = GetColor(150, 225, 255);
 	}
 	else if (palette_ == 1)
 	{
 		commands = pageSpecial;
 		count = (int)(sizeof(pageSpecial) / sizeof(pageSpecial[0]));
-		title = "必殺技パレット";
+		title = "必殺技";
 		titleColor = GetColor(255, 235, 120);
 	}
 
@@ -209,7 +216,7 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 		const int ty = (int)(y + headerH * 0.5f - 10.0f * s);
 		if (isPalette)
 		{
-			DrawStringToHandle((int)(x + 18.0f * s), ty, title, titleColor, fontSmall_);
+			DrawTextCenter(x + 18.0f * s, y + headerH * 0.5f, title, titleColor, fontSmall_, s);
 			DrawStringRight((int)(x + w - 12.0f * s), ty, "押している間",
 				GetColor(255, 210, 90), fontCmd_);
 		}
@@ -237,7 +244,7 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 					}
 
 					hx += hGap * 2.0f;
-					DrawStringToHandle((int)hx, ty, label, GetColor(255, 235, 150), fontCmd_);
+					DrawTextCenter(hx, hy, label, GetColor(255, 235, 150), fontCmd_, s);
 					hx += GetDrawStringWidthToHandle(label, (int)std::strlen(label), fontCmd_) + 18.0f * s;
 				};
 
@@ -325,8 +332,7 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 			DrawIcon("hold", ix + gap, cy, iconH);
 		}
 
-		// 名前(使えないときは暗くする)
-		DrawStringToHandle((int)nameX, (int)(cy - 10.0f * s), cmd.name,
-			cmd.enabled ? GetColor(255, 255, 255) : GetColor(170, 172, 182), fontCmd_);
+		DrawTextCenter(nameX, cy, cmd.name,
+			cmd.enabled ? GetColor(255, 255, 255) : GetColor(170, 172, 182), fontCmd_, s);			
 	}
 }
