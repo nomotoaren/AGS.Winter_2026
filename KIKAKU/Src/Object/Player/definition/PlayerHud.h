@@ -13,19 +13,27 @@ namespace PlayerHudImage
 	inline constexpr const char* DIR = "Data/Image/UI/";
 
 	// 読み込み(読み込み済みなら、そのまま返す。消えていたら、読み直す)
+	//   読めなかったファイルは、もう試さない(毎フレーム読みにいくと、ログが出続けて重くなる)
 	inline int Load(const char* file)
 	{
+		// 値が -1 のもの = 一度読んで、読めなかった。map に無いもの = まだ試していない
 		static std::map<std::string, int> cache;
 
-		int& handle = cache.emplace(file, -1).first->second;
-		int w = 0;
-		int h = 0;
+		const auto it = cache.find(file);
 
-		if (handle == -1 || GetGraphSize(handle, &w, &h) == -1)
+		if (it != cache.end())
 		{
-			handle = LoadGraph((std::string(DIR) + file).c_str());
+			int w = 0;
+			int h = 0;
+
+			if (it->second == -1 || GetGraphSize(it->second, &w, &h) != -1)
+			{
+				return it->second;
+			}
 		}
 
+		const int handle = LoadGraph((std::string(DIR) + file).c_str());
+		cache[file] = handle;
 		return handle;
 	}
 

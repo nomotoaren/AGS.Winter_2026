@@ -43,6 +43,7 @@ namespace PlayerConfig
 	{
 		inline constexpr float LUNGE_TIME = 0.35f;			// 飛び込める最大時間(秒)
 		inline constexpr float FOLLOW_MAX_DISTANCE = 350.0f;	// コンボ中に吸い付く距離
+		inline constexpr float FOLLOW_MAX_HEIGHT = 120.0f;	// これ以上高さが離れたら吸い付かない
 
 		inline constexpr float DISTANCE = 90.0f;			// 攻撃するときの敵との水平距離
 		inline constexpr float FOLLOW_RATE = 0.25f;		// 1フレームで縮める割合
@@ -195,13 +196,19 @@ namespace PlayerConfig
 	// 回避ステップ
 	namespace Step
 	{
-		inline constexpr float SPEED_START = 18.0f;		// 1フレームの移動量
-		inline constexpr float SPEED_END = 4.0f;
-		inline constexpr float DURATION = 0.22f;			// 無敵時間(秒)
+		inline constexpr float SPEED_START = 30.0f;
+		inline constexpr float SPEED_END = 2.0f;
+		inline constexpr float DURATION = 0.20f;      
 		inline constexpr float CHAIN_TIME = 0.18f;			// 次のステップを出せるまで(秒)
-		inline constexpr float LEAN = 0.5f;				// rad
+		inline constexpr float LEAN = 0.15f;			// rad (回避アニメで体を大きく倒すので 0.5 → 0.15。元に戻すなら 0.5)
 		inline constexpr float LEAN_SMOOTH = 22.0f;
 		inline constexpr float AFTER_IMAGE_INTERVAL = 0.014f;	// 秒
+
+		// 回避アニメ (DodgeLeft/Right/Forward/Back.mv1, 30fps / 14フレーム)
+		//   40 で再生すると、ブレーキ(9F)までが 0.22秒 = DURATION とほぼ同じになる
+		inline constexpr float DODGE_ANIM_SPEED = 40.0f;
+		inline constexpr float DODGE_CHAIN_STEP = 1.0f;		// 同じ向きで連続したときは初動(1F)からやり直す
+		inline constexpr bool DODGE_SWAP_LR = false;		// 左右が逆に見えたら true にする
 	}
 
 	// ジャスト回避

@@ -191,6 +191,12 @@ void Player::InitAnimation(const std::string& animDir)
 	add(ANIM_TYPE::CHARGE, "pawer.mv1", 40.0f);
 	add(ANIM_TYPE::TRANSFORM, "Transform.mv1", cfg::Transform::ANIM_SPEED);
 
+	// 回避(4方向)
+	add(ANIM_TYPE::DODGE_LEFT, "DodgeLeft.mv1", cfg::Step::DODGE_ANIM_SPEED);
+	add(ANIM_TYPE::DODGE_RIGHT, "DodgeRight.mv1", cfg::Step::DODGE_ANIM_SPEED);
+	add(ANIM_TYPE::DODGE_FORWARD, "DodgeForward.mv1", cfg::Step::DODGE_ANIM_SPEED);
+	add(ANIM_TYPE::DODGE_BACK, "DodgeBack.mv1", cfg::Step::DODGE_ANIM_SPEED);
+
 	// ダメージ・ガード
 	add(ANIM_TYPE::DAMAGE, "Damege.mv1", 60.0f);
 	add(ANIM_TYPE::GUARD, "Block.mv1", 80.0f);
@@ -208,7 +214,6 @@ void Player::InitFrames(void)
 	rightHandFrame_ = MV1SearchFrame(transform_.modelId, "mixamorig:RightHand");
 	barrage_.SetModel(transform_.modelId);
 
-	InitLegFrames();
 }
 
 // 形態を切り替える(モデル、アニメ、フレームを作り直す)
@@ -373,9 +378,6 @@ void Player::Update(void)
 
 	CancelRootMotion();
 
-	// 浮遊中の脚のポーズ
-	UpdateLegPose();
-
 	UpdateAfterImages();
 }
 
@@ -386,6 +388,90 @@ void Player::PushOut(const VECTOR& offset)
 
 	// 見た目の位置も合わせる
 	ApplyVisualTransform(transform_.quaRot);
+}
+
+// 回避の向きに合わせて 4方向の回避アニメを再生する
+//   新しいステップが始まったフレームだけ Play する(連続ステップも拾う)。
+//   回避が終わったら、いつもどおり移動・待機のアニメへ(AnimationController のクロスフェードでつながる)
+void Player::UpdateDodgeAnim(void)
+{
+	if (!isDodge_)
+	{
+		dodgeAnimActive_ = false;
+		dodgeAnimPrevTimer_ = dodgeTimer_;
+		dodgeAnimPrevDir_ = dodgeDir_;
+		return;
+	}
+
+	// 新しいステップか?
+	//   ・回避していなかった → 回避になった
+	//   ・回避のまま dodgeTimer_ が巻き戻った/向きが変わった(連続ステップ)
+	bool newStep = !dodgeAnimActive_;
+	if (!newStep)
+	{
+		if (fabsf(dodgeTimer_ - dodgeAnimPrevTimer_) > 0.1f)
+		{
+			newStep = true;
+		}
+		if (VSize(VSub(dodgeDir_, dodgeAnimPrevDir_)) > 0.3f)
+		{
+			newStep = true;
+		}
+	}
+	dodgeAnimPrevTimer_ = dodgeTimer_;
+	dodgeAnimPrevDir_ = dodgeDir_;
+
+	if (!newStep)
+	{
+		return;
+	}
+
+	const ANIM_TYPE type = SelectDodgeAnim();
+
+	// 同じ向きの回避が続くときは、構え(0F)に一瞬戻らないよう初動から再生し直す
+	const bool same = (animationController_->GetPlayType() == (int)type);
+	const float start = same ? cfg::Step::DODGE_CHAIN_STEP : 0.0f;
+
+	animationController_->ClearEndLoop();
+	animationController_->Play((int)type, false, start, -1.0f, false, true);
+
+	dodgeAnimActive_ = true;
+}
+
+Player::ANIM_TYPE Player::SelectDodgeAnim(void) const
+{
+	// キャラの正面と右(水平)
+	VECTOR fwd = playerRotY_.GetForward();
+	fwd.y = 0.0f;
+	if (VSize(fwd) < 0.0001f)
+	{
+		fwd = VGet(0.0f, 0.0f, 1.0f);
+	}
+	fwd = VNorm(fwd);
+	const VECTOR right = VNorm(VCross(VGet(0.0f, 1.0f, 0.0f), fwd));
+
+	VECTOR dir = dodgeDir_;
+	dir.y = 0.0f;
+	if (VSize(dir) < 0.0001f)
+	{
+		return ANIM_TYPE::DODGE_BACK;		// 向きが無いときは後ろへ下がる
+	}
+	dir = VNorm(dir);
+
+	const float side = VDot(dir, right);	// +: 右へ
+	const float front = VDot(dir, fwd);		// +: 前へ
+
+	if (fabsf(side) >= fabsf(front))
+	{
+		bool toRight = (side > 0.0f);
+		if (cfg::Step::DODGE_SWAP_LR)
+		{
+			toRight = !toRight;
+		}
+		return toRight ? ANIM_TYPE::DODGE_RIGHT : ANIM_TYPE::DODGE_LEFT;
+	}
+
+	return (front > 0.0f) ? ANIM_TYPE::DODGE_FORWARD : ANIM_TYPE::DODGE_BACK;
 }
 
 void Player::UpdateKnockBack(void)
@@ -433,8 +519,7 @@ bool Player::UpdateDamage(void)
 	UpdateFloatLean();
 	ApplyVisualTransform(damageRot_);
 	animationController_->Update();
-	// ダメージ中はポーズを外していく
-	UpdateLegPose();
+
 	return true;
 }
 
@@ -520,6 +605,7 @@ void Player::UpdatePlay(void)
 	UpdateKamehame();
 	UpdateBoostChase();
 	UpdateDodge();
+	UpdateDodgeAnim();
 
 	if (!boostChase_.IsActive() && !isDodge_)
 	{

@@ -23,30 +23,6 @@
 namespace cfg = PlayerConfig;
 using namespace PlayerInternal;
 
-// 脚のポーズの部品を準備する(ボーンを探し、PlayerConfig の角度を渡す)
-void Player::InitLegFrames(void)
-{
-	namespace lp = cfg::LegPose;
-
-	FloatLegPose::Params p;
-	p.blendSpeed = lp::BLEND_SPEED;
-	p.lThigh = lp::L_THIGH;
-	p.lKnee = lp::L_KNEE;
-	p.lOpen = lp::L_OPEN;
-	p.rThigh = lp::R_THIGH;
-	p.rKnee = lp::R_KNEE;
-	p.rOpen = lp::R_OPEN;
-	p.foot = lp::FOOT;
-	p.sideSpread = lp::SIDE_SPREAD;
-	p.sway = lp::SWAY;
-	p.forwardSign = lp::FORWARD_SIGN;
-	p.sideSign = lp::SIDE_SIGN;
-	p.openSign = lp::OPEN_SIGN;
-
-	legPose_.SetParams(p);
-	legPose_.Init(transform_.modelId);
-}
-
 void Player::UpdateAfterImages(void)
 {
 	// 攻撃の残像
@@ -163,27 +139,6 @@ void Player::CancelRootMotion(void)
 	}
 
 	legPose_.CancelRootMotion(isMoveAnim);
-}
-
-// 浮遊移動中の脚のポーズ(ポーズの計算は FloatLegPose)
-//   ここでは「ポーズにするか」と「横移動の量」だけを決めて渡す
-void Player::UpdateLegPose(void)
-{
-	namespace lp = cfg::LegPose;
-
-	// 動いているか
-	const bool moving =
-		VSize(ToHorizontal(movePow_)) > Constants::Epsilon ||
-		fabsf(movePow_.y) > Constants::Epsilon;
-
-	const bool wantPose = IsFloatSelfMove() && (moving || lp::IN_IDLE);
-
-	// 横移動の量(脚を進行方向と逆へ流す)
-	const VECTOR forward = GetForward();
-	const VECTOR right = VGet(forward.z, 0.0f, -forward.x);
-	const float side = VDot(movePow_, right) / SPEED_RUN;
-
-	legPose_.Update(scnMng_.GetDeltaTime(), wantPose, side, floatBobTime_);
 }
 
 // 見た目の向き・位置を transform_ に反映する

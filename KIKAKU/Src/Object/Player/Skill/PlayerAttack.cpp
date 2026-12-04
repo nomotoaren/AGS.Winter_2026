@@ -251,6 +251,12 @@ void PlayerAttack::CalcFollow(const Context& ctx, ComboResult& result) const
 		return;
 	}
 
+	// ã‚Ö“¦‚°‚½“G‚É‚Í‹z‚¢•t‚©‚È‚¢
+	if (std::fabs(toTarget.y) > cfg::Attack::FOLLOW_MAX_HEIGHT)
+	{
+		return;
+	}
+
 	VECTOR enemyDir = ToHorizontal(toTarget);
 
 	if (VSize(enemyDir) <= EPSILON)

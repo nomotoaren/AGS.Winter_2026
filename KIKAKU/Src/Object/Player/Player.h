@@ -122,6 +122,10 @@ public:
 		GUARD_BURST,
 		BARRAGE,
 		TRANSFORM,		// スーパーサイヤ人への変身(元に戻るときも同じ)
+		DODGE_LEFT,		// 回避: キャラの左へ
+		DODGE_RIGHT,	// 回避: キャラの右へ
+		DODGE_FORWARD,	// 回避: 前へ
+		DODGE_BACK,		// 回避: 後ろへ
 	};
 
 	struct BoostAfterImage
@@ -491,6 +495,8 @@ private:
 	// 回避
 	void UpdateDodge(void);
 	void StartStep(void);				// ステップを始める(向き・アニメ)
+	void UpdateDodgeAnim(void);			// 回避の向きに合わせて 4方向の回避アニメを再生する
+	ANIM_TYPE SelectDodgeAnim(void) const;	// dodgeDir_ をキャラの向きから見て、一番近い回避アニメを選ぶ
 	void UpdateGuard(void);
 
 	// テンション・ヒートアップ・追撃・フィニッシュ気弾
@@ -543,6 +549,9 @@ private:
 	bool isDodge_;
 	float dodgeTimer_;
 	VECTOR dodgeDir_;
+	bool dodgeAnimActive_ = false;		// 回避アニメを再生中か(新しいステップの始まりを見つけるのに使う)
+	float dodgeAnimPrevTimer_ = 0.0f;	// 前のフレームの dodgeTimer_ (巻き戻ったら連続ステップ)
+	VECTOR dodgeAnimPrevDir_ = { 0.0f, 0.0f, 0.0f };	// 前のフレームの dodgeDir_
 
 	// 浮遊の見た目
 	float floatPitch_ = 0.0f;		// 前後の傾き

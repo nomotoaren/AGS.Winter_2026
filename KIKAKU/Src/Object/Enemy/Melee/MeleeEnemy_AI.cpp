@@ -38,8 +38,7 @@ void MeleeEnemy::UpdateCounterAndKi(float deltaTime, bool isStunned)
 		enemyKi_ = kEnemyKiMax;
 	}
 
-	// (デバッグモードでAIを止めている間は、反撃も大技も自動では出さない)
-	if (isStunned || isDead_ || clashLock_ || isKamehameHit_ || IsDoingSpecial() || debugAIPaused_)
+	if (isStunned || isDead_ || clashLock_ || isKamehameHit_ || IsDoingSpecial())
 	{
 		return;
 	}
@@ -169,7 +168,7 @@ void MeleeEnemy::StartBarrage(void)
 	barrageShotTimer_ = 0.0f;
 	barrageBigPhase_ = false;
 	barrageBigTimer_ = 0.0f;
-	bigBangShotsLeft_ = kBigBangCount;
+	bigBangShotsLeft_ = enraged ? kBigBangCountEnraged : kBigBangCount;
 	bigBangShotTimer_ = 0.0f;
 }
 
@@ -210,8 +209,7 @@ void MeleeEnemy::UpdateAIWait(const AIContext& ctx)
 	animationController_->Play((int)ANIM_TYPE::IDLE);
 
 	// 隙の間(aiTimer_ がマイナス)は動かない。それ以外は、プレイヤーの周りをゆっくり漂う
-	// (デバッグモードでAIを止めている間は、その場で止まる)
-	if (aiTimer_ >= 0.0f && !debugAIPaused_)
+	if (aiTimer_ >= 0.0f)
 	{
 		float radius = ctx.distance;
 
@@ -223,7 +221,7 @@ void MeleeEnemy::UpdateAIWait(const AIContext& ctx)
 	}
 
 	// 吹き飛ばした直後なら、追撃に入る
-	if (pendingChase_ && aiTimer_ >= kChaseStartDelay && !debugAIPaused_)
+	if (pendingChase_ && aiTimer_ >= kChaseStartDelay)
 	{
 		StartChase();
 		return;
@@ -242,12 +240,6 @@ void MeleeEnemy::UpdateAIWait(const AIContext& ctx)
 //   HPが半分以下になると、気弾と突進を多く使う
 void MeleeEnemy::DecideAction(const AIContext& ctx)
 {
-	// デバッグモード: 自動では行動を選ばない
-	if (debugAIPaused_)
-	{
-		return;
-	}
-
 	const bool enraged = (hp_ * 2 <= maxHp_);
 
 	const bool canAttack = (attackCoolTimer_ <= 0.0f);
@@ -264,23 +256,16 @@ void MeleeEnemy::DecideAction(const AIContext& ctx)
 		grabCoolTimer_ <= 0.0f &&
 		ctx.distance < kGuardWatchRange + 100.0f;
 
-	// 近距離では、半分の確率でそのまま格闘に入る(離れ続けて技ばかり撃たない)
-	if (ctx.distance < kNearDistance && canAttack && GetRand(99) < 50)
-	{
-		SetAIState(AI_STATE::ATTACK);
-		return;
-	}
-
 	int weights[ACT_MAX] = {};
 
 	if (ctx.distance < kNearDistance)
 	{
 		// 近くでずっと殴り続けない: 横移動や気弾を混ぜ、離れて間合いを取り直す
-		weights[ACT_ATTACK] = canAttack ? 2 : 0;
+		weights[ACT_ATTACK] = canAttack ? 1 : 0;
 		weights[ACT_SIDE] = 3;
-		weights[ACT_KI] = canKi ? 2 : 0;
+		weights[ACT_KI] = canKi ? 3 : 0;
 		// 近距離でも、構えて溜めてからの強い攻撃(突進)を出す
-		weights[ACT_RUSH] = canRush ? (enraged ? 5 : 4) : 0;
+		weights[ACT_RUSH] = canRush ? (enraged ? 3 : 2) : 0;
 		weights[ACT_BIG] = canBig ? (enraged ? 2 : 1) : 0;
 		weights[ACT_SLAM] = canSlam ? 1 : 0;
 	}
@@ -289,7 +274,7 @@ void MeleeEnemy::DecideAction(const AIContext& ctx)
 		weights[ACT_KI] = canKi ? (enraged ? 5 : 3) : 0;
 		weights[ACT_RUSH] = canRush ? (enraged ? 5 : 3) : 0;
 		weights[ACT_SIDE] = 2;
-		weights[ACT_BOOST] = 3;
+		weights[ACT_BOOST] = 1;
 		weights[ACT_BIG] = canBig ? (enraged ? 4 : 2) : 0;
 		weights[ACT_BEAM] = canBeam ? (enraged ? 3 : 2) : 0;
 		weights[ACT_BARRAGE] = canBarrage ? (enraged ? 4 : 3) : 0;
@@ -298,7 +283,7 @@ void MeleeEnemy::DecideAction(const AIContext& ctx)
 	else
 	{
 		// 遠いときは詰めてくるのを優先(遠くから攻撃だけで粘らせない)
-		weights[ACT_BOOST] = 12;
+		weights[ACT_BOOST] = 6;
 		weights[ACT_KI] = canKi ? (enraged ? 3 : 2) : 0;
 		weights[ACT_BIG] = canBig ? (enraged ? 2 : 1) : 0;
 		weights[ACT_BEAM] = canBeam ? (enraged ? 2 : 1) : 0;
@@ -321,10 +306,10 @@ void MeleeEnemy::DecideAction(const AIContext& ctx)
 	StartAction(pick);
 }
 
-// 行動を始める(DecideAction とデバッグモードから呼ぶ)
-void MeleeEnemy::StartAction(int pick)
+// 行動を始める(DecideAction とデバッグモードから)
+void MeleeEnemy::StartAction(int action)
 {
-	switch (pick)
+	switch (action)
 	{
 	case ACT_ATTACK:
 		// 間合いを取り直さず、そのまま殴りに行く

@@ -52,6 +52,24 @@ namespace
 
 		return dup;
 	}
+
+	// ---- アニメの切り替えを なめらかにつなぐ (クロスフェード) ----
+	//   切り替えた瞬間に前のアニメを外すと、ポーズが1フレームで飛んでカクッとなる。
+	//   前のアニメをしばらく付けたままにして、BLEND_TIME 秒かけて新しいアニメへ重みを移す。
+	//   (ヘッダを変えずに済むよう、コントローラごとの状態はここで持つ)
+	constexpr float BLEND_TIME = 0.18f;
+
+	struct BlendState
+	{
+		int prevAttachNo = -1;	// フェードアウト中の前のアニメ
+		float time = 0.0f;		// 経過時間
+	};
+
+	std::map<const AnimationController*, BlendState>& BlendStates(void)
+	{
+		static std::map<const AnimationController*, BlendState> states;
+		return states;
+	}
 }
 
 AnimationController::AnimationController(int modelId)
@@ -74,6 +92,17 @@ AnimationController::~AnimationController(void)
 	if (playType_ != -1 && playAnim_.attachNo >= 0)
 	{
 		MV1DetachAnim(modelId_, playAnim_.attachNo);
+	}
+
+	// フェードアウト中の前のアニメも外す
+	auto it = BlendStates().find(this);
+	if (it != BlendStates().end())
+	{
+		if (it->second.prevAttachNo >= 0)
+		{
+			MV1DetachAnim(modelId_, it->second.prevAttachNo);
+		}
+		BlendStates().erase(it);
 	}
 
 	for (const auto& anim : animations_)
@@ -120,10 +149,32 @@ void AnimationController::Play(int type, bool isLoop,
 
 	if (playType_ != type || isForce) {
 
+		BlendState& blend = BlendStates()[this];
+
+		// まだフェードアウト中の古いアニメが残っていたら外す
+		if (blend.prevAttachNo >= 0)
+		{
+			MV1DetachAnim(modelId_, blend.prevAttachNo);
+			blend.prevAttachNo = -1;
+		}
+
+		// 同じアニメを頭から再生し直すとき (気弾の連射など) は、つながず すぐ切り替える
+		const bool doBlend = (playType_ != -1 && playType_ != type);
+
 		if (playType_ != -1)
 		{
-			// モデルからアニメーションを外す
-			playAnim_.attachNo = MV1DetachAnim(modelId_, playAnim_.attachNo);
+			if (doBlend)
+			{
+				// 前のアニメは外さずに残して、Update() でだんだん薄くする
+				blend.prevAttachNo = playAnim_.attachNo;
+				blend.time = 0.0f;
+				MV1SetAttachAnimBlendRate(modelId_, blend.prevAttachNo, 1.0f);
+			}
+			else
+			{
+				// モデルからアニメーションを外す
+				playAnim_.attachNo = MV1DetachAnim(modelId_, playAnim_.attachNo);
+			}
 		}
 
 		// アニメーション種別を変更
@@ -140,6 +191,9 @@ void AnimationController::Play(int type, bool isLoop,
 		// 開始フレームの姿勢をすぐ反映する
 		//   (付けた直後は 0 フレーム目の姿勢なので、Update() の前に手の位置などを取ると、ずれてしまう)
 		MV1SetAttachAnimTime(modelId_, playAnim_.attachNo, playAnim_.step);
+
+		// つなぐときは新しいアニメの重み 0 から始める
+		MV1SetAttachAnimBlendRate(modelId_, playAnim_.attachNo, doBlend ? 0.0f : 1.0f);
 
 		// アニメーション総時間の取得
 		if (endStep > 0.0f)
@@ -243,6 +297,29 @@ void AnimationController::Update(void)
 
 	// アニメーション設定
 	MV1SetAttachAnimTime(modelId_, playAnim_.attachNo, playAnim_.step);
+
+	// 切り替え直後: 前のアニメから新しいアニメへ重みを移す
+	auto it = BlendStates().find(this);
+	if (it != BlendStates().end() && it->second.prevAttachNo >= 0)
+	{
+		BlendState& blend = it->second;
+		blend.time += deltaTime;
+
+		float t = blend.time / BLEND_TIME;
+		if (t > 1.0f) t = 1.0f;
+		const float rate = t * t * (3.0f - 2.0f * t);	// 出だしと終わりをゆっくり
+
+		MV1SetAttachAnimBlendRate(modelId_, playAnim_.attachNo, rate);
+		MV1SetAttachAnimBlendRate(modelId_, blend.prevAttachNo, 1.0f - rate);
+
+		if (t >= 1.0f)
+		{
+			// つなぎ終わったら前のアニメを外す
+			MV1DetachAnim(modelId_, blend.prevAttachNo);
+			blend.prevAttachNo = -1;
+			MV1SetAttachAnimBlendRate(modelId_, playAnim_.attachNo, 1.0f);
+		}
+	}
 
 }
 
