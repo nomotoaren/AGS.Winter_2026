@@ -186,6 +186,15 @@ PlayerAttack::ComboResult PlayerAttack::UpdateCombo(const Context& ctx, float pl
 
 	CalcFollow(ctx, result);
 
+	// 保険: アニメが上書きされるなどで終わりが来なくても、時間で必ず終わらせる
+	//   (終わらないと、敵への吸い付きが続いて動けなくなる)
+	if (attackTimer_ >= cfg::Attack::STEP_MAX_TIME)
+	{
+		result.hasFollow = false;
+		result.finish = true;
+		return result;
+	}
+
 	const bool wantNext = nextRequested_ && combo_ < cfg::Attack::MAX_COMBO;
 
 	// 今の段のヒット判定が終わるまでは、次の段へ進まない

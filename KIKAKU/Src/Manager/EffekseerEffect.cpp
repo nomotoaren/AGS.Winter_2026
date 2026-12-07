@@ -145,7 +145,7 @@ void EffekseerEffect::Init(void)
     }
 
     chargeEffectId_ = LoadEffekseerEffect(
-        (Application::PATH_EFFECT + "MagicTornade.efkefc").c_str()
+        (Application::PATH_EFFECT + "KiCharge.efkefc").c_str()
     );
 
     if (chargeEffectId_ == -1)
@@ -175,7 +175,7 @@ void EffekseerEffect::Init(void)
 
     // 変身の爆発エフェクト
     transformEffectId_ = LoadEffekseerEffect(
-        (Application::PATH_EFFECT + "bakuhatu.efkefc").c_str()
+        (Application::PATH_EFFECT + "Henshin.efkefc").c_str()
     );
 
     if (transformEffectId_ == -1)
@@ -202,6 +202,16 @@ void EffekseerEffect::Init(void)
             MB_OK
         );
     }
+
+    // 変身中の体のまわりのエフェクト(読めなくても、出ないだけで動く)
+    bodySparkEffectId_ = LoadEffekseerEffect(
+        (Application::PATH_EFFECT + "BodySpark.efkefc").c_str()
+    );
+
+    // 高速移動・高速接近のエフェクト(読めなくても、出ないだけで動く)
+    boostMoveEffectId_ = LoadEffekseerEffect(
+        (Application::PATH_EFFECT + "BoostMove.efkefc").c_str()
+    );
 }
 
 void EffekseerEffect::Update(void)
@@ -240,6 +250,8 @@ void EffekseerEffect::StopAll(void)
     playChargeEffectHandle_ = -1;
     playTransformEffectHandle_ = -1;
     playKamehameEffectHandle_ = -1;
+    playBodySparkHandle_ = -1;
+    playBoostMoveHandle_ = -1;
 }
 
 void EffekseerEffect::Release(void)
@@ -729,4 +741,79 @@ void EffekseerEffect::StopKamehameEffect(void)
 
     StopEffekseer3DEffect(playKamehameEffectHandle_);
     playKamehameEffectHandle_ = -1;
+}
+
+//------------------------------------------------------------
+// 変身中の体のまわりのエフェクト
+//------------------------------------------------------------
+void EffekseerEffect::UpdateBodySpark(const VECTOR& pos, bool active, float scale)
+{
+    if (bodySparkEffectId_ == -1)
+    {
+        return;
+    }
+
+    if (!active)
+    {
+        if (playBodySparkHandle_ != -1)
+        {
+            StopEffekseer3DEffect(playBodySparkHandle_);
+            playBodySparkHandle_ = -1;
+        }
+
+        return;
+    }
+
+    // まだ出していない / 再生が終わった → 出し直す(ループ)
+    if (playBodySparkHandle_ == -1 || IsEffekseer3DEffectPlaying(playBodySparkHandle_) != 0)
+    {
+        playBodySparkHandle_ = PlayEffekseer3DEffect(bodySparkEffectId_);
+
+        if (playBodySparkHandle_ == -1)
+        {
+            return;
+        }
+
+        SetScalePlayingEffekseer3DEffect(playBodySparkHandle_, scale, scale, scale);
+    }
+
+    SetPosPlayingEffekseer3DEffect(playBodySparkHandle_, pos.x, pos.y, pos.z);
+}
+
+//------------------------------------------------------------
+// 高速移動・高速接近のエフェクト
+//------------------------------------------------------------
+void EffekseerEffect::UpdateBoostMove(const VECTOR& pos, float yaw, bool active, float scale)
+{
+    if (boostMoveEffectId_ == -1)
+    {
+        return;
+    }
+
+    if (!active)
+    {
+        if (playBoostMoveHandle_ != -1)
+        {
+            StopEffekseer3DEffect(playBoostMoveHandle_);
+            playBoostMoveHandle_ = -1;
+        }
+
+        return;
+    }
+
+    // まだ出していない / 再生が終わった → 出し直す(続けている間は出し続ける)
+    if (playBoostMoveHandle_ == -1 || IsEffekseer3DEffectPlaying(playBoostMoveHandle_) != 0)
+    {
+        playBoostMoveHandle_ = PlayEffekseer3DEffect(boostMoveEffectId_);
+
+        if (playBoostMoveHandle_ == -1)
+        {
+            return;
+        }
+
+        SetScalePlayingEffekseer3DEffect(playBoostMoveHandle_, scale, scale, scale);
+    }
+
+    SetPosPlayingEffekseer3DEffect(playBoostMoveHandle_, pos.x, pos.y, pos.z);
+    SetRotationPlayingEffekseer3DEffect(playBoostMoveHandle_, 0.0f, yaw, 0.0f);
 }

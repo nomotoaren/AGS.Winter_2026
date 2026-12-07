@@ -32,6 +32,21 @@ namespace PlayerInternal
 		return s;
 	}
 
+	// 先行入力: 押したら time 秒だけ覚えておく。覚えている間は true
+	inline bool TickBuffer(float& buf, bool pressed, float time, float dt)
+	{
+		if (pressed)
+		{
+			buf = time;
+		}
+		else if (buf > 0.0f)
+		{
+			buf -= dt;
+			if (buf < 0.0f) { buf = 0.0f; }
+		}
+		return buf > 0.0f;
+	}
+
 	// 移動キー(またはスティック)が押されているか
 	inline bool IsMoveKeyDown(InputManager& ins)
 	{

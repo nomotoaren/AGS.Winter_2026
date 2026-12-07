@@ -319,7 +319,7 @@ private:
 		static constexpr float KiBlastEndTime = 0.45f;
 
 		// かめはめ波の狙う位置
-		static constexpr float EnemyCenterHeight = 120.0f;	// 敵の足元から中心までの高さ
+		static constexpr float EnemyCenterHeight = 30.0f;	// attackTargetPos_(足元+40)から、当たり判定の中心(足元+70)までの高さ
 
 		// 汎用比較
 		static constexpr float Epsilon = 0.001f;
@@ -510,6 +510,10 @@ private:
 
 	float attackEndTimer_;
 	float attackBuffer_;	// 攻撃ボタンの先行入力(残り秒数)
+	float boostBuffer_ = 0.0f;	// 高速接近の先行入力
+	float dodgeBuffer_ = 0.0f;	// 回避の先行入力
+	float kiBuffer_ = 0.0f;		// 気弾の先行入力
+	float kiPressTime_ = 0.0f;	// 気弾の連打のあと押し続けている時間
 
 	// 先行入力
 	static constexpr float ATTACK_BUFFER_TIME = 0.2f;	// 覚えておく長さ(秒)
@@ -549,6 +553,8 @@ private:
 	bool isDodge_;
 	float dodgeTimer_;
 	VECTOR dodgeDir_;
+	bool isFastRun_ = false;			// このフレーム、走り(高速移動)で動いているか
+	float boostFxYaw_ = 0.0f;			// 高速移動エフェクトの向き(最後に動いた向き)
 	bool dodgeAnimActive_ = false;		// 回避アニメを再生中か(新しいステップの始まりを見つけるのに使う)
 	float dodgeAnimPrevTimer_ = 0.0f;	// 前のフレームの dodgeTimer_ (巻き戻ったら連続ステップ)
 	VECTOR dodgeAnimPrevDir_ = { 0.0f, 0.0f, 0.0f };	// 前のフレームの dodgeDir_

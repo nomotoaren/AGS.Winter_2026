@@ -154,7 +154,10 @@ void MeleeEnemy::Update(void)
 	// 以下の関数は、このフレームの更新を終えたときに true を返す
 	if (UpdateKamehamePush()) { return; }
 
-	UpdateCounterAndKi(deltaTime, isStunned);
+	if (!debugAIPaused_)
+	{
+		UpdateCounterAndKi(deltaTime, isStunned);
+	}
 
 	const VECTOR playerPos = player_.GetTransform().pos;
 	const float distance = VSize(VSub(playerPos, transform_.pos));
@@ -182,6 +185,16 @@ void MeleeEnemy::Update(void)
 	if (UpdateBeam(deltaTime, playerPos)) { return; }
 	if (UpdateKiBarrage(deltaTime, playerPos)) { return; }
 	if (UpdateSlam(deltaTime, playerPos)) { return; }
+
+
+	// デバッグモードでAIを止めている間は、待機中なら何もせず立ち止まる
+	if (debugAIPaused_ && aiState_ == AI_STATE::WAIT)
+	{
+		LookAtPlayerWithPitchLimit(playerPos);
+		animationController_->Play((int)ANIM_TYPE::IDLE);
+		transform_.Update();
+		return;
+	}
 
 	// プレイヤーを見る
 	LookAtPlayerWithPitchLimit(playerPos);

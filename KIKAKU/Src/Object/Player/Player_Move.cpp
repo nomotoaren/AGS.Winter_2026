@@ -153,6 +153,7 @@ void Player::ProcessMove(void)
 		(isJump_ || IsEndLanding()))
 	{
 		const bool isRun = ins.IsNew(KEY_INPUT_RSHIFT) || isDash;
+		isFastRun_ = isRun;
 
 		// Moveに、形態とヒートアップの倍率をかける
 		const float speed = (isDash ? cfg::Move::DASH_SPEED : (isRun ? SPEED_RUN : SPEED_MOVE))
@@ -447,6 +448,10 @@ void Player::UpdateBoostChase(void)
 
 	boostChase_.Tick(scnMng_.GetDeltaTime());
 
+	const bool boostWant = TickBuffer(boostBuffer_,
+		ins.IsTrgDown(KEY_INPUT_SPACE) || PadInput::IsHighBoostTrg(),
+		cfg::Input::BOOST_BUFFER, scnMng_.GetDeltaTime());
+
 	PlayerBoostChase::Context ctx{};
 	ctx.playerPos = transform_.pos;
 	ctx.targetPos = attackTargetPos_;
@@ -463,8 +468,9 @@ void Player::UpdateBoostChase(void)
 		!attack_.IsChasing() &&
 		!isKiBlast_ &&
 		!isDodge_ &&
-		(ins.IsTrgDown(KEY_INPUT_SPACE) || PadInput::IsHighBoostTrg()))
+		boostWant)
 	{
+		boostBuffer_ = 0.0f;
 		movePow_ = AsoUtility::VECTOR_ZERO;
 
 		// 弧を膨らませる側(横の入力があればその側)
@@ -554,7 +560,9 @@ void Player::UpdateDodge(void)
 		if (justBuffTimer_ > 0.0f) { justBuffTimer_ -= dt; }
 	}
 
-	const bool trg = ins.IsTrgDown(KEY_INPUT_J) || PadInput::IsStepTrg();
+	const bool trg = TickBuffer(dodgeBuffer_,
+		ins.IsTrgDown(KEY_INPUT_J) || PadInput::IsStepTrg(),
+		cfg::Input::DODGE_BUFFER, scnMng_.GetDeltaTime());
 
 	// ステップを始められるか
 	//   (ステップ中は、少したてば次のステップを重ねて出せる)
@@ -562,7 +570,8 @@ void Player::UpdateDodge(void)
 
 	if (!isDodge_)
 	{
-		canStart = !(attack_.IsAttack() || boostChase_.IsActive() || kamehame_.IsActive());
+		canStart = !(attack_.IsAttack() || attack_.IsChasing() ||
+			boostChase_.IsActive() || kamehame_.IsActive());
 	}
 	else
 	{
@@ -571,6 +580,7 @@ void Player::UpdateDodge(void)
 
 	if (trg && canStart)
 	{
+		dodgeBuffer_ = 0.0f;
 		StartStep();
 	}
 

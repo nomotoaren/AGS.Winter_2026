@@ -23,7 +23,8 @@ void PlayerTransform::Start(bool toSuper, const VECTOR& playerPos)
 	timer_ = 0.0f;
 
 	// 気溜めのエフェクト(変身の爆発と同じ色)。元に戻るときは出さない
-	if (toSuper_)
+	//   変身の爆発と混ざって見えるので、USE_CHARGE_EFFECT が false の間は出さない
+	if (toSuper_ && cfg::Transform::USE_CHARGE_EFFECT)
 	{
 		EffekseerEffect::GetInstance()->PlayChargeEffect(playerPos, true);
 	}
@@ -54,7 +55,7 @@ PlayerTransform::Result PlayerTransform::Update(float deltaTime, const VECTOR& p
 		isBurstPlayed_ = true;
 
 		EffekseerEffect::GetInstance()->PlayTransformEffect(
-			VAdd(playerPos, VGet(0.0f, 80.0f, 0.0f)));
+			VAdd(playerPos, VGet(0.0f, cfg::Transform::BURST_OFFSET_Y, 0.0f)));
 	}
 
 	// モーションの途中でモデルを差し替えてもらう

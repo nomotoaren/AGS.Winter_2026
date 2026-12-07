@@ -44,10 +44,14 @@ void Player::UpdateAttack(void)
 	}
 	else if (attackBuffer_ > 0.0f)
 	{
-		attackBuffer_ -= scnMng_.GetDeltaTime();
-		if (attackBuffer_ <= 0.0f)
+		// 追撃・高速接近の最中は減らさない(着いてから1段目→2段目へつなぐため)
+		if (!attack_.IsChasing() && !boostChase_.IsActive())
 		{
-			dbgExpired_++;
+			attackBuffer_ -= scnMng_.GetDeltaTime();
+			if (attackBuffer_ <= 0.0f)
+			{
+				dbgExpired_++;
+			}
 		}
 	}
 
@@ -109,6 +113,21 @@ void Player::UpdateAttack(void)
 		else
 		{
 			attack_.RequestNext();
+		}
+	}
+
+	// 攻撃中なのにアニメが攻撃以外になっていたら、攻撃を終える
+	//   (IDLE などに上書きされると、モーション終了が来ず固まるため)
+	if (attack_.IsAttack())
+	{
+		const int pt = animationController_->GetPlayType();
+
+		if (pt < (int)ANIM_TYPE::ATTACK01 || pt >(int)ANIM_TYPE::ATTACK08)
+		{
+			OutputDebugStringA(("[Attack] anim overwritten: type=" +
+				std::to_string(pt) + " combo=" +
+				std::to_string(attack_.GetCombo()) + "\n").c_str());
+			attack_.Reset();
 		}
 	}
 
@@ -538,6 +557,14 @@ void Player::UpdateKiBlast(void)
 		(ins.IsTrgDown(KEY_INPUT_U) && !ins.IsNew(KEY_INPUT_TAB)) ||
 		PadInput::IsKiBlastTrg();
 
+	// 先行入力(気弾を撃っている最中の押しは、連打として別に扱うので覚えない)
+	if (isKiBlast_)
+	{
+		kiBuffer_ = 0.0f;
+	}
+	const bool kiWant = TickBuffer(kiBuffer_, kiTrg,
+		cfg::Input::KI_BUFFER, scnMng_.GetDeltaTime());
+
 	// 気弾を撃ち始める
 	if (!isKiBlast_ &&
 		!attack_.IsAttack() &&
@@ -545,8 +572,9 @@ void Player::UpdateKiBlast(void)
 		!isCharging_ &&
 		!isChargeEnding_ &&
 		!boostChase_.IsActive() &&
-		(ins.IsTrgDown(KEY_INPUT_U) || PadInput::IsKiBlastTrg()))
+		kiWant)
 	{
+		kiBuffer_ = 0.0f;
 		isKiBlast_ = true;
 		isKiBlastShot_ = false;
 		kiBlastTimer_ = 0.0f;
@@ -580,6 +608,23 @@ void Player::UpdateKiBlast(void)
 		else
 		{
 			kiBlastTimer_ += scnMng_.GetDeltaTime();
+
+			// 連打のあとでも、押し続けたら溜めに入る
+			if (kiAnimStarted_ && isKiBlastShot_ && held)
+			{
+				kiPressTime_ += scnMng_.GetDeltaTime();
+
+				if (kiPressTime_ >= cfg::KiShot::CHAIN_HOLD_TIME)
+				{
+					kiPressTime_ = 0.0f;
+					kiChainQueued_ = false;
+					BeginKiHold();
+				}
+			}
+			else
+			{
+				kiPressTime_ = 0.0f;
+			}
 
 			// 押した直後: 押し続けていれば溜め、離していれば投げるアニメを始める
 			if (!kiAnimStarted_ && kiBlastTimer_ >= cfg::KiShot::HOLD_DECIDE_TIME)

@@ -88,6 +88,14 @@ public:
     void SetKamehameEffectSpeed(float speed) const;
     void StopKamehameEffect(void);
 
+    // 変身中に体の周りに出すエフェクト(BodySpark)
+    //   毎フレーム呼ぶ。active が true の間は出し続け(終わったら出し直してループさせる)、false で止める
+    void UpdateBodySpark(const VECTOR& pos, bool active, float scale);
+
+    // 高速移動・高速接近のエフェクト(BoostMove)
+    //   毎フレーム呼ぶ。yaw は進む向き(ラジアン)。active が false になったら止める
+    void UpdateBoostMove(const VECTOR& pos, float yaw, bool active, float scale);
+
     // 再生中のエフェクトをすべて止める(シーンを切り替えるときに使う)
     void StopAll(void);
 
@@ -144,4 +152,12 @@ private:
     // かめはめ波
     int kamehameEffectId_ = -1;
     int playKamehameEffectHandle_ = -1;
+
+    // 変身中の体のまわりのエフェクト
+    int bodySparkEffectId_ = -1;
+    int playBodySparkHandle_ = -1;
+
+    // 高速移動・高速接近
+    int boostMoveEffectId_ = -1;
+    int playBoostMoveHandle_ = -1;
 };

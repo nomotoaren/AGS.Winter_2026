@@ -168,8 +168,8 @@ void Player::InitAnimation(const std::string& animDir)
 	add(ANIM_TYPE::FAST_RUN, "Running.mv1", 20.0f);
 	add(ANIM_TYPE::LOCK_LEFT, "LSWalking.mv1", 20.0f);
 	add(ANIM_TYPE::LOCK_RIGHT, "RSWalking.mv1", 20.0f);
-	add(ANIM_TYPE::LOCK_LEFT_RUN, "Left Strafe.mv1", 20.0f);
-	add(ANIM_TYPE::LOCK_RIGHT_RUN, "Right Strafe.mv1", 20.0f);
+	add(ANIM_TYPE::LOCK_LEFT_RUN, "LSRunning.mv1", 20.0f);
+	add(ANIM_TYPE::LOCK_RIGHT_RUN, "RSRunning.mv1", 20.0f);
 	add(ANIM_TYPE::LOCK_BACK, "Walking Back.mv1", 20.0f);
 	add(ANIM_TYPE::LOCK_BACK_RUN, "Running Back.mv1", 20.0f);
 	add(ANIM_TYPE::BOOST_CHASE, "Flying.mv1", 40.0f);
@@ -214,6 +214,7 @@ void Player::InitFrames(void)
 	rightHandFrame_ = MV1SearchFrame(transform_.modelId, "mixamorig:RightHand");
 	barrage_.SetModel(transform_.modelId);
 
+	// (足のポーズは廃止したので InitLegFrames は呼ばない)
 }
 
 // 形態を切り替える(モデル、アニメ、フレームを作り直す)
@@ -349,6 +350,30 @@ void Player::Update(void)
 	// HUD
 	hud_.Update(*this);
 
+	// 変身している間は、体のまわりにエフェクトを出し続ける
+	EffekseerEffect::GetInstance()->UpdateBodySpark(
+		VAdd(transform_.pos, VGet(0.0f, cfg::BodySpark::OFFSET_Y, 0.0f)),
+		form_ == FORM::SUPER,
+		cfg::BodySpark::SCALE);
+
+	// 高速移動・高速接近のエフェクト(動いている向きに合わせる)
+	{
+		const bool boostFx =
+			(cfg::BoostMove::ON_CHASE && boostChase_.IsActive()) ||
+			(cfg::BoostMove::ON_RUN && isFastRun_) ||
+			(cfg::BoostMove::ON_DODGE && isDodge_);
+
+		if (VSize(movePow_) > 0.001f)
+		{
+			boostFxYaw_ = atan2f(movePow_.x, movePow_.z) +
+				AsoUtility::Deg2RadF(cfg::BoostMove::YAW_OFFSET_DEG);
+		}
+
+		EffekseerEffect::GetInstance()->UpdateBoostMove(
+			VAdd(transform_.pos, VGet(0.0f, cfg::BoostMove::OFFSET_Y, 0.0f)),
+			boostFxYaw_, boostFx, cfg::BoostMove::SCALE);
+	}
+
 	// テンション、ヒートアップ、追撃などのタイマー
 	UpdateTensionTimers(scnMng_.GetDeltaTime());
 
@@ -377,6 +402,7 @@ void Player::Update(void)
 	animationController_->Update();
 
 	CancelRootMotion();
+
 
 	UpdateAfterImages();
 }
@@ -548,6 +574,9 @@ void Player::UpdateNone(void)
 void Player::UpdatePlay(void)
 {
 	attack_.BeginFrame();
+
+	// 走りは、ProcessMove で動いたフレームだけ true にする
+	isFastRun_ = false;
 
 	UpdateGuard();
 

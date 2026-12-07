@@ -13,6 +13,26 @@ namespace PlayerConfig
 		inline constexpr float BURST_STEP = 27.0f;			// 光を出すフレーム(腕を広げ始めるところ)
 		inline constexpr float MAX_TIME = 5.0f;			// 保険のタイムアウト(秒)
 		inline constexpr float KI_COST = 30.0f;
+		inline constexpr bool USE_CHARGE_EFFECT = false;	// 変身中に気溜めのエフェクトも出すか(出すと爆発と混ざる)
+		inline constexpr float BURST_OFFSET_Y = 0.0f;		// 爆発を出す高さ(プレイヤーの位置からの差。0=足元)
+	}
+
+	// 変身中に体のまわりへ出すエフェクト(BodySpark.efkefc)
+	namespace BodySpark
+	{
+		inline constexpr float SCALE = 10.0f;			// 大きさ
+		inline constexpr float OFFSET_Y = 60.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
+	}
+
+	// 高速移動・高速接近のときに出すエフェクト(BoostMove.efkefc)
+	namespace BoostMove
+	{
+		inline constexpr float SCALE = 10.0f;			// 大きさ
+		inline constexpr float OFFSET_Y = 60.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
+		inline constexpr float YAW_OFFSET_DEG = 0.0f;	// 進む向きとずれて見えたら 180 などにする(度)
+		inline constexpr bool ON_CHASE = true;			// 高速接近(SPACE)のとき
+		inline constexpr bool ON_RUN = true;			// 高速移動(走り / パッドのダッシュ)のとき
+		inline constexpr bool ON_DODGE = true;			// 回避ステップのとき
 	}
 
 	// 高速接近（弧を描いて敵へ近づく）
@@ -49,6 +69,7 @@ namespace PlayerConfig
 		inline constexpr float FOLLOW_RATE = 0.25f;		// 1フレームで縮める割合
 		inline constexpr float NEXT_PLAY_RATE_THRESHOLD = 0.75f;	// 次の段へ進めるモーションの割合
 		inline constexpr float COMBO8_FOLLOW_END = 0.50f;	// 秒
+		inline constexpr float STEP_MAX_TIME = 1.2f;		// 1段が始まってからこの秒数で必ず終わらせる(保険)
 
 		// コンボ中の瞬間移動
 		inline constexpr float WARP_DISTANCE = 90.0f;		// 4,6,7段目
@@ -71,6 +92,14 @@ namespace PlayerConfig
 			{ 0.40f, 0.50f },	// 7
 			{ 0.50f, 0.60f },	// 8
 		};
+	}
+
+	// 先行入力(秒)
+	namespace Input
+	{
+		inline constexpr float BOOST_BUFFER = 0.25f;
+		inline constexpr float DODGE_BUFFER = 0.20f;
+		inline constexpr float KI_BUFFER = 0.25f;
 	}
 
 	// 追撃（Fキー接近）
@@ -149,7 +178,7 @@ namespace PlayerConfig
 		inline constexpr float BEAM_LENGTH = 2000.0f;		// 当たり判定
 		inline constexpr float BEAM_RADIUS = 25.0f;		// 当たり判定
 		inline constexpr float KI_COST = 30.0f;
-		inline constexpr float ENEMY_CENTER_HEIGHT = 100.0f;	// 足元から胸までの高さ
+		inline constexpr float ENEMY_CENTER_HEIGHT = 30.0f;	// attackTargetPos_(足元+40)からの高さ。当たり判定の中心(足元+70)に合わせる
 	}
 
 	// 連続エネルギー弾
@@ -178,7 +207,7 @@ namespace PlayerConfig
 	// 気弾
 	namespace KiShot
 	{
-		inline constexpr float AIM_HEIGHT = 100.0f;
+		inline constexpr float AIM_HEIGHT = 30.0f;		// attackTargetPos_(足元+40)からの高さ。当たり判定の中心(足元+70)に合わせる
 		inline constexpr float HOMING_DELAY = 0.15f;
 		inline constexpr float HOMING_TURN_SPEED = 6.0f;
 		inline constexpr float CHARGE_TIME = 3.0f;
@@ -191,6 +220,7 @@ namespace PlayerConfig
 		inline constexpr float ANIM_SPEED = 30.0f;			// InitAnimation の値。30 で作ったとおりの速さ
 		inline constexpr float ANIM_FIRE_STEP = 6.0f;		// 腕が伸びきるフレーム(連打はここから再生し直す)
 		inline constexpr float CHAIN_QUEUE_DELAY = 0.05f;	// 1発目の前に押された分を、撃ってから何秒後に出すか
+		inline constexpr float CHAIN_HOLD_TIME = 0.25f;	// 連打のあと、これ以上押し続けたら溜めに入る(秒)
 	}
 
 	// 回避ステップ
