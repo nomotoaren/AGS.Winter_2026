@@ -369,9 +369,15 @@ void Player::Update(void)
 				AsoUtility::Deg2RadF(cfg::BoostMove::YAW_OFFSET_DEG);
 		}
 
-		EffekseerEffect::GetInstance()->UpdateBoostMove(
+		// 進む向きの単位ベクトル(YAW_OFFSET を除いた本来の進行方向)
+		const float headYaw = boostFxYaw_ - AsoUtility::Deg2RadF(cfg::BoostMove::YAW_OFFSET_DEG);
+		const VECTOR fxPos = VAdd(
 			VAdd(transform_.pos, VGet(0.0f, cfg::BoostMove::OFFSET_Y, 0.0f)),
-			boostFxYaw_, boostFx, cfg::BoostMove::SCALE);
+			VGet(sinf(headYaw) * cfg::BoostMove::FORWARD_OFFSET, 0.0f,
+				cosf(headYaw) * cfg::BoostMove::FORWARD_OFFSET));
+
+		EffekseerEffect::GetInstance()->UpdateBoostMove(
+			fxPos, boostFxYaw_, boostFx, cfg::BoostMove::SCALE);
 	}
 
 	// テンション、ヒートアップ、追撃などのタイマー
@@ -402,7 +408,6 @@ void Player::Update(void)
 	animationController_->Update();
 
 	CancelRootMotion();
-
 
 	UpdateAfterImages();
 }

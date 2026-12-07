@@ -57,7 +57,7 @@ private:
 	Application(const Application& manager) = default;
 	~Application(void) = default;
 
-	// Effekseer‚Ì‰Šú‰»
-	void InitEffekseer(void);
+	// Effekseer‚Ì‰Šú‰»i¬Œ÷‚µ‚½‚ç truej
+	bool InitEffekseer(void);
 
 };

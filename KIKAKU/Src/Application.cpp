@@ -51,7 +51,12 @@ void Application::Init(void)
 	}
 
 	// Effekseerの初期化
-	InitEffekseer();
+	if (!InitEffekseer())
+	{
+		MessageBoxA(NULL, "Effekseer_Init に失敗しました。DxLib と EffekseerForDXLib の版を確認してください。", "Error", MB_OK);
+		isInitFail_ = true;
+		return;
+	}
 
 	EffekseerEffect::CreateInstance();
 	EffekseerEffect::GetInstance()->Init();
@@ -154,14 +159,16 @@ Application::Application(void)
 	isReleaseFail_ = false;
 }
 
-void Application::InitEffekseer(void)
+bool Application::InitEffekseer(void)
 {
 	if (Effekseer_Init(8000) == -1)
 	{
-		DxLib_End();
+		OutputDebugStringA("[Effect] Effekseer_Init failed\n");
+		return false;
 	}
 
 	SetChangeScreenModeGraphicsSystemResetFlag(FALSE);
 
 	Effekseer_SetGraphicsDeviceLostCallbackFunctions();
+	return true;
 }

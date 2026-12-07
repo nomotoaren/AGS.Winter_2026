@@ -28,11 +28,12 @@ namespace PlayerConfig
 	namespace BoostMove
 	{
 		inline constexpr float SCALE = 10.0f;			// 大きさ
-		inline constexpr float OFFSET_Y = 60.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
+		inline constexpr float OFFSET_Y = 30.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
 		inline constexpr float YAW_OFFSET_DEG = 0.0f;	// 進む向きとずれて見えたら 180 などにする(度)
 		inline constexpr bool ON_CHASE = true;			// 高速接近(SPACE)のとき
 		inline constexpr bool ON_RUN = true;			// 高速移動(走り / パッドのダッシュ)のとき
 		inline constexpr bool ON_DODGE = true;			// 回避ステップのとき
+		inline constexpr float FORWARD_OFFSET = 40.0f;	// 進む向きへずらす距離(マイナスで後ろ)。輪の中心にプレイヤーが来るよう調整
 	}
 
 	// 高速接近（弧を描いて敵へ近づく）
