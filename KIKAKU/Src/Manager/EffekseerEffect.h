@@ -1,23 +1,26 @@
 #pragma once
+#include <string>
 #include <DxLib.h>
 #include <EffekseerForDXLib.h>
 
+// エフェクト(Effekseer)をまとめて扱うクラス
+//   ・読み込みに失敗しても(ファイルが無い / 版が合わなくて落ちる)ゲームは止まらず、そのエフェクトだけ出ない
+//   ・失敗したファイルは、出力ウィンドウに [Effect] で始まる行で出る
 class EffekseerEffect
 {
 public:
+
     // シングルトン（生成・取得・削除）
     static void CreateInstance(void) { if (instance_ == nullptr) { instance_ = new EffekseerEffect(); } };
     static EffekseerEffect* GetInstance(void) { return instance_; };
     static void DeleteInstance(void) { if (instance_ != nullptr) { delete instance_; instance_ = nullptr; } }
 
 private:
-    // 静的インスタンス
+
     static EffekseerEffect* instance_;
-private:
-    // デフォルトコンストラクタをprivateにして、外部から生成できない様にする
-    EffekseerEffect(void);
-    // デストラクタも同様
-    ~EffekseerEffect(void);
+
+    EffekseerEffect(void) = default;
+    ~EffekseerEffect(void) = default;
 
     // コピー・ムーブ操作を禁止
     EffekseerEffect(const EffekseerEffect&) = delete;
@@ -35,7 +38,7 @@ public:
         Finish      // フィニッシュ
     };
 
-    // 初期化
+    // 初期化(全部のエフェクトを読む。読めなかったものは出ないだけ)
     void Init(void);
 
     // 更新
@@ -54,27 +57,17 @@ public:
     void PlayTutorialEffect(const VECTOR& pos, float rotY);
 
     void PlayComboEffect(const VECTOR& pos, float rotY);
-
     void PlayComboEffect2(const VECTOR& pos, float rotY);
-
     void PlayComboEffect3(const VECTOR& pos, float rotY);
-
     void PlayComboEffect4(const VECTOR& pos, float rotY);
-
     void PlayComboEffect5(const VECTOR& pos, float rotY);
-
     void PlayComboEffect6(const VECTOR& pos, float rotY);
 
-    void PlayHitEffect(
-        const VECTOR& pos,
-        float rotY
-    );
+    void PlayHitEffect(const VECTOR& pos, float rotY);
 
     // 気溜め(useTransformColor = true のときは、変身のエフェクトと同じ色にする)
     void PlayChargeEffect(const VECTOR& pos, bool useTransformColor = false);
-
     void UpdateChargeEffect(const VECTOR& pos) const;
-
     void StopChargeEffect(void);
 
     // 変身の瞬間の爆発エフェクト
@@ -100,64 +93,34 @@ public:
     void StopAll(void);
 
 private:
-    int shalshutEffectId_;
 
-    int PlayshalshuEffectHandle;
+    // 読み込み: 失敗したら -1(ファイルが無い / 読み込み中に落ちた)
+    static int LoadEffect(const char* fileName);
 
-    int slashHandle_ = -1;
+    // 1回だけ流すエフェクトを、位置・向き・大きさ・速さを決めて出す。出せなければ -1
+    static int PlayOnce(int effectId, const VECTOR& pos, float rotY, float scale, float speed);
 
-    bool isSlashing_ = false;
+    // 止める(ハンドルが有効なときだけ)
+    static void StopHandle(int& handle);
 
-    // チュートリアルのエフェクト
-    //-------------------------------
-    int tutorialEffectId_;
-    int playTutorialHandle;
-    //-------------------------------
+    // ループさせるエフェクト(体の周り / 高速移動)の共通処理
+    //   戻り値: 今フレーム、出し直したか
+    static bool KeepPlaying(int effectId, int& handle, bool active, float scale);
 
-    int finisyuId;
+    // エフェクトのID(読めなかったものは -1)
+    int comboId_[6] = { -1, -1, -1, -1, -1, -1 };
+    int tutorialId_ = -1;
+    int hitId_ = -1;
+    int chargeId_ = -1;
+    int transformChargeId_ = -1;		// 変身中の気溜め(MagicTornade2.efkefc)
+    int transformId_ = -1;				// 変身の爆発
+    int kamehameId_ = -1;
+    int bodySparkId_ = -1;
+    int boostMoveId_ = -1;
 
-    int finisyu2Id;
-
-    int finisyu3Id;
-
-    int finisyu4Id;
-
-    int finisyu5Id;
-
-    int finisyu6Id;
-
-    int playFinisyuHandle;
-
-    int playFinisyu2Handle;
-
-    int playFinisyu3Handle;
-
-    int playFinisyu4Handle;
-
-    int playFinisyu5Handle;
-
-    int playFinisyu6Handle;
-
-    int hitEffectId_;
-    int playHitEffectHandle_;
-
-    int chargeEffectId_;
-    int playChargeEffectHandle_;
-    int transformChargeEffectId_ = -1;		// 変身中の気溜め(MagicTornade2.efkefc)
-
-    // 変身の爆発エフェクト
-    int transformEffectId_;
-    int playTransformEffectHandle_;
-
-    // かめはめ波
-    int kamehameEffectId_ = -1;
-    int playKamehameEffectHandle_ = -1;
-
-    // 変身中の体のまわりのエフェクト
-    int bodySparkEffectId_ = -1;
-    int playBodySparkHandle_ = -1;
-
-    // 高速移動・高速接近
-    int boostMoveEffectId_ = -1;
-    int playBoostMoveHandle_ = -1;
+    // 再生中のハンドル
+    int chargeHandle_ = -1;
+    int kamehameHandle_ = -1;
+    int bodySparkHandle_ = -1;
+    int boostMoveHandle_ = -1;
 };
