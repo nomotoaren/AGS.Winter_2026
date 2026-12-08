@@ -89,6 +89,15 @@ public:
     //   毎フレーム呼ぶ。yaw は進む向き(ラジアン)。active が false になったら止める
     void UpdateBoostMove(const VECTOR& pos, float yaw, bool active, float scale);
 
+    // 気弾(KiShot_Bullet)。弾が1発ごとに handle を持ち、毎フレーム呼ぶ
+    //   handle が -1 なら出し、終わっていたら出し直す(弾が飛んでいる間はずっと出し続ける)
+    //   dir は弾の進む向き。出せなければ handle は -1 のまま(そのときは弾側で代わりの絵を描く)
+    void UpdateKiBullet(int& handle, const VECTOR& pos, const VECTOR& dir, float scale) const;
+    void StopKiBullet(int& handle) const;
+
+    // 気弾が敵に当たったときの衝撃(KiShot_Impact)。1回流れて自然に消える
+    void PlayKiImpact(const VECTOR& pos, float scale);
+
     // 再生中のエフェクトをすべて止める(シーンを切り替えるときに使う)
     void StopAll(void);
 
@@ -117,6 +126,8 @@ private:
     int kamehameId_ = -1;
     int bodySparkId_ = -1;
     int boostMoveId_ = -1;
+    int kiBulletId_ = -1;				// 気弾(KiShot_Bullet.efkefc)
+    int kiImpactId_ = -1;				// 気弾が当たったとき(KiShot_Impact.efkefc)
 
     // 再生中のハンドル
     int chargeHandle_ = -1;

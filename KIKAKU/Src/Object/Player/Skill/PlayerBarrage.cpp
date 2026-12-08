@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include "../../../Manager/EffekseerEffect.h"
 #include "../definition/PlayerConfig.h"
 #include "PlayerBarrage.h"
 
@@ -20,6 +21,35 @@ namespace
 
 	// 爆発してから、ゲームシーンが処理するまでの猶予(秒)
 	constexpr float EXPLODE_GRACE = 0.2f;
+
+	// 弾のエフェクトの大きさ = 気弾(KiShot)のエフェクトの何倍か(連続気弾の弾は、気弾より小さい)
+	constexpr float EFFECT_SCALE_RATE = 0.75f;
+
+	// 弾のエフェクトを、弾の位置・向きに合わせる(出していなければ出す)
+	void UpdateShotEffect(PlayerBarrage::Shot& s)
+	{
+		EffekseerEffect* fx = EffekseerEffect::GetInstance();
+		if (fx == nullptr)
+		{
+			return;
+		}
+
+		fx->UpdateKiBullet(s.fxHandle, s.pos, s.dir,
+			cfg::KiShot::BULLET_EFFECT_SCALE * EFFECT_SCALE_RATE);
+	}
+
+	// 弾のエフェクトを止める
+	void StopShotEffect(PlayerBarrage::Shot& s)
+	{
+		EffekseerEffect* fx = EffekseerEffect::GetInstance();
+		if (fx == nullptr)
+		{
+			s.fxHandle = -1;
+			return;
+		}
+
+		fx->StopKiBullet(s.fxHandle);
+	}
 }
 
 PlayerBarrage::PlayerBarrage(void)
@@ -41,6 +71,10 @@ PlayerBarrage::PlayerBarrage(void)
 
 PlayerBarrage::~PlayerBarrage(void)
 {
+	for (auto& s : shots_)
+	{
+		StopShotEffect(s);
+	}
 }
 
 void PlayerBarrage::SetModel(int modelId)
@@ -233,6 +267,7 @@ void PlayerBarrage::FireShot(const Context& ctx)
 	s.exploded = false;
 	s.handled = false;
 	s.dead = false;
+	s.fxHandle = -1;
 
 	shots_.push_back(s);
 
@@ -254,6 +289,7 @@ void PlayerBarrage::UpdateShots(float deltaTime)
 		if (s.life <= 0.0f)
 		{
 			s.dead = true;
+			StopShotEffect(s);
 			continue;
 		}
 
@@ -283,6 +319,13 @@ void PlayerBarrage::UpdateShots(float deltaTime)
 			s.pos = target;
 			s.exploded = true;
 			s.life = EXPLODE_GRACE;
+
+			// 着弾したら、飛んでいるときのエフェクトは止める
+			StopShotEffect(s);
+		}
+		else
+		{
+			UpdateShotEffect(s);
 		}
 	}
 
@@ -305,7 +348,9 @@ void PlayerBarrage::Draw(void) const
 	for (const auto& s : shots_)
 	{
 		// 着弾した弾は、爆発のエフェクトに任せて描かない
-		if (s.dead || s.exploded)
+		// エフェクトが出ている弾は、エフェクト側が描くので、ここでは描かない
+		//   (エフェクトが出せないときだけ、これまでの球で描く)
+		if (s.dead || s.exploded || s.fxHandle != -1)
 		{
 			continue;
 		}

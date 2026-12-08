@@ -43,6 +43,7 @@ public:
 		bool exploded;		// 着弾したか
 		bool handled;		// 着弾の処理(ダメージなど)を済ませたか
 		bool dead;
+		int fxHandle;		// 弾のエフェクト(KiShot_Bullet)。出せないときは -1(そのときは球で描く)
 	};
 
 	PlayerBarrage(void);

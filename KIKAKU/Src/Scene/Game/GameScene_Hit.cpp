@@ -312,6 +312,10 @@ void GameScene::UpdateKiBlastHit(void)
 
 			mainCamera.StartShake(PlayerConfig::HitShake::KI_BLAST_TIME, PlayerConfig::HitShake::KI_BLAST_POWER);
 
+			// 当たった場所に衝撃エフェクト(気弾・連続気弾どちらも、この判定を通る)
+			EffekseerEffect::GetInstance()->PlayKiImpact(
+				blast->GetPos(), PlayerConfig::KiShot::IMPACT_EFFECT_SCALE);
+
 			blast->Hit();
 			break;
 		}
@@ -337,6 +341,10 @@ void GameScene::UpdateBarrageHit(void)
 
 		// 着弾の光
 		EffekseerEffect::GetInstance()->PlayHitEffect(shot.pos, 0.0f);
+
+		// 着弾の衝撃(気弾と同じエフェクト)
+		EffekseerEffect::GetInstance()->PlayKiImpact(
+			shot.pos, PlayerConfig::KiShot::IMPACT_EFFECT_SCALE);
 
 		// 枠の中にいる敵に当たる(枠の外に逃げられると外れる)
 		for (auto& enemy : enemies_)

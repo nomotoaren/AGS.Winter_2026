@@ -1,5 +1,6 @@
 #include <cmath>
 #include "../Manager/SceneManager.h"
+#include "../Manager/EffekseerEffect.h"
 #include "Player/definition/PlayerConfig.h"
 #include "KiBlast.h"
 
@@ -38,10 +39,37 @@ KiBlast::KiBlast(VECTOR pos, VECTOR dir, bool homing)
 	{
 		dir_ = VNorm(dir_);
 	}
+
+	// 撃った瞬間から、エフェクトを出す
+	UpdateEffect();
 }
 
 KiBlast::~KiBlast(void)
 {
+	StopEffect();
+}
+
+void KiBlast::UpdateEffect(void)
+{
+	EffekseerEffect* fx = EffekseerEffect::GetInstance();
+	if (fx == nullptr)
+	{
+		return;
+	}
+
+	fx->UpdateKiBullet(effectHandle_, pos_, dir_, PlayerConfig::KiShot::BULLET_EFFECT_SCALE);
+}
+
+void KiBlast::StopEffect(void)
+{
+	EffekseerEffect* fx = EffekseerEffect::GetInstance();
+	if (fx == nullptr)
+	{
+		effectHandle_ = -1;
+		return;
+	}
+
+	fx->StopKiBullet(effectHandle_);
 }
 
 void KiBlast::SetTarget(const VECTOR& targetPos, bool hasTarget)
@@ -123,16 +151,21 @@ void KiBlast::Update(void)
 	if (lifeTime_ <= 0.0f)
 	{
 		isDead_ = true;
+		StopEffect();
+		return;
 	}
+
+	UpdateEffect();
 }
 
-// 光の玉として描く
+// エフェクトが出ているときは、エフェクト側が描くので何もしない
+//   (エフェクトが出せないときだけ、光の玉として描く)
 //   ライティングを切る → 影がつかず黒っぽくならない
 //   加算ブレンド      → 光って見える
 //   Zバッファに書かない → 外側の光が後ろの物を四角く消さない
 void KiBlast::Draw(void)const
 {
-	if (isDead_)
+	if (isDead_ || effectHandle_ != -1)
 	{
 		return;
 	}
@@ -171,6 +204,7 @@ VECTOR KiBlast::GetPos(void) const
 void KiBlast::Hit(void)
 {
 	isDead_ = true;
+	StopEffect();
 }
 
 // ---------------------------------------------------------------------------

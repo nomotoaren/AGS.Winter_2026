@@ -35,6 +35,11 @@ namespace
     constexpr int KAMEHAME_TINT_G = 225;
     constexpr int KAMEHAME_TINT_B = 255;
 
+    // 気弾(KiShot_Bullet)
+    //   進行方向(dir)を向くための回転。尾や光の粒が前へ出てしまうときは、AXIS_SIGN を -1.0f にする
+    constexpr float KI_BULLET_AXIS_SIGN = 1.0f;
+    constexpr float KI_BULLET_PITCH_SIGN = 1.0f;	// 上下が逆に出るときは -1.0f
+
     // 再生中のエフェクトに変身の色をかける
     void ApplyTransformColor(int playHandle)
     {
@@ -44,6 +49,17 @@ namespace
             TRANSFORM_COLOR_G,
             TRANSFORM_COLOR_B,
             TRANSFORM_COLOR_A);
+    }
+
+    void CalcBulletRotation(const VECTOR& dir, float& rotX, float& rotY)
+    {
+        const float dx = dir.x * KI_BULLET_AXIS_SIGN;
+        const float dy = dir.y * KI_BULLET_AXIS_SIGN;
+        const float dz = dir.z * KI_BULLET_AXIS_SIGN;
+        const float horizontal = sqrtf(dx * dx + dz * dz);
+
+        rotY = atan2f(dx, dz);
+        rotX = -atan2f(dy, horizontal) * KI_BULLET_PITCH_SIGN;
     }
 
     void CalcDirRotation(const VECTOR& dir, float& rotX, float& rotY)
@@ -189,6 +205,8 @@ void EffekseerEffect::Init(void)
     kamehameId_ = LoadEffect("blue_laser.efkefc");
     bodySparkId_ = LoadEffect("BodySpark.efkefc");
     boostMoveId_ = LoadEffect("BoostMove.efkefc");
+    kiBulletId_ = LoadEffect("KiShot_Bullet.efkefc");
+    kiImpactId_ = LoadEffect("KiShot_Impact.efkefc");
 }
 
 void EffekseerEffect::Update(void)
@@ -205,6 +223,51 @@ void EffekseerEffect::Update(void)
 void EffekseerEffect::Draw(void)
 {
     DrawEffekseer3D();
+}
+
+void EffekseerEffect::UpdateKiBullet(int& handle, const VECTOR& pos, const VECTOR& dir, float scale) const
+{
+    if (kiBulletId_ == -1)
+    {
+        handle = -1;
+        return;
+    }
+
+    // 終わっていたら、出し直す(IsEffekseer3DEffectPlaying は、再生中が 0 / 終わっていたら 0 以外)
+    if (handle != -1 && IsEffekseer3DEffectPlaying(handle) != 0)
+    {
+        handle = -1;
+    }
+
+    if (handle == -1)
+    {
+        handle = PlayEffekseer3DEffect(kiBulletId_);
+
+        if (handle == -1)
+        {
+            return;
+        }
+
+        SetScalePlayingEffekseer3DEffect(handle, scale, scale, scale);
+    }
+
+    float rotX = 0.0f;
+    float rotY = 0.0f;
+    CalcBulletRotation(dir, rotX, rotY);
+
+    SetPosPlayingEffekseer3DEffect(handle, pos.x, pos.y, pos.z);
+    SetRotationPlayingEffekseer3DEffect(handle, rotX, rotY, 0.0f);
+}
+
+void EffekseerEffect::StopKiBullet(int& handle) const
+{
+    StopHandle(handle);
+}
+
+void EffekseerEffect::PlayKiImpact(const VECTOR& pos, float scale)
+{
+    // 1回流れて自然に消えるので、ハンドルは覚えない
+    PlayOnce(kiImpactId_, pos, 0.0f, scale, 1.0f);
 }
 
 void EffekseerEffect::StopAll(void)

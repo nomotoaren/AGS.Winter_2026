@@ -28,12 +28,12 @@ namespace PlayerConfig
 	namespace BoostMove
 	{
 		inline constexpr float SCALE = 10.0f;			// 大きさ
-		inline constexpr float OFFSET_Y = 30.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
+		inline constexpr float OFFSET_Y = 40.0f;		// 体の中心の高さ(プレイヤーの位置からの差)
 		inline constexpr float YAW_OFFSET_DEG = 0.0f;	// 進む向きとずれて見えたら 180 などにする(度)
+		inline constexpr float FORWARD_OFFSET = 40.0f;	// 進む向きへずらす距離(マイナスで後ろ)。輪の中心にプレイヤーが来るよう調整
 		inline constexpr bool ON_CHASE = true;			// 高速接近(SPACE)のとき
 		inline constexpr bool ON_RUN = true;			// 高速移動(走り / パッドのダッシュ)のとき
 		inline constexpr bool ON_DODGE = true;			// 回避ステップのとき
-		inline constexpr float FORWARD_OFFSET = 40.0f;	// 進む向きへずらす距離(マイナスで後ろ)。輪の中心にプレイヤーが来るよう調整
 	}
 
 	// 高速接近（弧を描いて敵へ近づく）
@@ -222,6 +222,10 @@ namespace PlayerConfig
 		inline constexpr float ANIM_FIRE_STEP = 6.0f;		// 腕が伸びきるフレーム(連打はここから再生し直す)
 		inline constexpr float CHAIN_QUEUE_DELAY = 0.05f;	// 1発目の前に押された分を、撃ってから何秒後に出すか
 		inline constexpr float CHAIN_HOLD_TIME = 0.25f;	// 連打のあと、これ以上押し続けたら溜めに入る(秒)
+
+		// 気弾のエフェクト(KiShot_Bullet.efkefc)
+		inline constexpr float IMPACT_EFFECT_SCALE = 4.0f;	// 当たったときの衝撃エフェクトの大きさ
+		inline constexpr float BULLET_EFFECT_SCALE = 4.0f;	// 大きさ。弾の当たり判定(半径12)に光の玉が合う値。大きく見せたいなら上げる
 	}
 
 	// 回避ステップ
@@ -229,7 +233,7 @@ namespace PlayerConfig
 	{
 		inline constexpr float SPEED_START = 30.0f;
 		inline constexpr float SPEED_END = 2.0f;
-		inline constexpr float DURATION = 0.20f;      
+		inline constexpr float DURATION = 0.20f;
 		inline constexpr float CHAIN_TIME = 0.18f;			// 次のステップを出せるまで(秒)
 		inline constexpr float LEAN = 0.15f;			// rad (回避アニメで体を大きく倒すので 0.5 → 0.15。元に戻すなら 0.5)
 		inline constexpr float LEAN_SMOOTH = 22.0f;

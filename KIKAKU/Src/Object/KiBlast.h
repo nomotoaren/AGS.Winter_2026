@@ -65,6 +65,10 @@ private:
 	// 向きを、目標の向きへ上限つきで曲げる
 	void SteerToTarget(float deltaTime);
 
+	// 気弾のエフェクト(KiShot_Bullet)を、弾の位置・向きに合わせる / 止める
+	void UpdateEffect(void);
+	void StopEffect(void);
+
 	// 右手のフレーム番号 (見つからなければ -1)
 	static int FindRightHandFrame(int modelHandle);
 
@@ -77,12 +81,14 @@ private:
 
 	bool isDead_ = false;
 
+	int effectHandle_ = -1;		// 気弾のエフェクト(出せなければ -1。そのときは球を描く)
+
 	bool homing_ = false;
 	bool lostTarget_ = false;	// 追い越したら、追尾をやめる
 	bool hasTarget_ = false;
 	VECTOR targetPos_ = {};
 
-	// 見た目
+	// 見た目(エフェクトが出せないときの、代わりの球)
 	static constexpr float RADIUS = 12.0f;		// 芯の半径
 	static constexpr float GLOW_SCALE = 1.7f;	// 外側の光の大きさ(芯の何倍か)
 };
