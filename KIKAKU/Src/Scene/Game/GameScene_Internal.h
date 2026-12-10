@@ -52,7 +52,7 @@ namespace GameSceneInternal
 	// 敵の当たり判定の半径
 	constexpr float ENEMY_HIT_RADIUS = 45.0f;
 	// ヒットエフェクトを出す高さ
-	constexpr float HIT_EFFECT_HEIGHT = 80.0f;
+	constexpr float HIT_EFFECT_HEIGHT = 120.0f;
 	// ダメージ表示を出す高さ
 	constexpr float POPUP_HEIGHT = 130.0f;
 

@@ -395,8 +395,12 @@ void Player::Update(void)
 	stateUpdate_();
 
 	// ロックオン中は、敵の方へ上下にも傾ける
+//   攻撃中は傾けない。ただし8段目(叩き落とし)だけは、上から殴るので傾ける
 	Quaternion logicRot = playerRotY_;
-	if (isLockOn_ && hasAttackTarget_ && !attack_.IsAttack())
+	const bool tiltInAttack =
+		attack_.IsAttack() && GetCombo() == cfg::Attack::MAX_COMBO;
+
+	if (isLockOn_ && hasAttackTarget_ && (!attack_.IsAttack() || tiltInAttack))
 	{
 		logicRot = playerRotY_.Mult(Quaternion::Euler({ lockOnPitch_, 0.0f, 0.0f }));
 	}

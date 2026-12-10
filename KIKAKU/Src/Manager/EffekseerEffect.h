@@ -65,6 +65,8 @@ public:
 
     void PlayHitEffect(const VECTOR& pos, float rotY);
 
+    void PlaySmashHit(const VECTOR& pos, float scale);
+
     // 気溜め(useTransformColor = true のときは、変身のエフェクトと同じ色にする)
     void PlayChargeEffect(const VECTOR& pos, bool useTransformColor = false);
     void UpdateChargeEffect(const VECTOR& pos) const;
@@ -134,4 +136,5 @@ private:
     int kamehameHandle_ = -1;
     int bodySparkHandle_ = -1;
     int boostMoveHandle_ = -1;
+    int smashHitId_ = -1;
 };

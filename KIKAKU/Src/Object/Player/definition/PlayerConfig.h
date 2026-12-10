@@ -74,8 +74,8 @@ namespace PlayerConfig
 
 		// コンボ中の瞬間移動
 		inline constexpr float WARP_DISTANCE = 90.0f;		// 4,6,7段目
-		inline constexpr float WARP_BACK_DISTANCE = 130.0f;	// 8段目
-		inline constexpr float WARP_HEIGHT = 200.0f;		// 8段目
+		inline constexpr float WARP_BACK_DISTANCE = 50.0f;	// 8段目
+		inline constexpr float WARP_HEIGHT = 130.0f;		// 8段目
 
 		inline constexpr int MAX_COMBO = 8;
 
@@ -93,6 +93,11 @@ namespace PlayerConfig
 			{ 0.40f, 0.50f },	// 7
 			{ 0.50f, 0.60f },	// 8
 		};
+	}
+
+	namespace SmashHit
+	{
+		constexpr float EFFECT_SCALE = 1.0f;	// 8段目・バニッシュの命中エフェクトの大きさ
 	}
 
 	// 先行入力(秒)

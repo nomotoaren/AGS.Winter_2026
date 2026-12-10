@@ -245,7 +245,15 @@ void GameScene::UpdateMeleeHit(void)
 		const float knock = (combo >= 1 && combo <= FINISH_COMBO) ? KNOCK_POWER[combo] : 0.0f;
 		enemy->AddKnockBack(hitDir, knock);
 
-		EffekseerEffect::GetInstance()->PlayHitEffect(HitEffectPos(*enemy), 0.0f);
+		if (isFinish)
+		{
+			EffekseerEffect::GetInstance()->PlaySmashHit(
+				HitEffectPos(*enemy), PlayerConfig::SmashHit::EFFECT_SCALE);
+		}
+		else
+		{
+			EffekseerEffect::GetInstance()->PlayHitEffect(HitEffectPos(*enemy), 0.0f);
+		}
 
 		if (isFinish)
 		{

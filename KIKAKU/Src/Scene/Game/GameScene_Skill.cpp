@@ -72,7 +72,8 @@ void GameScene::UpdateVanish(float dt)
 	const VECTOR slamDir = VNorm(VGet(vanishDir_.x, -0.8f, vanishDir_.z));
 	target->AddKnockBack(slamDir, PlayerConfig::Vanish::KNOCK);
 
-	EffekseerEffect::GetInstance()->PlayHitEffect(HitEffectPos(*target), 0.0f);
+	EffekseerEffect::GetInstance()->PlaySmashHit(
+		HitEffectPos(*target), PlayerConfig::SmashHit::EFFECT_SCALE);
 
 	ApplyHitImpact(
 		PlayerConfig::Vanish::HIT_STOP,

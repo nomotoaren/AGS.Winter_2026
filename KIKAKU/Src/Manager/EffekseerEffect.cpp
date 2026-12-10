@@ -8,6 +8,9 @@ EffekseerEffect* EffekseerEffect::instance_ = nullptr;
 
 namespace
 {
+    // 被弾(HIT)エフェクトの大きさ(1.0 = エフェクトを作ったときの大きさ)
+    constexpr float HIT_EFFECT_SCALE = 1.0f;
+
     // 変身のエフェクト(気溜め + 爆発)に共通でかける色(0~255)
     constexpr int TRANSFORM_COLOR_R = 255;
     constexpr int TRANSFORM_COLOR_G = 215;
@@ -198,7 +201,8 @@ void EffekseerEffect::Init(void)
     comboId_[5] = LoadEffect("meteo.efkefc");
 
     tutorialId_ = LoadEffect("nomotoaren.efkefc");
-    hitId_ = LoadEffect("Blast.efkefc");
+    hitId_ = LoadEffect("PunchHit.efkefc");
+    smashHitId_ = LoadEffect("SmashHit.efkefc");
     chargeId_ = LoadEffect("KiCharge.efkefc");
     transformChargeId_ = LoadEffect("MagicTornade2.efkefc");		// 読めなければ、普通の気溜めで代用する
     transformId_ = LoadEffect("Henshin.efkefc");
@@ -331,7 +335,19 @@ void EffekseerEffect::PlayComboEffect6(const VECTOR& pos, float rotY)
 
 void EffekseerEffect::PlayHitEffect(const VECTOR& pos, float rotY)
 {
-    PlayOnce(hitId_, pos, rotY, 10.0f, 1.0f);
+    PlayOnce(hitId_, pos, rotY, HIT_EFFECT_SCALE, 1.0f);
+}
+
+void EffekseerEffect::PlaySmashHit(const VECTOR& pos, float scale)
+{
+    // ファイルが無いときは、いつものHITにする
+    if (smashHitId_ == -1)
+    {
+        PlayHitEffect(pos, 0.0f);
+        return;
+    }
+
+    PlayOnce(smashHitId_, pos, 0.0f, scale, 1.0f);
 }
 
 void EffekseerEffect::PlayTransformEffect(const VECTOR& pos)
