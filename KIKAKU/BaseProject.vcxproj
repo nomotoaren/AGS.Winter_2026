@@ -44,7 +44,6 @@
     <ClCompile Include="Src\Scene\Game\GameScene_Skill.cpp" />
     <ClCompile Include="Src\Scene\Game\GameScene_UI.cpp" />
     <ClCompile Include="Src\Utility\DamageCalc.cpp" />
-    <ClCompile Include="Src\Manager\Playrecord.cpp" />
     <ClCompile Include="Src\Scene\Game\ClashSystem.cpp" />
     <ClCompile Include="Src\Manager\GameResult.cpp" />
     <ClCompile Include="Src\Scene\Gameclearscene.cpp" />
@@ -337,6 +336,7 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>MultiByte</CharacterSet>
     <EnableASAN>true</EnableASAN>
+    <UseDynamicDebugging>true</UseDynamicDebugging>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">

@@ -216,9 +216,6 @@
     <ClCompile Include="Src\Scene\Game\ClashSystem.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Manager\Playrecord.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="Src\Utility\DamageCalc.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>

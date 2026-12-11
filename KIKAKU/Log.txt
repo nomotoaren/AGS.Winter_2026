@@ -2,199 +2,196 @@
 1:ウインドウモードフラグが立てられました
 3:ＤＸライブラリの初期化処理開始
 5:	システムの情報を出力します
-6:		ＤＸライブラリ Ver3.24f
-11:		論理プロセッサの数 : 16
-13:		ＯＳ  Windows11 ( Build 26300  )
-114:		現時点のＣＰＵ動作速度：大体2.68GHz
-114:		ＭＭＸ命令を使用します
-115:		ＳＳＥ命令が使用可能です
-115:		ＳＳＥ２命令が使用可能です
-116:		ＣＰＵベンダ：GenuineIntel
-125:		ＣＰＵ名：12th Gen Intel(R) Core(TM) i7-12650H
-126:	ＣＯＭの初期化... 成功
-142:	非同期読み込み処理の初期化...成功
-143:	ファイルアクセス処理の初期化...成功
-148:	メモリ総量:32471.50MB  空きメモリ領域:16631.17MB 
-148:	タイマーの精度を検査します
-149:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
-149:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
-150:	 
-151:	ソフトの二重起動検査... 二重起動はされていませんでした
-153:	ウインドウクラスを登録します... 登録に成功しました
-156:	ウインドウモード起動用のウインドウを作成します
-157:	ディスプレイ情報のセットアップ開始
-158:		モニターの数：1  ディスプレイデバイスの数：8
-158:		No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　144Hz  96x96dpi
-164:	ディスプレイ情報のセットアップ完了
-164:	ウインドウ矩形 ( 432, 169 )-( 1472, 848 )
-170:	ウインドウの作成に成功しました
-170:	ウインドウを表示します
-189:	ＩＭＥを無効にしました
-190:	ウインドウスタイルをウインドウモード用に変更します... 完了
-233:	XInput DLL の読み込み中... 成功
-237:	DirectInput関係初期化処理
-237:		DirectInput8 の取得を試みます...成功
-325:			引き続き初期化処理... 初期化成功
-334:		ジョイパッドの初期化... 
-335:			XInput 対応コントローラーのチェックを開始します
-336:				XInput 対応コントローラー No.0 をチェック
-339:				XInput 対応コントローラー No.0 の接続は確認できませんでした
-340:				XInput 対応コントローラー No.1 をチェック
-341:				XInput 対応コントローラー No.1 の接続は確認できませんでした
-342:				XInput 対応コントローラー No.2 をチェック
-343:				XInput 対応コントローラー No.2 の接続は確認できませんでした
-346:				XInput 対応コントローラー No.3 をチェック
-346:				XInput 対応コントローラー No.3 の接続は確認できませんでした
-347:			XInput 対応コントローラーのチェック完了
-348:			DirectInput 対応ジョイパッドの列挙を開始します
-374:			DirectInput 対応ジョイパッドの列挙終了
-374:		ジョイパッドの初期化は正常に終了しました
-375:		マウスデバイスの初期化... 初期化成功
-376:		キーボードデバイスの初期化... 初期化成功
-381:	DirectInput 関連の初期化は正常に終了しました
-384:	WASAPI の初期化を行います
-388:		デバイス名 : スピーカー (Realtek(R) Audio)
-486:		デフォルト遅延時間 : 10.000 ms
-486:		最小遅延時間       : 3.000 ms
-487:		遅延時間           : 10.000 ms
-488:		チャンネル数  　   : 2 ch
-489:		量子化ビット深度   : 32 bit
-490:		有効ビット深度　   : 32 bit
-490:		サンプリングレート : 48000 Hz
-491:		データ形式         : 浮動小数点型
-891:		動作モード         : 共有モード
-891:	WASAPI の初期化は正常に終了しました
-898:	d3d11.dll の読み込み.... 成功
-910:	dxgi.dll の読み込み.... 成功
-917:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
-921:	IDXGIFactory2 を作成します.... 成功
-938:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
-939:	IDXGIAdapter を列挙
-940:		Adapter No.0 Desc:NVIDIA GeForce RTX 4060 Laptop GPU  VRAM:7956MB
-941:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
-942:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
-942:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
-943:	API D3D11CreateDevice のアドレスを取得します.... 成功
-944:	IDXGIAdapter を取得します.... 成功
-945:	IDXGIAdapter1 を取得します.... 成功
-946:	IDXGIAdapter2 を取得します.... 成功
-948:	IDXGIAdapter3 を取得します.... 成功
-949:	IDXGIAdapter4 を取得します.... 成功
-950:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
-950:	ID3D11Device オブジェクトを取得します.... 成功
-1046:	IDXGIDevice1 を取得します.... 成功
-1048:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
-1049:	[ウインドウモード 1024x640 ( 448, 207 )-( 1472, 847 )]
-1049:	IDXGISwapChain2 を作成します.... 成功
-1051:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
-1052:	IDXGIOutput を取得します.... 成功
-1054:	Graphics Device:Intel(R) UHD Graphics
-1054:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1055:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
-1055:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
-1056:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
-1056:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-1057:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-1059:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
-1060:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1060:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
-1061:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1061:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
-1062:	ＤＸＴ２テクスチャフォーマットは使えません
-1062:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
-1063:	ＤＸＴ４テクスチャフォーマットは使えません
-1063:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
-1064:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
-1064:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
-1066:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-1067:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-1067:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-1068:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-1068:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-1069:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-1069:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-1070:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-1070:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-1071:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-1071:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-1073:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-1073:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-1074:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1074:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-1075:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-1075:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-1076:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-1076:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-1077:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-1077:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-1079:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-1081:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-1081:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-1082:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-1082:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
-1083:	同時にレンダリングできるバッファの数:8
-1083:	最大テクスチャサイズ　幅:16384 高さ:16384
-1084:	標準描画用の頂点バッファの作成.... 成功
-1086:	シェーダーコード関係の初期化.... 成功
-1105:	各種シェーダー用定数バッファの作成.... 成功
-1109:	各種 ID3D11InputLayout の作成.... 成功
-1120:	画像の単純転送処理の初期化... 成功
-1122:	深度バッファを作成します.... 成功
-1124:	フォントの初期化を行います
-1126:	フォントの初期化は正常に終了しました
-1138:	文字コードバッファの初期化を行います... 完了しました
-1140:ＤＸライブラリの初期化処理終了
-1600:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Player\Run.mv1
-1601:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Player\Run.mv1
-2904:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\StageSelect\panel_detail.png がありません
-5048:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Warning_SE.mp3
-5049:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Warning_SE.mp3
-5058:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\BGM\GameScene_BGM.mp3
-5063:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\BGM\GameScene_BGM.mp3
-5066:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Walk_SE.mp3
-5068:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Walk_SE.mp3
-5070:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Iron_SE.mp3
-5072:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Iron_SE.mp3
-5076:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Wood_SE.mp3
-5077:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Wood_SE.mp3
-5082:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Put_Wood_SE.mp3
-5083:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Put_Wood_SE.mp3
-5084:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Broke_SE.mp3
-5084:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Broke_SE.mp3
-5097:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Success_SE.mp3
-5104:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Success_SE.mp3
-5362:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\WAZA\charge.mv1
-5636:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Moon\Moon.mv1
-5637:定数バッファ用の ID3D11Buffer の作成に失敗しました
+5:		ＤＸライブラリ Ver3.24f
+6:		論理プロセッサの数 : 16
+7:		ＯＳ  Windows11 ( Build 26300  )
+109:		現時点のＣＰＵ動作速度：大体2.67GHz
+109:		ＭＭＸ命令を使用します
+110:		ＳＳＥ命令が使用可能です
+110:		ＳＳＥ２命令が使用可能です
+111:		ＣＰＵベンダ：GenuineIntel
+113:		ＣＰＵ名：12th Gen Intel(R) Core(TM) i7-12650H
+113:	ＣＯＭの初期化... 成功
+126:	非同期読み込み処理の初期化...成功
+127:	ファイルアクセス処理の初期化...成功
+128:	メモリ総量:32471.50MB  空きメモリ領域:16859.14MB 
+129:	タイマーの精度を検査します
+129:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
+130:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
+131:	 
+132:	ソフトの二重起動検査... 二重起動はされていませんでした
+133:	ウインドウクラスを登録します... 登録に成功しました
+133:	ウインドウモード起動用のウインドウを作成します
+134:	ディスプレイ情報のセットアップ開始
+135:		モニターの数：1  ディスプレイデバイスの数：8
+135:		No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　144Hz  96x96dpi
+141:	ディスプレイ情報のセットアップ完了
+141:	ウインドウ矩形 ( 432, 169 )-( 1472, 848 )
+145:	ウインドウの作成に成功しました
+145:	ウインドウを表示します
+163:	ＩＭＥを無効にしました
+165:	ウインドウスタイルをウインドウモード用に変更します... 完了
+190:	XInput DLL の読み込み中... 成功
+193:	DirectInput関係初期化処理
+193:		DirectInput8 の取得を試みます...成功
+278:			引き続き初期化処理... 初期化成功
+285:		ジョイパッドの初期化... 
+285:			XInput 対応コントローラーのチェックを開始します
+291:				XInput 対応コントローラー No.0 をチェック
+292:				XInput 対応コントローラー No.0 の接続は確認できませんでした
+292:				XInput 対応コントローラー No.1 をチェック
+293:				XInput 対応コントローラー No.1 の接続は確認できませんでした
+293:				XInput 対応コントローラー No.2 をチェック
+294:				XInput 対応コントローラー No.2 の接続は確認できませんでした
+294:				XInput 対応コントローラー No.3 をチェック
+295:				XInput 対応コントローラー No.3 の接続は確認できませんでした
+295:			XInput 対応コントローラーのチェック完了
+295:			DirectInput 対応ジョイパッドの列挙を開始します
+321:			DirectInput 対応ジョイパッドの列挙終了
+321:		ジョイパッドの初期化は正常に終了しました
+322:		マウスデバイスの初期化... 初期化成功
+323:		キーボードデバイスの初期化... 初期化成功
+328:	DirectInput 関連の初期化は正常に終了しました
+332:	WASAPI の初期化を行います
+335:		デバイス名 : スピーカー (Realtek(R) Audio)
+338:		デフォルト遅延時間 : 10.000 ms
+338:		最小遅延時間       : 3.000 ms
+339:		遅延時間           : 10.000 ms
+340:		チャンネル数  　   : 2 ch
+341:		量子化ビット深度   : 32 bit
+342:		有効ビット深度　   : 32 bit
+343:		サンプリングレート : 48000 Hz
+345:		データ形式         : 浮動小数点型
+402:		動作モード         : 共有モード
+403:	WASAPI の初期化は正常に終了しました
+408:	d3d11.dll の読み込み.... 成功
+423:	dxgi.dll の読み込み.... 成功
+427:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
+441:	IDXGIFactory2 を作成します.... 成功
+458:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
+459:	IDXGIAdapter を列挙
+460:		Adapter No.0 Desc:NVIDIA GeForce RTX 4060 Laptop GPU  VRAM:7956MB
+461:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
+470:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
+471:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
+471:	API D3D11CreateDevice のアドレスを取得します.... 成功
+472:	IDXGIAdapter を取得します.... 成功
+473:	IDXGIAdapter1 を取得します.... 成功
+475:	IDXGIAdapter2 を取得します.... 成功
+476:	IDXGIAdapter3 を取得します.... 成功
+477:	IDXGIAdapter4 を取得します.... 成功
+478:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
+479:	ID3D11Device オブジェクトを取得します.... 成功
+571:	IDXGIDevice1 を取得します.... 成功
+572:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
+573:	[ウインドウモード 1024x640 ( 448, 207 )-( 1472, 847 )]
+573:	IDXGISwapChain2 を作成します.... 成功
+575:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
+576:	IDXGIOutput を取得します.... 成功
+577:	Graphics Device:Intel(R) UHD Graphics
+577:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+577:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
+578:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
+578:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
+579:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+579:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+580:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
+580:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+581:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
+581:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+582:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
+582:	ＤＸＴ２テクスチャフォーマットは使えません
+583:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
+583:	ＤＸＴ４テクスチャフォーマットは使えません
+583:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
+584:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
+584:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
+585:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+585:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+585:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+586:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+586:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+586:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+587:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+587:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+588:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+588:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+589:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+589:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+589:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+590:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+590:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+591:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+591:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+592:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+592:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+593:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+593:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+593:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+595:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+595:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+596:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+596:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
+596:	同時にレンダリングできるバッファの数:8
+597:	最大テクスチャサイズ　幅:16384 高さ:16384
+597:	標準描画用の頂点バッファの作成.... 成功
+598:	シェーダーコード関係の初期化.... 成功
+618:	各種シェーダー用定数バッファの作成.... 成功
+620:	各種 ID3D11InputLayout の作成.... 成功
+632:	画像の単純転送処理の初期化... 成功
+633:	深度バッファを作成します.... 成功
+634:	フォントの初期化を行います
+636:	フォントの初期化は正常に終了しました
+648:	文字コードバッファの初期化を行います... 完了しました
+652:ＤＸライブラリの初期化処理終了
+1133:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Player\Run.mv1
+1133:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Player\Run.mv1
+2369:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\StageSelect\panel_detail.png がありません
+5593:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Warning_SE.mp3
+5593:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Warning_SE.mp3
+5644:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\BGM\GameScene_BGM.mp3
+5644:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\BGM\GameScene_BGM.mp3
+5645:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Walk_SE.mp3
+5646:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Walk_SE.mp3
+5647:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Iron_SE.mp3
+5647:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Iron_SE.mp3
+5648:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Wood_SE.mp3
+5649:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Have_Wood_SE.mp3
+5650:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Put_Wood_SE.mp3
+5651:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Put_Wood_SE.mp3
+5652:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Broke_SE.mp3
+5653:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Broke_SE.mp3
+5653:File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Success_SE.mp3
+5655:Sound File Load Error : C:\2026_WinNomoto\KIKAKU\Data\Sound\SE\Success_SE.mp3
+5921:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\WAZA\charge.mv1
+6199:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Moon\Moon.mv1
+6200:定数バッファ用の ID3D11Buffer の作成に失敗しました
 
-5851:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Running.mv1
-5851:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Running.mv1
-5853:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Fast Run.mv1
-5854:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Fast Run.mv1
-5868:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_back.png がありません
-5871:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_fill.png がありません
-5872:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_gloss.png がありません
-5872:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_frame.png がありません
-5874:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_back.png がありません
-5875:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_fill.png がありません
-5877:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_gloss.png がありません
-5879:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_frame.png がありません
-5889:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_ring_player.png がありません
-13184:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_cmd_row_active.png がありません
-15677:ウインドウを閉じようとしています
-15687:ウインドウが破棄されようとしています
-15687:ソフトを終了する準備が整いました
-15726:フォントの初期化を行います
-15730:フォントの初期化は正常に終了しました
-15786:d3d11.dll の解放 1
-15787:dxgi.dll の解放 1
-15788:Direct3D11 のオブジェクト数を出力
-15788:Direct3D11 のオブジェクト合計数 : 0
-15788:DirectInput 関連の終了処理... 完了
-15791:サウンド関連の終了処理... 完了
-15799:ウィンドウ関連の終了処理... 完了
-15860:ＣＯＭを終了... 完了
-15862:
-15871:Alloc memory dump
-15872:	Total size:0(0.000kb)  Alloc num:0
-15873:
+6398:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Running.mv1
+6399:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Running.mv1
+6400:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Fast Run.mv1
+6400:Model File Open Error : C:\2026_WinNomoto\KIKAKU\Data\Model\Enemy\Animation\Fast Run.mv1
+6414:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_back.png がありません
+6415:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_fill.png がありません
+6416:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_hp_gloss.png がありません
+6418:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_back.png がありません
+6444:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_fill.png がありません
+6445:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_thin_gloss.png がありません
+6454:画像ファイル C:\2026_WinNomoto\KIKAKU\Data\Image\UI\hud_ring_player.png がありません
+21703:ウインドウを閉じようとしています
+21709:ウインドウが破棄されようとしています
+21710:ソフトを終了する準備が整いました
+21738:フォントの初期化を行います
+21742:フォントの初期化は正常に終了しました
+21799:d3d11.dll の解放 1
+21800:dxgi.dll の解放 1
+21800:Direct3D11 のオブジェクト数を出力
+21801:Direct3D11 のオブジェクト合計数 : 0
+21801:DirectInput 関連の終了処理... 完了
+21804:サウンド関連の終了処理... 完了
+21813:ウィンドウ関連の終了処理... 完了
+21863:ＣＯＭを終了... 完了
+21865:
+21870:Alloc memory dump
+21872:	Total size:0(0.000kb)  Alloc num:0
+21872:
