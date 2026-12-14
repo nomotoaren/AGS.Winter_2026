@@ -177,12 +177,12 @@ void Player::InitAnimation(const std::string& animDir)
 	// çUåÇ
 	add(ANIM_TYPE::ATTACK01, "Attack01.mv1", 60.0f);
 	add(ANIM_TYPE::ATTACK02, "Attack02.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK03, "Attack03.mv1", 80.0f);
-	add(ANIM_TYPE::ATTACK04, "Attack04.mv1", 80.0f);
-	add(ANIM_TYPE::ATTACK05, "Attack05.mv1", 85.0f);
-	add(ANIM_TYPE::ATTACK06, "Attack01.mv1", 80.0f);
-	add(ANIM_TYPE::ATTACK07, "Attack07.mv1", 65.0f);
-	add(ANIM_TYPE::ATTACK08, "Attack08.mv1", 65.0f);
+	add(ANIM_TYPE::ATTACK03, "Attack03.mv1", 60.0f);
+	add(ANIM_TYPE::ATTACK04, "Attack04.mv1", 60.0f);
+	add(ANIM_TYPE::ATTACK05, "Attack05.mv1", 60.0f);
+	add(ANIM_TYPE::ATTACK06, "Attack06.mv1", 60.0f);
+	add(ANIM_TYPE::ATTACK07, "Attack07.mv1", 60.0f);
+	add(ANIM_TYPE::ATTACK08, "Attack08.mv1", 60.0f);
 
 	// ãCíeÅEÇ©ÇﬂÇÕÇﬂîgÅEãCó≠Çﬂ
 	add(ANIM_TYPE::KI_BLAST, "KiBlast.mv1", cfg::KiShot::ANIM_SPEED);

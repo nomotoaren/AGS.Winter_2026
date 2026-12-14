@@ -427,10 +427,6 @@ private:
 	// ©•ª‚ÅˆÚ“®‚µ‚Ä‚¢‚éó‘Ô‚©
 	bool IsFloatSelfMove(void) const;
 
-	// •‚—VˆÚ“®’†‚Ì‹r‚Ìƒ|[ƒY
-	void InitLegFrames(void);
-	void UpdateLegPose(void);
-
 	// •`‰æŒn
 	void DrawShadow(void);
 	void DrawKiBlast(void);

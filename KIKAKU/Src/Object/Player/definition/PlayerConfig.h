@@ -70,7 +70,7 @@ namespace PlayerConfig
 		inline constexpr float FOLLOW_RATE = 0.25f;		// 1フレームで縮める割合
 		inline constexpr float NEXT_PLAY_RATE_THRESHOLD = 0.75f;	// 次の段へ進めるモーションの割合
 		inline constexpr float COMBO8_FOLLOW_END = 0.50f;	// 秒
-		inline constexpr float STEP_MAX_TIME = 1.2f;		// 1段が始まってからこの秒数で必ず終わらせる(保険)
+		inline constexpr float STEP_MAX_TIME = 1.2f;		// 1段が始まってからこの秒数で必ず終わらせる
 
 		// コンボ中の瞬間移動
 		inline constexpr float WARP_DISTANCE = 90.0f;		// 4,6,7段目

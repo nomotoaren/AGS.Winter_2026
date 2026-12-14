@@ -2362,3 +2362,89 @@
 [MEM] after enemies              1366.5 MB  graph:44
 [MEM] GameScene dtor start       1366.6 MB  graph:56
 [MEM] GameScene dtor end         1366.6 MB  graph:55
+[MEM] Init start                  831.4 MB  graph:18
+[MEM] after player               1052.0 MB  graph:34
+[MEM] after stage                1066.1 MB  graph:36
+[MEM] after skydome              1066.1 MB  graph:36
+[MEM] after posteffect           1070.3 MB  graph:37
+[MEM] after enemies              1366.4 MB  graph:44
+[MEM] GameScene dtor start       1369.2 MB  graph:37
+[MEM] GameScene dtor end         1369.2 MB  graph:36
+[MEM] Init start                  823.6 MB  graph:18
+[MEM] after player               1052.3 MB  graph:34
+[MEM] after stage                1066.4 MB  graph:36
+[MEM] after skydome              1066.4 MB  graph:36
+[MEM] after posteffect           1070.7 MB  graph:37
+[MEM] after enemies              1366.9 MB  graph:44
+[MEM] GameScene dtor start       1453.3 MB  graph:43
+[MEM] GameScene dtor end         1453.3 MB  graph:42
+[MEM] Init start                  831.3 MB  graph:18
+[MEM] after player               1051.9 MB  graph:34
+[MEM] after stage                1066.0 MB  graph:36
+[MEM] after skydome              1066.0 MB  graph:36
+[MEM] after posteffect           1070.2 MB  graph:37
+[MEM] after enemies              1366.4 MB  graph:44
+[MEM] GameScene dtor start       1362.1 MB  graph:37
+[MEM] GameScene dtor end         1362.1 MB  graph:36
+[MEM] Init start                  831.3 MB  graph:18
+[MEM] after player               1052.0 MB  graph:34
+[MEM] after stage                1066.1 MB  graph:36
+[MEM] after skydome              1066.1 MB  graph:36
+[MEM] after posteffect           1070.3 MB  graph:37
+[MEM] after enemies              1366.2 MB  graph:44
+[MEM] GameScene dtor start       1365.7 MB  graph:37
+[MEM] GameScene dtor end         1365.7 MB  graph:36
+[MEM] Init start                  831.7 MB  graph:18
+[MEM] after player               1060.2 MB  graph:34
+[MEM] after stage                1066.6 MB  graph:36
+[MEM] after skydome              1066.6 MB  graph:36
+[MEM] after posteffect           1070.8 MB  graph:37
+[MEM] after enemies              1366.6 MB  graph:44
+[MEM] GameScene dtor start       1367.1 MB  graph:37
+[MEM] GameScene dtor end         1367.1 MB  graph:36
+[MEM] Init start                  831.2 MB  graph:18
+[MEM] after player               1051.7 MB  graph:34
+[MEM] after stage                1065.8 MB  graph:36
+[MEM] after skydome              1065.8 MB  graph:36
+[MEM] after posteffect           1070.0 MB  graph:37
+[MEM] after enemies              1366.0 MB  graph:44
+[MEM] GameScene dtor start       1365.4 MB  graph:37
+[MEM] GameScene dtor end         1365.4 MB  graph:36
+[MEM] Init start                  823.6 MB  graph:18
+[MEM] after player               1052.6 MB  graph:34
+[MEM] after stage                1059.0 MB  graph:36
+[MEM] after skydome              1059.0 MB  graph:36
+[MEM] after posteffect           1063.2 MB  graph:37
+[MEM] after enemies              1358.8 MB  graph:44
+[MEM] GameScene dtor start       1283.1 MB  graph:37
+[MEM] GameScene dtor end         1283.1 MB  graph:36
+[MEM] Init start                  831.5 MB  graph:18
+[MEM] after player               1044.4 MB  graph:34
+[MEM] after stage                1065.4 MB  graph:36
+[MEM] after skydome              1065.4 MB  graph:36
+[MEM] after posteffect           1069.6 MB  graph:37
+[MEM] after enemies              1366.3 MB  graph:44
+[MEM] GameScene dtor start       1261.2 MB  graph:37
+[MEM] GameScene dtor end         1261.2 MB  graph:36
+[MEM] Init start                  831.3 MB  graph:18
+[MEM] after player               1051.7 MB  graph:34
+[MEM] after stage                1065.8 MB  graph:36
+[MEM] after skydome              1065.8 MB  graph:36
+[MEM] after posteffect           1070.0 MB  graph:37
+[MEM] after enemies              1366.2 MB  graph:44
+[MEM] GameScene dtor start       1274.0 MB  graph:37
+[MEM] GameScene dtor end         1274.0 MB  graph:36
+[MEM] Init start                  831.6 MB  graph:18
+[MEM] after player               1052.1 MB  graph:34
+[MEM] after stage                1066.2 MB  graph:36
+[MEM] after skydome              1066.2 MB  graph:36
+[MEM] after posteffect           1070.4 MB  graph:37
+[MEM] after enemies              1366.5 MB  graph:44
+[MEM] GameScene dtor start       1368.7 MB  graph:37
+[MEM] GameScene dtor end         1368.7 MB  graph:36
+[MEM] Init start                  831.5 MB  graph:18
+[MEM] after player               1060.2 MB  graph:34
+[MEM] after stage                1066.6 MB  graph:36
+[MEM] after skydome              1066.6 MB  graph:36
+[MEM] after posteffect           1070.8 MB  graph:37
+[MEM] after enemies              1366.5 MB  graph:44
