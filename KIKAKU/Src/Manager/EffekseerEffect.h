@@ -54,18 +54,18 @@ public:
     void Delete(void) const;
 
     // チュートリアルエフェクト
-    void PlayTutorialEffect(const VECTOR& pos, float rotY);
+    void PlayTutorialEffect(const VECTOR& pos, float rotY) const;
 
-    void PlayComboEffect(const VECTOR& pos, float rotY);
-    void PlayComboEffect2(const VECTOR& pos, float rotY);
-    void PlayComboEffect3(const VECTOR& pos, float rotY);
-    void PlayComboEffect4(const VECTOR& pos, float rotY);
-    void PlayComboEffect5(const VECTOR& pos, float rotY);
-    void PlayComboEffect6(const VECTOR& pos, float rotY);
+    void PlayComboEffect(const VECTOR& pos, float rotY) const;
+    void PlayComboEffect2(const VECTOR& pos, float rotY) const;
+    void PlayComboEffect3(const VECTOR& pos, float rotY) const;
+    void PlayComboEffect4(const VECTOR& pos, float rotY) const;
+    void PlayComboEffect5(const VECTOR& pos, float rotY) const;
+    void PlayComboEffect6(const VECTOR& pos, float rotY) const;
 
-    void PlayHitEffect(const VECTOR& pos, float rotY);
+    void PlayHitEffect(const VECTOR& pos, float rotY) const;
 
-    void PlaySmashHit(const VECTOR& pos, float scale);
+    void PlaySmashHit(const VECTOR& pos, float scale) const;
 
     // 気溜め(useTransformColor = true のときは、変身のエフェクトと同じ色にする)
     void PlayChargeEffect(const VECTOR& pos, bool useTransformColor = false);
@@ -73,7 +73,7 @@ public:
     void StopChargeEffect(void);
 
     // 変身の瞬間の爆発エフェクト
-    void PlayTransformEffect(const VECTOR& pos);
+    void PlayTransformEffect(const VECTOR& pos) const;
 
     // かめはめ波(溜め → 発射 が1つのエフェクトになっている)
     //   speed: 再生速度(発射の瞬間を、ゲーム側の発射タイミングに合わせる)
@@ -98,7 +98,14 @@ public:
     void StopKiBullet(int& handle) const;
 
     // 気弾が敵に当たったときの衝撃(KiShot_Impact)。1回流れて自然に消える
-    void PlayKiImpact(const VECTOR& pos, float scale);
+    void PlayKiImpact(const VECTOR& pos, float scale) const;
+
+    // ビッグバン(敵の大技)。弾(BigBang_Ball)は、気弾と同じく毎フレーム呼んで追従させる
+    void UpdateBigBangBall(int& handle, const VECTOR& pos, const VECTOR& dir, float scale) const;
+    void StopBigBangBall(int& handle) const;
+
+    // ビッグバンの爆発(BigBang_Explosion)。1回流れて自然に消える
+    void PlayBigBangExplosion(const VECTOR& pos, float scale) const;
 
     // 再生中のエフェクトをすべて止める(シーンを切り替えるときに使う)
     void StopAll(void);
@@ -130,6 +137,8 @@ private:
     int boostMoveId_ = -1;
     int kiBulletId_ = -1;				// 気弾(KiShot_Bullet.efkefc)
     int kiImpactId_ = -1;				// 気弾が当たったとき(KiShot_Impact.efkefc)
+    int bigBangBallId_ = -1;			// ビッグバンの弾(BigBang_Ball.efkefc)
+    int bigBangExplosionId_ = -1;		// ビッグバンの爆発(BigBang_Explosion.efkefc)
 
     // 再生中のハンドル
     int chargeHandle_ = -1;

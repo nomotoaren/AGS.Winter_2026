@@ -21,7 +21,7 @@ bool MeleeEnemy::UpdateKiCharge(float deltaTime, const VECTOR& playerPos)
 		return false;
 	}
 
-	animationController_->Play((int)ANIM_TYPE::IDLE);
+	// 溜めのアニメは SetAIState で始める(毎フレーム Play するとやり直しになる)
 
 	LookAtPlayerWithPitchLimit(playerPos);
 
@@ -36,6 +36,11 @@ bool MeleeEnemy::UpdateKiCharge(float deltaTime, const VECTOR& playerPos)
 		// 撃ったあとに少し隙を作る
 		SetAIState(AI_STATE::WAIT);
 		aiTimer_ = -kRecoverTime;
+
+		// 腕が伸びきったところから再生する(気弾が出る瞬間に合わせる)
+		animationController_->ClearEndLoop();
+		animationController_->Play((int)ANIM_TYPE::KI_BLAST, false,
+			kKiFireStep, -1.0f, false, true);
 	}
 
 	transform_.Update();
@@ -83,6 +88,10 @@ void MeleeEnemy::UpdateBlasts(float deltaTime)
 				boom.Init(blast.GetPos(), kBigBangRadius, 0.01f, kBarrageBigDamage);
 				boom.SetHuge(true);
 				areaBlasts_.push_back(boom);
+
+				// 爆発のエフェクト(大きさは、爆発の半径 kBigBangRadius に合わせる)
+				EffekseerEffect::GetInstance()->PlayBigBangExplosion(
+					blast.GetPos(), kBigBangEffectScale);
 
 				blast.Kill();
 			}
@@ -201,19 +210,12 @@ void MeleeEnemy::SetBigBlastPos(const VECTOR& pos)
 
 void MeleeEnemy::CancelAttacksForHeatUp(void)
 {
-	// すでに撃っている気弾と、範囲攻撃を全て消す(停止させる)
 	blasts_.clear();
 	areaBlasts_.clear();
 
-	// 技の途中だった場合に備えて、状態を待機状態に戻しておく
 	EndBeam();
 }
 
-//----------------------------------------------------------------------
-// 突進
-//----------------------------------------------------------------------
-
-// 溜め → 警告の球を出す
 bool MeleeEnemy::UpdateBigCharge(float deltaTime, const VECTOR& playerPos)
 {
 	if (aiState_ != AI_STATE::BIG_CHARGE)
@@ -221,7 +223,7 @@ bool MeleeEnemy::UpdateBigCharge(float deltaTime, const VECTOR& playerPos)
 		return false;
 	}
 
-	animationController_->Play((int)ANIM_TYPE::IDLE);
+	// 溜めのアニメは SetAIState で始める
 
 	LookAtPlayerWithPitchLimit(playerPos);
 
@@ -446,7 +448,7 @@ bool MeleeEnemy::UpdateKiBarrage(float deltaTime, const VECTOR& playerPos)
 		return false;
 	}
 
-	animationController_->Play((int)ANIM_TYPE::IDLE);
+	// 溜めのアニメは SetAIState で始める(毎フレーム Play するとやり直しになる)
 
 	LookAtPlayerWithPitchLimit(playerPos);
 
@@ -603,8 +605,7 @@ bool MeleeEnemy::UpdateSlam(float deltaTime, const VECTOR& playerPos)
 
 	if (aiState_ == AI_STATE::SLAM_RISE)
 	{
-		animationController_->Play((int)ANIM_TYPE::IDLE);
-
+		// 溜めのアニメは SetAIState で始める
 		if (!slamLocked_)
 		{
 			// 上昇して溜める
@@ -642,7 +643,8 @@ bool MeleeEnemy::UpdateSlam(float deltaTime, const VECTOR& playerPos)
 				slamDir_ = (VSize(dir) > kEpsilon) ? VNorm(dir) : VGet(0.0f, -1.0f, 0.0f);
 
 				SetAIState(AI_STATE::SLAM_DIVE);
-				animationController_->Play((int)ANIM_TYPE::ATTACK06, false);
+				animationController_->ClearEndLoop();
+				animationController_->Play((int)ANIM_TYPE::ATTACK08, false);
 			}
 		}
 

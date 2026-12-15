@@ -206,7 +206,12 @@ void MeleeEnemy::UpdateAIWait(const AIContext& ctx)
 {
 	aiTimer_ += ctx.deltaTime;
 
-	animationController_->Play((int)ANIM_TYPE::IDLE);
+	// 気弾を撃ったあとの隙の間は、撃つアニメを見せる(それ以外は待機)
+	if (aiTimer_ >= 0.0f ||
+		animationController_->GetPlayType() != (int)ANIM_TYPE::KI_BLAST)
+	{
+		animationController_->Play((int)ANIM_TYPE::IDLE);
+	}
 
 	// 隙の間(aiTimer_ がマイナス)は動かない。それ以外は、プレイヤーの周りをゆっくり漂う
 	if (aiTimer_ >= 0.0f)
@@ -431,7 +436,7 @@ void MeleeEnemy::UpdateAIBoostAttack(const AIContext& ctx)
 		isBoostChase_ = true;
 		boostChaseTimer_ = 0.0f;
 
-		animationController_->Play((int)ANIM_TYPE::FAST_RUN);
+		animationController_->Play((int)ANIM_TYPE::BOOST_CHASE);
 	}
 
 	boostChaseTimer_ += ctx.deltaTime;
@@ -470,7 +475,7 @@ void MeleeEnemy::UpdateAIBoostAttack(const AIContext& ctx)
 
 	transform_.pos = VAdd(transform_.pos, VScale(boostDir, boostMove));
 
-	animationController_->Play((int)ANIM_TYPE::FAST_RUN);
+	animationController_->Play((int)ANIM_TYPE::BOOST_CHASE);
 }
 
 // 攻撃距離まで近づいて、4連撃を開始する

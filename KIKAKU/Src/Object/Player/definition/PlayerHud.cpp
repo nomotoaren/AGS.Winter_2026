@@ -6,6 +6,7 @@
 #include "../../../Manager/SceneManager.h"
 #include "../../../Manager/InputManager.h"
 #include "../../../Manager/PadInput.h"
+#include "../../../Manager/GameProgress.h"
 #include "../Player.h"
 #include "../definition/PlayerConfig.h"
 #include "../../Common/HudDraw.h"
@@ -40,7 +41,6 @@ namespace
 
 	// コンボ表示(右中)
 	constexpr float COMBO_HOLD_TIME = 1.3f;		// コンボ終了後も表示を残す時間
-	constexpr float COMBO_POP_TIME = 0.18f;
 
 	// ダメージ数字
 	constexpr float POPUP_TIME = 0.9f;
@@ -375,15 +375,24 @@ void PlayerHud::Draw(const Player& player)
 	const float iconY = sh - MARGIN_Y * s - iconR - 8.0f * s;
 
 	const float barRight = iconX - iconR * 0.35f;	// 右端はアイコンの裏にもぐらせる
-	const float textRight = iconX - iconR - 8.0f * s;	// 文字の右端はアイコンの手前
+	const float textRight = iconX - iconR - 26.0f * s;
 	const float barW = BAR_WIDTH * s;
 	const float barH = BAR_HEIGHT * s;
 	const float barX = barRight - barW;
 	const float barY = iconY - 26.0f * s;
 
-	// ---- 名前(バーの上、右寄せ) ----
-	DrawStringRight((int)textRight, (int)(barY - 38.0f * s),
-		name_.c_str(), GetColor(255, 255, 255), fontName_);
+	// ---- Lv と名前(バーの上、右寄せ。名前の左に Lv を金色で出す) ----
+	{
+		const int nameW = GetDrawStringWidthToHandle(name_.c_str(), (int)name_.size(), fontName_);
+
+		char lvBuf[16];
+		std::snprintf(lvBuf, sizeof(lvBuf), "Lv.%d", GameProgress::Get().level);
+
+		DrawStringRight((int)textRight, (int)(barY - 38.0f * s),
+			name_.c_str(), GetColor(255, 255, 255), fontName_);
+		DrawStringRight((int)(textRight - nameW - 14.0f * s), (int)(barY - 34.0f * s),
+			lvBuf, GetColor(255, 205, 80), fontSmall_);
+	}
 
 	// ---- HPバー(画像。重なる体力ゲージで、層ごとに色が違い、減った分は赤い) ----
 	const int layerNum = HudImage::DrawLayeredHp(barX, barY, barW, barH, s,
@@ -533,19 +542,24 @@ void PlayerHud::Draw(const Player& player)
 	DrawCircleAA(iconX, iconY - iconR * 0.28f, iconR * 0.72f, 48, GetColor(255, 255, 255), TRUE);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	// 飾り枠(画像。リングの外側が iconR + 6 になるように大きさをそろえる)
+	// 飾り枠(画像)。羽つきの枠が無いときは、今までの輪、それも無ければ円の線
+	const int wingFrame = PlayerHudImage::Load("hud_frame_player.png");
 	const int ring = PlayerHudImage::Load("hud_ring_player.png");
 
-	if (ring != -1)
+	if (wingFrame != -1 || ring != -1)
 	{
-		const float half = (iconR + 6.0f * s) * (80.0f / 74.0f);
+		// 羽つきの枠(480px)は輪の外側が 160px、今までの輪(320px)は 148px の位置にある
+		const int img = (wingFrame != -1) ? wingFrame : ring;
+		const float half = (wingFrame != -1)
+			? (iconR + 6.0f * s) * (240.0f / 160.0f)
+			: (iconR + 6.0f * s) * (80.0f / 74.0f);
 
-		DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, ring, TRUE);
+		DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, img, TRUE);
 
 		if (flashTimer_ > 0.0f)
 		{
 			SetDrawBlendMode(DX_BLENDMODE_ADD, 150);
-			DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, ring, TRUE);
+			DrawExtendGraphF(iconX - half, iconY - half, iconX + half, iconY + half, img, TRUE);
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 		}
 	}
@@ -686,44 +700,6 @@ void PlayerHud::DrawObjective(void) const
 	// 目的の文字(右寄せ)
 	DrawStringRight((int)(right - 10.0f * s), (int)(stripY + stripH * 0.5f - 11.0f * s),
 		objective_.c_str(), GetColor(255, 255, 255), fontSmall_);
-}
-
-// 右中のコンボ表示
-void PlayerHud::DrawCombo(void) const
-{
-	if (shownCombo_ <= 0 || comboHold_ <= 0.0f)
-	{
-		return;
-	}
-
-	int sw = 0;
-	int sh = 0;
-	GetDrawScreenSize(&sw, &sh);
-	const float s = sw / BASE_WIDTH;
-
-	// 終わりかけは薄くする
-	float alpha = 1.0f;
-
-	if (comboHold_ < 0.4f)
-	{
-		alpha = comboHold_ / 0.4f;
-	}
-
-	// 増えた瞬間は少し跳ねる
-	const float pop = (comboPop_ > 0.0f) ? (comboPop_ / COMBO_POP_TIME) : 0.0f;
-
-	const int right = (int)(sw - 80.0f * s);
-	const int baseY = (int)(sh * 0.46f - pop * 14.0f * s);
-
-	SetDrawBlendMode(DX_BLENDMODE_ALPHA, (int)(255.0f * alpha));
-
-	DrawStringRight(right, baseY, "COMBO", GetColor(255, 170, 40), fontSmall_);
-
-	char buf[16];
-	std::snprintf(buf, sizeof(buf), "%d", shownCombo_);
-	DrawStringRight(right, (int)(baseY + 20.0f * s), buf, GetColor(255, 255, 255), fontCombo_);
-
-	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 // 敵に当たった位置に出るダメージ数字

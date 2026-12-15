@@ -18,6 +18,8 @@ namespace
 	int hFrame = -1;
 	int hRingEnemy = -1;
 	int hRingPlayer = -1;
+	int hWingEnemy = -1;
+	int hWingPlayer = -1;
 
 	// 読み込み(読み込み済みなら、そのまま返す。消えていたら、読み直す)
 	//   handle が -2 のものは「読めなかった」印。もう試さない(毎フレーム読みにいくと、ログが出続けて重くなる)
@@ -167,4 +169,30 @@ void HudImage::DrawRing(bool isEnemy, float cx, float cy, float r)
 	// 画像の輪が、半径 r の位置に来るように、少し大きく描く
 	const float d = r * 1.08f;
 	DrawExtendGraphF(cx - d, cy - d, cx + d, cy + d, ring, TRUE);
+}
+
+bool HudImage::DrawWingFrame(bool isEnemy, float cx, float cy, float r, bool flash)
+{
+	const int wing = isEnemy
+		? Load(hWingEnemy, "Data/Image/UI/hud_frame_enemy.png")
+		: Load(hWingPlayer, "Data/Image/UI/hud_frame_player.png");
+
+	if (wing == -1)
+	{
+		return false;
+	}
+
+	// 画像(480x480)は、輪の外側が中心から 160px の位置にある。それが半径 r に来るように大きさを決める
+	const float half = r * (240.0f / 160.0f);
+
+	DrawExtendGraphF(cx - half, cy - half, cx + half, cy + half, wing, TRUE);
+
+	if (flash)
+	{
+		SetDrawBlendMode(DX_BLENDMODE_ADD, 150);
+		DrawExtendGraphF(cx - half, cy - half, cx + half, cy + half, wing, TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+	}
+
+	return true;
 }

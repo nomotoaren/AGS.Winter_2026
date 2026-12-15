@@ -5,8 +5,8 @@ class SceneManager;
 
 class AnimationController
 {
-	
-public :
+
+public:
 
 	// アニメーションデータ
 	struct Animation
@@ -28,8 +28,10 @@ public :
 	void Add(int type, const std::string& path, float speed);
 
 	// アニメーション再生
-	void Play(int type, bool isLoop = true, 
-		float startStep = 0.0f, float endStep = -1.0f, bool isStop = false, bool isForce = false);
+	//   blendTime: 前のアニメから混ぜる時間(秒)。負なら標準(0.18秒)、0 なら混ぜずに切り替える
+	void Play(int type, bool isLoop = true,
+		float startStep = 0.0f, float endStep = -1.0f, bool isStop = false, bool isForce = false,
+		float blendTime = -1.0f);
 
 	void Update(void);
 
@@ -50,7 +52,7 @@ public :
 
 	float GetPlayRate(void) const;
 
-private :
+private:
 
 	// モデルのハンドルID
 	int modelId_;
@@ -76,4 +78,3 @@ private :
 	float switchLoopReverse_;
 
 };
-

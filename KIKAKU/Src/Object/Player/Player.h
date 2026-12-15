@@ -404,7 +404,8 @@ private:
 	bool isDead_;
 
 	// 初期化
-	void InitAnimation(const std::string& animDir);
+	//   playIdle: 最後に待機アニメを再生するか(変身の入れ替え中は false)
+	void InitAnimation(const std::string& animDir, bool playIdle = true);
 	void InitFrames(void);
 
 	// 状態遷移
@@ -502,7 +503,8 @@ private:
 
 	// 変身
 	void UpdateTransform(void);
-	void ApplyForm(FORM form);
+	//   playIdle: false にすると、待機アニメを再生しない(変身の入れ替え中に、アニメの続きをそのまま流すため)
+	void ApplyForm(FORM form, bool playIdle = true);
 
 	float attackEndTimer_;
 	float attackBuffer_;	// 攻撃ボタンの先行入力(残り秒数)

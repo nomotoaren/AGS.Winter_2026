@@ -41,6 +41,12 @@ public:
 		GUARD,
 		GUARD_BREAK,
 		SPECIAL01,
+		ATTACK07,
+		ATTACK08,
+		KI_BLAST,		// 気弾を撃つ
+		CHARGE,			// 気を溜める
+		BARRAGE,		// 気弾の連射(Special2)
+		BOOST_CHASE,	// 高速接近・突進(Flying)
 	};
 
 	MeleeEnemy(Player& player);
@@ -178,6 +184,7 @@ private:
 	bool TryReactToPlayerAttack(float distance);
 	void StartGuard(void);
 	void StartDodge(void);
+	void PlayChargeAnim(void);	// 気を溜めるアニメを始める(終盤の区間をループ。MeleeEnemy_Anim.cpp)
 
 	// 攻撃
 	void StartMeleeAttack(void);

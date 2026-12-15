@@ -43,6 +43,10 @@ namespace
     constexpr float KI_BULLET_AXIS_SIGN = 1.0f;
     constexpr float KI_BULLET_PITCH_SIGN = 1.0f;	// 上下が逆に出るときは -1.0f
 
+    // ビッグバン
+    constexpr float BIG_BANG_BALL_AXIS_SIGN = 1.0f;		// 弾の向きが逆に出るときは -1.0f
+    constexpr float BIG_BANG_EXPLOSION_SPEED = 1.0f;	// 爆発の再生速度
+
     // 再生中のエフェクトに変身の色をかける
     void ApplyTransformColor(int playHandle)
     {
@@ -188,29 +192,21 @@ bool EffekseerEffect::KeepPlaying(int effectId, int& handle, bool active, float 
     return false;
 }
 
-//------------------------------------------------------------
-// 初期化・更新・描画・解放
-//------------------------------------------------------------
 void EffekseerEffect::Init(void)
 {
-    comboId_[0] = LoadEffect("Fiyaer.efkefc");
-    comboId_[1] = LoadEffect("mizu.efkefc");
-    comboId_[2] = LoadEffect("kori.efkefc");
-    comboId_[3] = LoadEffect("bakuhatu.efkefc");
-    comboId_[4] = LoadEffect("comboLast.efkefc");
-    comboId_[5] = LoadEffect("meteo.efkefc");
-
     tutorialId_ = LoadEffect("nomotoaren.efkefc");
     hitId_ = LoadEffect("PunchHit.efkefc");
     smashHitId_ = LoadEffect("SmashHit.efkefc");
     chargeId_ = LoadEffect("KiCharge.efkefc");
-    transformChargeId_ = LoadEffect("MagicTornade2.efkefc");		// 読めなければ、普通の気溜めで代用する
+    transformChargeId_ = LoadEffect("KiCharge_Yellow.efkefc");
     transformId_ = LoadEffect("Henshin.efkefc");
     kamehameId_ = LoadEffect("blue_laser.efkefc");
     bodySparkId_ = LoadEffect("BodySpark.efkefc");
     boostMoveId_ = LoadEffect("BoostMove.efkefc");
     kiBulletId_ = LoadEffect("KiShot_Bullet.efkefc");
     kiImpactId_ = LoadEffect("KiShot_Impact.efkefc");
+    bigBangBallId_ = LoadEffect("BigBang_Ball.efkefc");
+    bigBangExplosionId_ = LoadEffect("BigBang_Explosion.efkefc");
 }
 
 void EffekseerEffect::Update(void)
@@ -268,10 +264,57 @@ void EffekseerEffect::StopKiBullet(int& handle) const
     StopHandle(handle);
 }
 
-void EffekseerEffect::PlayKiImpact(const VECTOR& pos, float scale)
+void EffekseerEffect::PlayKiImpact(const VECTOR& pos, float scale) const
 {
     // 1回流れて自然に消えるので、ハンドルは覚えない
     PlayOnce(kiImpactId_, pos, 0.0f, scale, 1.0f);
+}
+
+void EffekseerEffect::UpdateBigBangBall(int& handle, const VECTOR& pos, const VECTOR& dir, float scale) const
+{
+    if (bigBangBallId_ == -1)
+    {
+        handle = -1;
+        return;
+    }
+
+    // 終わっていたら出し直す(弾が飛んでいる間は、ずっと出し続ける)
+    if (handle != -1 && IsEffekseer3DEffectPlaying(handle) != 0)
+    {
+        handle = -1;
+    }
+
+    if (handle == -1)
+    {
+        handle = PlayEffekseer3DEffect(bigBangBallId_);
+
+        if (handle == -1)
+        {
+            return;
+        }
+
+        SetScalePlayingEffekseer3DEffect(handle, scale, scale, scale);
+    }
+
+    // 進む向きに合わせる(気弾と同じ計算)
+    const float dx = dir.x * BIG_BANG_BALL_AXIS_SIGN;
+    const float dy = dir.y * BIG_BANG_BALL_AXIS_SIGN;
+    const float dz = dir.z * BIG_BANG_BALL_AXIS_SIGN;
+    const float horizontal = sqrtf(dx * dx + dz * dz);
+
+    SetPosPlayingEffekseer3DEffect(handle, pos.x, pos.y, pos.z);
+    SetRotationPlayingEffekseer3DEffect(handle, -atan2f(dy, horizontal), atan2f(dx, dz), 0.0f);
+}
+
+void EffekseerEffect::StopBigBangBall(int& handle) const
+{
+    StopHandle(handle);
+}
+
+void EffekseerEffect::PlayBigBangExplosion(const VECTOR& pos, float scale) const
+{
+    // 1回流れて自然に消えるので、ハンドルは覚えない
+    PlayOnce(bigBangExplosionId_, pos, 0.0f, scale, BIG_BANG_EXPLOSION_SPEED);
 }
 
 void EffekseerEffect::StopAll(void)
@@ -298,47 +341,47 @@ void EffekseerEffect::Delete(void) const
 //------------------------------------------------------------
 // 1回だけ流すエフェクト
 //------------------------------------------------------------
-void EffekseerEffect::PlayTutorialEffect(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayTutorialEffect(const VECTOR& pos, float rotY) const
 {
     PlayOnce(tutorialId_, pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[0], pos, rotY, 5.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect2(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect2(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[1], pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect3(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect3(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[2], pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect4(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect4(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[3], pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect5(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect5(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[4], pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayComboEffect6(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayComboEffect6(const VECTOR& pos, float rotY) const
 {
     PlayOnce(comboId_[5], pos, rotY, 50.0f, COMBO_SPEED);
 }
 
-void EffekseerEffect::PlayHitEffect(const VECTOR& pos, float rotY)
+void EffekseerEffect::PlayHitEffect(const VECTOR& pos, float rotY) const
 {
     PlayOnce(hitId_, pos, rotY, HIT_EFFECT_SCALE, 1.0f);
 }
 
-void EffekseerEffect::PlaySmashHit(const VECTOR& pos, float scale)
+void EffekseerEffect::PlaySmashHit(const VECTOR& pos, float scale) const
 {
     // ファイルが無いときは、いつものHITにする
     if (smashHitId_ == -1)
@@ -350,7 +393,7 @@ void EffekseerEffect::PlaySmashHit(const VECTOR& pos, float scale)
     PlayOnce(smashHitId_, pos, 0.0f, scale, 1.0f);
 }
 
-void EffekseerEffect::PlayTransformEffect(const VECTOR& pos)
+void EffekseerEffect::PlayTransformEffect(const VECTOR& pos) const
 {
     const int handle = PlayOnce(transformId_, pos, 0.0f,
         TRANSFORM_BURST_SCALE, TRANSFORM_BURST_SPEED);

@@ -41,7 +41,7 @@ public:
 	bool IsFrozen(void) const { return isFrozen_; }
 
 	// 当たったときなどに消す
-	void Kill(void) { isDead_ = true; }
+	void Kill(void);
 
 	// 当たったときのダメージ(省略すると3)
 	void SetDamage(int damage) { damage_ = damage; }
@@ -82,4 +82,8 @@ private:
 	float homingDelay_ = 0.0f;
 	bool useFixedGoal_ = false;
 	VECTOR fixedGoal_ = VGet(0.0f, 0.0f, 0.0f);
+
+	// ビッグバンの弾のエフェクト(出せないときは -1。そのときは Draw が球で代わりに描く)
+	int bigBangHandle_ = -1;
+	void StopBigBangEffect(void);
 };

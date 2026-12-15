@@ -13,6 +13,11 @@ namespace HudImage
 	// 丸いアイコンの飾り枠(中心 cx,cy / 半径 r)
 	void DrawRing(bool isEnemy, float cx, float cy, float r);
 
+	// 羽つきの飾り枠(hud_frame_player.png / hud_frame_enemy.png)
+	//   r = 輪の外側の半径。画像が無ければ false を返す(呼ぶ側で今までの輪を描く)
+	//   flash が true のあいだ光る(被弾の合図)
+	bool DrawWingFrame(bool isEnemy, float cx, float cy, float r, bool flash);
+
 	// コマンド一覧の1行の帯
 	enum class RowKind
 	{
@@ -21,11 +26,11 @@ namespace HudImage
 		DISABLED	// 今は使えない
 	};
 
-	// 帯を描く(x,y,w,h = 見えている帯の大きさ。画像の余白ぶんは、中でふくらませる)
-	void DrawCommandRow(RowKind kind, float x, float y, float w, float h);
+	//// 帯を描く(x,y,w,h = 見えている帯の大きさ。画像の余白ぶんは、中でふくらませる)
+	//void DrawCommandRow(RowKind kind, float x, float y, float w, float h);
 
-	// コマンド一覧の見出し
-	void DrawCommandHeader(float x, float y, float w, float h);
+	//// コマンド一覧の見出し
+	//void DrawCommandHeader(float x, float y, float w, float h);
 
 	// ボタンの絵(例: "key_f" "pad_a" "pad_plus" "hold")。Data/Image/UI/icon_○○.png を読む
 	// 高さ h にそろえた横幅を返す(画像が無いときは 0)

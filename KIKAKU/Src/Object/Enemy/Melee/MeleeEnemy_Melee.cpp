@@ -115,7 +115,7 @@ void MeleeEnemy::StartMeleeAttack(void)
 	attackTimer_ = 0.0f;
 	hasAttackHit_ = false;
 
-	animationController_->Play((int)ANIM_TYPE::ATTACK01, false);
+	animationController_->Play((int)kMeleeSteps[0].anim, false);
 }
 
 // 攻撃中の処理
@@ -141,7 +141,8 @@ bool MeleeEnemy::UpdateAttack(float deltaTime, const VECTOR& playerPos)
 	}
 
 	// 次の攻撃へ
-	if (attackTimer_ >= kComboInterval)
+	// その段のアニメが終わって、少し間をおいてから次の段へ
+	if (attackTimer_ >= MeleeStepTime(attackCombo_) + kComboGap)
 	{
 		AdvanceCombo();
 	}
@@ -225,8 +226,8 @@ void MeleeEnemy::AdvanceCombo(void)
 
 	if (attackCombo_ <= kMaxCombo)
 	{
-		// ATTACK01~04 は連番(2段目なら ATTACK02)
-		const int animType = (int)ANIM_TYPE::ATTACK01 + (attackCombo_ - 1);
+		// 各段のアニメは kMeleeSteps(MeleeEnemy_Internal.h)で決める
+		const int animType = (int)kMeleeSteps[attackCombo_ - 1].anim;
 		animationController_->Play(animType, false);
 		return;
 	}
@@ -273,7 +274,7 @@ bool MeleeEnemy::UpdateRush(float deltaTime, const VECTOR& playerPos)
 	// 構え: その場でプレイヤーを見て溜める(この間は避けやすい)
 	if (aiState_ == AI_STATE::RUSH_READY)
 	{
-		animationController_->Play((int)ANIM_TYPE::IDLE);
+		// 構えのアニメは SetAIState で始める(毎フレーム Play するとやり直しになる)
 
 		LookAtPlayerWithPitchLimit(playerPos);
 
@@ -289,7 +290,8 @@ bool MeleeEnemy::UpdateRush(float deltaTime, const VECTOR& playerPos)
 			aiState_ = AI_STATE::RUSH;
 			aiTimer_ = 0.0f;
 
-			animationController_->Play((int)ANIM_TYPE::ATTACK06, false);
+			animationController_->ClearEndLoop();
+			animationController_->Play((int)ANIM_TYPE::BOOST_CHASE);
 		}
 
 		transform_.Update();
@@ -374,7 +376,7 @@ bool MeleeEnemy::UpdateGrab(float deltaTime, const VECTOR& playerPos)
 
 		transform_.pos = VAdd(transform_.pos, VScale(VNorm(toPlayer), step));
 
-		animationController_->Play((int)ANIM_TYPE::FAST_RUN);
+		animationController_->Play((int)ANIM_TYPE::BOOST_CHASE);
 	}
 	else
 	{

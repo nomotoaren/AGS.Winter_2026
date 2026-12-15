@@ -57,39 +57,14 @@ void MeleeEnemy::Init(void)
 	transform_.quaRotLocal =
 		Quaternion::Euler(0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f);
 
+	// 開始時の向き
+	transform_.quaRot =
+		Quaternion::Euler(0.0f, AsoUtility::Deg2RadF(kStartYawDeg), 0.0f);
+	damageRot_ = transform_.quaRot;
+
 	transform_.Update();
 
 	InitHud(displayName_, hp_);
-}
-
-void MeleeEnemy::InitAnimation(void)
-{
-	std::string path = Application::PATH_MODEL + "Enemy/Animation/";
-	animationController_ = std::make_unique<AnimationController>(transform_.modelId);
-
-	animationController_->Add((int)ANIM_TYPE::IDLE, path + "Idle.mv1", 20.0f);
-	animationController_->Add((int)ANIM_TYPE::RUN, path + "Running.mv1", 20.0f);
-	animationController_->Add((int)ANIM_TYPE::FAST_RUN, path + "Fast Run.mv1", 20.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK01, path + "Attack01.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK02, path + "Attack02.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK03, path + "Attack03.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK04, path + "Attack04.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK05, path + "Attack05.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::ATTACK06, path + "Attack06.mv1", 45.0f);
-	animationController_->Add((int)ANIM_TYPE::DAMAGE, path + "Damage.mv1", 60.0f);
-	animationController_->Add((int)ANIM_TYPE::GUARD, path + "Block.mv1", 60.0f);
-	animationController_->Add((int)ANIM_TYPE::GUARD_BREAK, path + "GuardBreak.mv1", 20.0f);
-	animationController_->Add((int)ANIM_TYPE::SPECIAL01, path + "Special01.mv1", 40.0f);
-
-	// ギャリック砲の出どころにする手のフレーム
-	leftHandFrame_ = MV1SearchFrame(transform_.modelId, "mixamorig:LeftHand");
-	rightHandFrame_ = MV1SearchFrame(transform_.modelId, "mixamorig:RightHand");
-
-	// 脚のポーズ(走るアニメの間だけ使う)
-	legPose_.Init(transform_.modelId);
-	hasPrevPos_ = false;
-
-	animationController_->Play((int)ANIM_TYPE::IDLE);
 }
 
 void MeleeEnemy::Update(void)
@@ -588,6 +563,25 @@ void MeleeEnemy::SetAIState(AI_STATE state)
 		enemyKi_ = 0.0f;
 	}
 
+	// 状態が始まるときに、その技のアニメを1回だけ始める(毎フレーム Play すると、やり直しになるため)
+	switch (state)
+	{
+	case AI_STATE::KI_CHARGE:
+	case AI_STATE::BIG_CHARGE:
+	case AI_STATE::SLAM_RISE:
+	case AI_STATE::RUSH_READY:
+		PlayChargeAnim();
+		break;
+
+	case AI_STATE::KI_BARRAGE:
+		animationController_->ClearEndLoop();
+		animationController_->Play((int)ANIM_TYPE::BARRAGE, false);
+		break;
+
+	default:
+		break;
+	}
+
 	// 大技は、名前を画面に出す
 	switch (state)
 	{
@@ -638,14 +632,6 @@ void MeleeEnemy::LookAtPlayer(void)
 }
 
 // 攻撃
-bool MeleeEnemy::IsAttackHitTiming(void) const
-{
-	return
-		isAttack_ &&
-		attackTimer_ >= ATTACK_HIT_START &&
-		attackTimer_ <= ATTACK_HIT_END;
-}
-
 bool MeleeEnemy::HasAttackHit(void) const
 {
 	return hasAttackHit_;

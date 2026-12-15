@@ -139,7 +139,8 @@ void Player::Init(void)
 	ChangeState(STATE::PLAY);
 }
 
-void Player::InitAnimation(const std::string& animDir)
+// playIdle: 最後に待機アニメを再生するか(変身の入れ替え中は、続きのアニメを呼び出し側が流すので false)
+void Player::InitAnimation(const std::string& animDir, bool playIdle)
 {
 	const std::string basePath =
 		Application::PATH_MODEL + kFormData[(int)FORM::BASE].animDir;
@@ -174,15 +175,15 @@ void Player::InitAnimation(const std::string& animDir)
 	add(ANIM_TYPE::LOCK_BACK_RUN, "Running Back.mv1", 20.0f);
 	add(ANIM_TYPE::BOOST_CHASE, "Flying.mv1", 40.0f);
 
-	// 攻撃
-	add(ANIM_TYPE::ATTACK01, "Attack01.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK02, "Attack02.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK03, "Attack03.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK04, "Attack04.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK05, "Attack05.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK06, "Attack06.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK07, "Attack07.mv1", 60.0f);
-	add(ANIM_TYPE::ATTACK08, "Attack08.mv1", 60.0f);
+	// 攻撃 (速さは PlayerConfig の Attack::ANIM_SPEED で変える)
+	add(ANIM_TYPE::ATTACK01, "Attack01.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK02, "Attack02.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK03, "Attack03.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK04, "Attack04.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK05, "Attack05.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK06, "Attack06.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK07, "Attack07.mv1", cfg::Attack::ANIM_SPEED);
+	add(ANIM_TYPE::ATTACK08, "Attack08.mv1", cfg::Attack::ANIM_SPEED);
 
 	// 気弾・かめはめ波・気溜め
 	add(ANIM_TYPE::KI_BLAST, "KiBlast.mv1", cfg::KiShot::ANIM_SPEED);
@@ -204,7 +205,10 @@ void Player::InitAnimation(const std::string& animDir)
 	add(ANIM_TYPE::GUARD_BREAK, "GuardBreak.mv1", 20.0f);
 
 	// 初期アニメーション
-	animationController_->Play((int)ANIM_TYPE::IDLE);
+	if (playIdle)
+	{
+		animationController_->Play((int)ANIM_TYPE::IDLE);
+	}
 }
 
 // モデルのフレームを探し直す(モデルが変わったら呼ぶ)
@@ -218,7 +222,8 @@ void Player::InitFrames(void)
 }
 
 // 形態を切り替える(モデル、アニメ、フレームを作り直す)
-void Player::ApplyForm(FORM form)
+//   playIdle: false にすると、待機アニメを再生しない(変身の入れ替え中に、アニメの続きをそのまま流すため)
+void Player::ApplyForm(FORM form, bool playIdle)
 {
 	const FormData& data = kFormData[(int)form];
 
@@ -236,7 +241,7 @@ void Player::ApplyForm(FORM form)
 	transform_.Update();
 
 	// アニメーションとフレーム
-	InitAnimation(data.animDir);
+	InitAnimation(data.animDir, playIdle);
 	InitFrames();
 
 	// 古いモデルの残像は消す
@@ -276,10 +281,11 @@ void Player::UpdateTransform(void)
 
 			movePow_ = AsoUtility::VECTOR_ZERO;
 
-			// 変身アニメを1回だけ流す
+			// 変身アニメを1回だけ流す(待機から、時間をかけてなめらかに構えへつなぐ)
 			animationController_->ClearEndLoop();
 			animationController_->Play((int)ANIM_TYPE::TRANSFORM, false,
-				0.0f, cfg::Transform::ANIM_END_STEP, false, true);
+				0.0f, cfg::Transform::ANIM_END_STEP, false, true,
+				cfg::Transform::START_BLEND);
 
 			formChange_.Start(next == FORM::SUPER, transform_.pos);
 		}
@@ -298,12 +304,14 @@ void Player::UpdateTransform(void)
 	// モーションの途中でモデルを差し替える
 	if (result.swap)
 	{
-		ApplyForm(nextForm_);
+		// 待機アニメは再生しない(再生すると、次の Play が待機から混ざって、ポーズが飛ぶ)
+		ApplyForm(nextForm_, false);
 
-		// 差し替えたモデルで、変身アニメの続きを流す
+		// 差し替えたモデルで、変身アニメの続きを、混ぜずにそのまま流す
 		animationController_->ClearEndLoop();
 		animationController_->Play((int)ANIM_TYPE::TRANSFORM, false,
-			result.step, cfg::Transform::ANIM_END_STEP, false, true);
+			result.step, cfg::Transform::ANIM_END_STEP, false, true,
+			0.0f);
 
 		// 変身するときだけ画面を揺らす
 		if (formChange_.IsToSuper())

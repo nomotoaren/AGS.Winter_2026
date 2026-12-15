@@ -98,13 +98,6 @@ void MeleeEnemy::Draw(void)
 	DrawDebug();
 }
 
-//----------------------------------------------------------------------
-// デバッグモード
-//   F1: 開く / 閉じる
-//   1~9, 0: 対応する技を出す(待機中のときだけ)
-//   F2: 敵の自動の行動選択を止める / 動かす
-//   提出するときは、下の kDebugModeEnabled を false にする
-//----------------------------------------------------------------------
 void MeleeEnemy::DrawDebug(void)
 {
 	constexpr bool kDebugModeEnabled = true;
@@ -492,6 +485,11 @@ void MeleeEnemy::DrawAuraColumn(const VECTOR& base, float rate) const
 // 脚のポーズ: 走るアニメの間だけ、浮遊のポーズへ寄せる(計算は FloatLegPose)
 void MeleeEnemy::UpdateLegPose(float deltaTime)
 {
+	if constexpr (!kUseFloatLegPose)
+	{
+		return;
+	}
+
 	constexpr float kLegRefSpeed = 270.0f;	// 横移動の量 1.0 とみなす速さ(1秒あたり)
 	constexpr float kLegBobSpeed = 2.0f;	// プレイヤーの Float::BOB_SPEED と同じ
 

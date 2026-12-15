@@ -130,6 +130,7 @@ public:
 private:
 
 	static constexpr float BASE_WIDTH = 1500.0f;	// Šî€‚É‚·‚é‰æ–Ê‚Ì‰¡•
+	static constexpr float COMBO_POP_TIME = 0.18f;	// ƒRƒ“ƒ{‚ª‘‚¦‚½uŠÔ‚Ì‰‰o‚Ì’·‚³
 
 	struct DamagePopup
 	{

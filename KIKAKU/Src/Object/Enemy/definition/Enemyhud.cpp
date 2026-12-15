@@ -6,11 +6,11 @@
 #include "../../../Manager/SceneManager.h"
 #include "EnemyHudLayout.h"
 #include "../../Common/HudDraw.h"
+#include "../../Common/HudImage.h"
 #include "EnemyHud.h"
 
 using HudDraw::DrawStringRight;
 using HudDraw::HpLayerColor;
-using HudDraw::DrawLayeredHp;
 
 namespace
 {
@@ -163,7 +163,7 @@ void EnemyHud::Draw(void)
 	const float iconY = a.iconY;
 
 	const float barRight = a.barRight;
-	const float textRight = iconX - iconR - 8.0f * s;	// 文字の右端はアイコンの手前
+	const float textRight = iconX - iconR - 26.0f * s;	// 羽を避けて、文字の右端を左へ
 	const float barW = BAR_WIDTH * s;
 	const float barH = BAR_HEIGHT * s;
 	const float barX = barRight - barW;
@@ -191,9 +191,9 @@ void EnemyHud::Draw(void)
 		dark, TRUE);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	// 重なる体力ゲージ(層ごとに色が違い、減った分は赤く残る)
-	const int layerNum = DrawLayeredHp(barX, barY, barW, barH, s,
-		(float)hp_, delayedHp_, (float)maxHp_, frameColor, frameThick);
+	// 重なる体力ゲージ(画像。層ごとに色が違い、減った分は赤く残る。画像が無いときはコード描画)
+	const int layerNum = HudImage::DrawLayeredHp(barX, barY, barW, barH, s,
+		(float)hp_, delayedHp_, (float)maxHp_, flashTimer_ > 0.0f);
 
 	// 残りの層の数(「x4」)をバーの左に出す
 	if (layerNum > 0)
@@ -226,8 +226,12 @@ void EnemyHud::Draw(void)
 	DrawCircleAA(iconX, iconY - iconR * 0.28f, iconR * 0.72f, 48, GetColor(255, 255, 255), TRUE);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 
-	DrawCircleAA(iconX, iconY, iconR, 48, GetColor(165, 90, 210), FALSE, 4.0f * s);
-	DrawCircleAA(iconX, iconY, iconR + 5.0f * s, 48, frameColor, FALSE, 2.0f * s);
+	// 飾り枠(画像。無いときは今までの輪)
+	if (!HudImage::DrawWingFrame(true, iconX, iconY, iconR + 5.0f * s, flashTimer_ > 0.0f))
+	{
+		DrawCircleAA(iconX, iconY, iconR, 48, GetColor(165, 90, 210), FALSE, 4.0f * s);
+		DrawCircleAA(iconX, iconY, iconR + 5.0f * s, 48, frameColor, FALSE, 2.0f * s);
+	}
 
 	const int tw = GetDrawStringWidthToHandle(iconText_.c_str(), (int)iconText_.size(), fontIcon_);
 	DrawStringToHandle((int)(iconX - tw * 0.5f), (int)(iconY - 20.0f * s),

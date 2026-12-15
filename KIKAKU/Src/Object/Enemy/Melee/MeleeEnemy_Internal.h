@@ -14,6 +14,8 @@ namespace MeleeEnemyInternal
 	// 共通の部品(EnemyUtil)も、この名前空間から使えるようにする
 	using namespace EnemyUtil;
 
+	// ゲーム開始時の向き
+	inline constexpr float kStartYawDeg = 180.0f;
 	// 高さの範囲
 	constexpr float kMinHeight = 100.0f;
 	constexpr float kMaxHeight = 2000.0f;
@@ -57,6 +59,47 @@ namespace MeleeEnemyInternal
 	constexpr float kMeleeHitHeight = 150.0f;		// 近接攻撃が当たる高さの差
 	constexpr int   kComboDamage = 10;
 	constexpr int   kFinisherDamage = 30;			// 4段目
+	inline constexpr bool kUseFloatLegPose = false;
+
+	// 攻撃アニメ(プレイヤーと同じアニメ。30fps で作ってあり、再生速度は PlayerConfig::Attack::ANIM_SPEED と同じ)
+	inline constexpr float kAttackAnimSpeed = 40.0f;
+	inline constexpr float kHitDelayFrames = 2.0f;		// 拳が当たるフレームから、判定を出すまでのフレーム数
+	inline constexpr float kHitLengthFrames = 3.0f;		// 判定を出す長さ(フレーム)
+	inline constexpr float kComboGap = 0.2f;			// アニメが終わってから、次の段へ進むまでの間(秒)
+
+	// 近接コンボの各段(★どの段にどのアニメを使うかは、ここだけ変える)
+	//   anim: 再生するアニメ / frames: そのアニメの長さ(フレーム) / hitFrame: 拳・足が当たるフレーム
+	struct MeleeStep
+	{
+		MeleeEnemy::ANIM_TYPE anim;
+		float frames;
+		float hitFrame;
+	};
+
+	inline constexpr MeleeStep kMeleeSteps[kMaxCombo] =
+	{
+		{ MeleeEnemy::ANIM_TYPE::ATTACK01, 15.0f, 4.0f },
+		{ MeleeEnemy::ANIM_TYPE::ATTACK02, 13.0f, 2.0f },
+		{ MeleeEnemy::ANIM_TYPE::ATTACK03,  8.0f, 2.0f },
+		{ MeleeEnemy::ANIM_TYPE::ATTACK04, 14.0f, 3.0f },	// 4段目(締め)
+	};
+
+	// 段(1~kMaxCombo)のアニメの長さ(秒)
+	inline float MeleeStepTime(int combo)
+	{
+		if (combo < 1 || combo > kMaxCombo)
+		{
+			return 0.0f;
+		}
+
+		return kMeleeSteps[combo - 1].frames / kAttackAnimSpeed;
+	}
+
+	// 気弾・気溜めのアニメ(プレイヤーの KiShot / Charge と同じ値)
+	inline constexpr float kKiFireStep = 6.0f;				// 気弾アニメで、腕が伸びきるフレーム(ここから再生する)
+	inline constexpr float kChargeAnimLoopStart = 40.0f;
+	inline constexpr float kChargeAnimLoopEnd = 45.0f;
+	inline constexpr float kChargeAnimLoopSpeed = 5.0f;
 
 	// 気弾
 	constexpr float kKiChargeTime = 0.8f;			// 気を溜める時間(秒)。この間に避ける・近づける
@@ -218,13 +261,14 @@ namespace MeleeEnemyInternal
 	constexpr float kBigBangOriginUp = 60.0f;		// 撃つ位置を胸より上へずらす量
 	constexpr int   kBigBangCount = 3;				// 撃つ発数
 	constexpr int   kBigBangCountEnraged = 5;		// HPが半分以下のとき
+	constexpr float kBigBangEffectScale = 1.0f;		// 爆発エフェクトの大きさ(1.0 = エフェクトを作った大きさ)。爆発の範囲(420)に合わせて変える
 	constexpr float kBarrageSpeedVar = 0.4f;		// 連射の弾の速さのばらつき(0.4 で ±40%)
 	constexpr float kBarrageHomingDelayRand = 0.5f;	// 曲がり始めるまでの時間のばらつき(秒)
 	constexpr int   kBarrageDamage = 6;
 	constexpr float kBarrageCoolTime = 12.0f;
 	constexpr float kBarrageRecoverTime = 1.0f;
 
-	// 急降下(上昇 → 狙いを固定 → 急降下)
+	// 急降下
 	constexpr float kSlamHeight = 420.0f;			// プレイヤーより上へ上がる高さ
 	constexpr float kSlamRiseSpeed = 8.0f;			// 1/60秒あたり
 	constexpr float kSlamChargeTime = 0.9f;			// 上昇して溜める時間

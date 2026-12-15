@@ -53,16 +53,14 @@ namespace
 		return dup;
 	}
 
-	// ---- アニメの切り替えを なめらかにつなぐ (クロスフェード) ----
-	//   切り替えた瞬間に前のアニメを外すと、ポーズが1フレームで飛んでカクッとなる。
-	//   前のアニメをしばらく付けたままにして、BLEND_TIME 秒かけて新しいアニメへ重みを移す。
-	//   (ヘッダを変えずに済むよう、コントローラごとの状態はここで持つ)
+	// 標準の混ぜる時間(秒)
 	constexpr float BLEND_TIME = 0.18f;
 
 	struct BlendState
 	{
-		int prevAttachNo = -1;	// フェードアウト中の前のアニメ
-		float time = 0.0f;		// 経過時間
+		int prevAttachNo = -1;			// フェードアウト中の前のアニメ
+		float time = 0.0f;				// 経過時間
+		float duration = BLEND_TIME;	// 混ぜる長さ(秒)
 	};
 
 	std::map<const AnimationController*, BlendState>& BlendStates(void)
@@ -138,7 +136,7 @@ void AnimationController::Add(int type, const std::string& path, float speed)
 }
 
 void AnimationController::Play(int type, bool isLoop,
-	float startStep, float endStep, bool isStop, bool isForce)
+	float startStep, float endStep, bool isStop, bool isForce, float blendTime)
 {
 
 	// 登録されていない種類は再生しない(空のデータで再生するとTポーズになる)
@@ -158,8 +156,11 @@ void AnimationController::Play(int type, bool isLoop,
 			blend.prevAttachNo = -1;
 		}
 
-		// 同じアニメを頭から再生し直すとき (気弾の連射など) は、つながず すぐ切り替える
-		const bool doBlend = (playType_ != -1 && playType_ != type);
+		// 混ぜる時間(負なら標準)
+		const float blendSec = (blendTime < 0.0f) ? BLEND_TIME : blendTime;
+
+		// 同じアニメを頭から再生し直すとき (気弾の連射など) や、混ぜる時間が 0 のときは、つながず すぐ切り替える
+		const bool doBlend = (blendSec > 0.0f && playType_ != -1 && playType_ != type);
 
 		if (playType_ != -1)
 		{
@@ -168,6 +169,7 @@ void AnimationController::Play(int type, bool isLoop,
 				// 前のアニメは外さずに残して、Update() でだんだん薄くする
 				blend.prevAttachNo = playAnim_.attachNo;
 				blend.time = 0.0f;
+				blend.duration = blendSec;
 				MV1SetAttachAnimBlendRate(modelId_, blend.prevAttachNo, 1.0f);
 			}
 			else
@@ -205,13 +207,6 @@ void AnimationController::Play(int type, bool isLoop,
 			playAnim_.totalTime = MV1GetAttachAnimTotalTime(modelId_, playAnim_.attachNo);
 
 		}
-
-		//printfDx(
-		//	"ANIM type:%d totalTime:%f speed:%f\n",
-		//	type,
-		//	playAnim_.totalTime,
-		//	playAnim_.speed
-		//);
 
 		// アニメーションループ
 		isLoop_ = isLoop;
@@ -305,7 +300,7 @@ void AnimationController::Update(void)
 		BlendState& blend = it->second;
 		blend.time += deltaTime;
 
-		float t = blend.time / BLEND_TIME;
+		float t = (blend.duration > 0.0f) ? blend.time / blend.duration : 1.0f;
 		if (t > 1.0f) t = 1.0f;
 		const float rate = t * t * (3.0f - 2.0f * t);	// 出だしと終わりをゆっくり
 

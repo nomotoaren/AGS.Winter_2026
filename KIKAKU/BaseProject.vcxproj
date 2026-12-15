@@ -27,9 +27,11 @@
     <ClCompile Include="Src\Manager\Camera\Camera_Kamehame.cpp" />
     <ClCompile Include="Src\Object\Enemy\Melee\MeleeEnemy_AI.cpp" />
     <ClCompile Include="Src\Object\Enemy\definition\EnemyFactory.cpp" />
+    <ClCompile Include="Src\Object\Enemy\Melee\MeleeEnemy_Anim.cpp" />
     <ClCompile Include="Src\Object\Enemy\Melee\MeleeEnemy_Draw.cpp" />
     <ClCompile Include="Src\Object\Enemy\Melee\MeleeEnemy_Melee.cpp" />
     <ClCompile Include="Src\Object\Enemy\Melee\MeleeEnemy_Special.cpp" />
+    <ClCompile Include="Src\Object\Player\definition\PlayerHud_Combo.cpp" />
     <ClCompile Include="Src\Object\Player\definition\PlayerHud_Command.cpp" />
     <ClCompile Include="Src\Object\Player\PlayerMath.h" />
     <ClCompile Include="Src\Object\Player\Skill\PlayerBarrage.cpp" />

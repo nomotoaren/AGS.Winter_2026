@@ -113,4 +113,6 @@ private:
 	float attackTimer_;			// 今の段が始まってからの時間
 	bool hasHit_;				// 今の段が既にヒットしたか
 	bool trigger_;				// このフレームで攻撃(段)を開始したか
+
+	float endWaitTimer_ = 0.0f;	// アニメが終わってから待っている時間
 };

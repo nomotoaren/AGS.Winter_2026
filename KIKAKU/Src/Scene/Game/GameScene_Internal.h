@@ -14,33 +14,33 @@ namespace GameSceneInternal
 
 	// プレイヤーと敵が重ならない最小の水平距離
 	// (攻撃中に保つ距離 AttackDistance=90 より小さくしておく)
-	constexpr float BODY_DISTANCE = 65.0f;
+	inline constexpr float BODY_DISTANCE = 65.0f;
 	// この高さ以上離れていたら重なりとみなさない(上や下にいるときは通す)
-	constexpr float BODY_HEIGHT_RANGE = 130.0f;
+	inline constexpr float BODY_HEIGHT_RANGE = 130.0f;
 	// 1フレームで押し出す最大量(急に飛ばないようにする)
-	constexpr float BODY_MAX_PUSH = 25.0f;
+	inline constexpr float BODY_MAX_PUSH = 25.0f;
 	// 押し出しの配分(プレイヤー側 / 敵側)
-	constexpr float BODY_PLAYER_RATE = 0.65f;
+	inline constexpr float BODY_PLAYER_RATE = 0.65f;
 
 	//------------------------------------------------------------
 	// 近接攻撃
 	//------------------------------------------------------------
 
 	// 攻撃が届く高さの差
-	constexpr float ATTACK_HEIGHT_RANGE = 80.0f;
+	inline constexpr float ATTACK_HEIGHT_RANGE = 80.0f;
 	// 水平距離がこれ以下のときは向き判定をしない
-	constexpr float ATTACK_DOT_MIN_DISTANCE = 20.0f;
+	inline constexpr float ATTACK_DOT_MIN_DISTANCE = 20.0f;
 	// 8段目(叩き落とし)は上から叩くので広め
-	constexpr int FINISH_COMBO = 8;
-	constexpr float FINISH_RANGE = 280.0f;
-	constexpr float FINISH_HEIGHT_RANGE = 300.0f;
+	inline constexpr int FINISH_COMBO = 8;
+	inline constexpr float FINISH_RANGE = 280.0f;
+	inline constexpr float FINISH_HEIGHT_RANGE = 300.0f;
 	// スタン値の溜まり方
-	constexpr float STUN_NORMAL = 8.0f;
-	constexpr float STUN_FINISH = 40.0f;
+	inline constexpr float STUN_NORMAL = 8.0f;
+	inline constexpr float STUN_FINISH = 40.0f;
 	// 敵のガードを削る量(攻撃力の倍率がかかる)
-	constexpr float GUARD_DAMAGE = 20.0f;
+	inline constexpr float GUARD_DAMAGE = 20.0f;
 	// コンボ段ごとのふっ飛ばし(添え字 = 段数)
-	constexpr float KNOCK_POWER[FINISH_COMBO + 1] =
+	inline constexpr float KNOCK_POWER[FINISH_COMBO + 1] =
 	{ 0.0f, 5.0f, 7.0f, 5.0f, 7.0f, 9.0f, 7.0f, 4.0f, 100.0f };
 
 	//------------------------------------------------------------
@@ -48,40 +48,40 @@ namespace GameSceneInternal
 	//------------------------------------------------------------
 
 	// 敵の足元から体の中心までの高さ(当たり判定の中心)
-	constexpr float ENEMY_CENTER_HEIGHT = 70.0f;
+	inline constexpr float ENEMY_CENTER_HEIGHT = 70.0f;
 	// 敵の当たり判定の半径
-	constexpr float ENEMY_HIT_RADIUS = 45.0f;
+	inline constexpr float ENEMY_HIT_RADIUS = 45.0f;
 	// ヒットエフェクトを出す高さ
-	constexpr float HIT_EFFECT_HEIGHT = 120.0f;
+	inline constexpr float HIT_EFFECT_HEIGHT = 120.0f;
 	// ダメージ表示を出す高さ
-	constexpr float POPUP_HEIGHT = 130.0f;
+	inline constexpr float POPUP_HEIGHT = 130.0f;
 
 	//------------------------------------------------------------
 	// 技
 	//------------------------------------------------------------
 
 	// ガードバースト
-	constexpr float BURST_RANGE = 250.0f;
-	constexpr float BURST_KNOCK = 40.0f;
-	constexpr float BURST_SHAKE_TIME = 0.12f;
-	constexpr float BURST_SHAKE_POWER = 6.0f;
+	inline constexpr float BURST_RANGE = 250.0f;
+	inline constexpr float BURST_KNOCK = 40.0f;
+	inline constexpr float BURST_SHAKE_TIME = 0.12f;
+	inline constexpr float BURST_SHAKE_POWER = 6.0f;
 
 	// 気弾
-	constexpr float KI_BLAST_STUN = 10.0f;
-	constexpr int KI_BLAST_DAMAGE_TYPE = 1;
+	inline constexpr float KI_BLAST_STUN = 10.0f;
+	inline constexpr int KI_BLAST_DAMAGE_TYPE = 1;
 
 	// 技パレットを開いている間の時間の速さ
-	constexpr float PALETTE_SLOW_RATE = 0.2f;
+	inline constexpr float PALETTE_SLOW_RATE = 0.2f;
 
 	// フィニッシュ気弾
-	constexpr float FINISH_BLAST_HIT_STOP = 0.08f;
-	constexpr float FINISH_BLAST_SHAKE_TIME = 0.12f;
-	constexpr float FINISH_BLAST_SHAKE_POWER = 6.0f;
+	inline constexpr float FINISH_BLAST_HIT_STOP = 0.08f;
+	inline constexpr float FINISH_BLAST_SHAKE_TIME = 0.12f;
+	inline constexpr float FINISH_BLAST_SHAKE_POWER = 6.0f;
 
 	// かめはめ波
-	constexpr float BEAM_DAMAGE_INTERVAL = 0.15f;
-	constexpr float BEAM_STUN = 4.0f;
-	constexpr int BEAM_DAMAGE_TYPE = 3;
+	inline constexpr float BEAM_DAMAGE_INTERVAL = 0.15f;
+	inline constexpr float BEAM_STUN = 4.0f;
+	inline constexpr int BEAM_DAMAGE_TYPE = 3;
 
 	//------------------------------------------------------------
 	// 部品

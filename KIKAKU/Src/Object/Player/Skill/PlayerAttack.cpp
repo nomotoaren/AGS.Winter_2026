@@ -186,8 +186,6 @@ PlayerAttack::ComboResult PlayerAttack::UpdateCombo(const Context& ctx, float pl
 
 	CalcFollow(ctx, result);
 
-	// 保険: アニメが上書きされるなどで終わりが来なくても、時間で必ず終わらせる
-	//   (終わらないと、敵への吸い付きが続いて動けなくなる)
 	if (attackTimer_ >= cfg::Attack::STEP_MAX_TIME)
 	{
 		result.hasFollow = false;
@@ -198,7 +196,6 @@ PlayerAttack::ComboResult PlayerAttack::UpdateCombo(const Context& ctx, float pl
 	const bool wantNext = nextRequested_ && combo_ < cfg::Attack::MAX_COMBO;
 
 	// 今の段のヒット判定が終わるまでは、次の段へ進まない
-	// (連打で判定が出る前に次の段へ進むと、その段が一度も当たらなくなる)
 	bool hitWindowPassed = true;
 
 	if (combo_ >= 1 && combo_ <= cfg::Attack::MAX_COMBO)
@@ -206,15 +203,36 @@ PlayerAttack::ComboResult PlayerAttack::UpdateCombo(const Context& ctx, float pl
 		hitWindowPassed = attackTimer_ >= cfg::Attack::HIT_WINDOWS[combo_ - 1].end;
 	}
 
-	if (animEnd ||
-		(wantNext && hitWindowPassed &&
-			playRate >= cfg::Attack::NEXT_PLAY_RATE_THRESHOLD))
+	// 7段目だけ、アニメが終わってから FINISH_GAP 秒待ってから8段目へ進む(本家の一拍)
+	float gap = 0.0f;
+	float animTime = 0.0f;
+
+	if (combo_ >= 1 && combo_ <= cfg::Attack::MAX_COMBO)
 	{
-		if (wantNext)
-		{
-			result.advance = true;
-		}
-		else
+		animTime = cfg::Attack::STEP_ANIM_TIME[combo_ - 1];
+	}
+
+	if (combo_ == cfg::Attack::MAX_COMBO - 1)
+	{
+		gap = cfg::Attack::FINISH_GAP;
+	}
+
+	const bool gapPassed = attackTimer_ >= animTime + gap;
+
+	// 次の入力があり、当たり判定が終わっていれば、次の段へ
+	if (wantNext && hitWindowPassed && gapPassed &&
+		(animEnd || playRate >= cfg::Attack::NEXT_PLAY_RATE_THRESHOLD))
+	{
+		result.advance = true;
+		return result;
+	}
+
+	// アニメが終わっても、少しの間は次の入力を待つ
+	//   8段目は待たずに終わる
+	if (animEnd)
+	{
+		const float waitUntil = animTime + cfg::Attack::COMBO_WAIT_TIME + gap;
+		if (combo_ >= cfg::Attack::MAX_COMBO || attackTimer_ >= waitUntil)
 		{
 			result.finish = true;
 		}
@@ -339,16 +357,18 @@ PlayerAttack::ComboStep PlayerAttack::AdvanceCombo(const Context& ctx)
 		}
 		break;
 	}
-
-	case 8:	// 敵の斜め上へ移動
-		if (VSize(toEnemy) > EPSILON)
+	case 8:	// 敵の斜め上へ移動(COMBO8_WARP が true のときだけ)
+		if constexpr (cfg::Attack::COMBO8_WARP)
 		{
-			const VECTOR dir = VNorm(toEnemy);
+			if (VSize(toEnemy) > EPSILON)
+			{
+				const VECTOR dir = VNorm(toEnemy);
 
-			step.warp = true;
-			step.lookPitch = true;
-			step.warpPos = VAdd(ctx.targetPos, VScale(dir, -cfg::Attack::WARP_BACK_DISTANCE));
-			step.warpPos.y += cfg::Attack::WARP_HEIGHT;
+				step.warp = true;
+				step.lookPitch = true;
+				step.warpPos = VAdd(ctx.targetPos, VScale(dir, -cfg::Attack::WARP_BACK_DISTANCE));
+				step.warpPos.y += cfg::Attack::WARP_HEIGHT;
+			}
 		}
 		break;
 

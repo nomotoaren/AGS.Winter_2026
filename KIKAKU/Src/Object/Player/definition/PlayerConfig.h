@@ -1,106 +1,134 @@
-#pragma once
+ï»¿#pragma once
 
-// ƒvƒŒƒCƒ„[‚Ì’²®—p‚Ì”’liPlayerConfig::‹@”\–¼::’è”–¼ ‚ÅQÆ‚·‚éj
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®èª¿æ•´ç”¨ã®æ•°å€¤ï¼ˆPlayerConfig::æ©Ÿèƒ½å::å®šæ•°å ã§å‚ç…§ã™ã‚‹ï¼‰
 namespace PlayerConfig
 {
-	// •Ïgi•ÏgƒAƒjƒ Transform.mv1 ‚ğ1‰ñ—¬‚µA“r’†‚Åƒ‚ƒfƒ‹‚ğ·‚µ‘Ö‚¦‚éj
-	//   Transform.mv1: ˜r‚ğ‹¹‚Ì‘O‚ÅƒNƒƒX‚µ‚Ä‹C‚ğ—­‚ß‚é ¨ 27F —¼˜r‚ğL‚°n‚ß‚ÄŒõ‚é ¨ 32F •Ïg ¨ \‚¦ ¨ 90F I‚í‚è
+	// å¤‰èº«ï¼ˆå¤‰èº«ã‚¢ãƒ‹ãƒ¡ Transform.mv1 ã‚’1å›æµã—ã€é€”ä¸­ã§ãƒ¢ãƒ‡ãƒ«ã‚’å·®ã—æ›¿ãˆã‚‹ï¼‰
+	//   Transform.mv1: è…•ã‚’èƒ¸ã®å‰ã§ã‚¯ãƒ­ã‚¹ã—ã¦æ°—ã‚’æºœã‚ã‚‹ â†’ 27F ä¸¡è…•ã‚’åºƒã’å§‹ã‚ã¦å…‰ã‚‹ â†’ 32F å¤‰èº« â†’ æ§‹ãˆ â†’ 90F çµ‚ã‚ã‚Š
 	namespace Transform
 	{
-		inline constexpr float ANIM_SPEED = 30.0f;			// Transform.mv1 ‚Í 30fps ‚Åì‚Á‚Ä‚ ‚é
+		inline constexpr float ANIM_SPEED = 30.0f;			// Transform.mv1 ã¯ 30fps ã§ä½œã£ã¦ã‚ã‚‹
 		inline constexpr float ANIM_END_STEP = 90.0f;
-		inline constexpr float SWAP_STEP = 32.0f;			// ƒ‚ƒfƒ‹‚ğ·‚µ‘Ö‚¦‚éƒtƒŒ[ƒ€(˜r‚ğL‚°‚«‚Á‚½‚Æ‚±‚ë)
-		inline constexpr float BURST_STEP = 27.0f;			// Œõ‚ğo‚·ƒtƒŒ[ƒ€(˜r‚ğL‚°n‚ß‚é‚Æ‚±‚ë)
-		inline constexpr float MAX_TIME = 5.0f;			// •ÛŒ¯‚Ìƒ^ƒCƒ€ƒAƒEƒg(•b)
+		inline constexpr float SWAP_STEP = 32.0f;			// ãƒ¢ãƒ‡ãƒ«ã‚’å·®ã—æ›¿ãˆã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ (è…•ã‚’åºƒã’ãã£ãŸã¨ã“ã‚)
+		inline constexpr float BURST_STEP = 27.0f;			// å…‰ã‚’å‡ºã™ãƒ•ãƒ¬ãƒ¼ãƒ (è…•ã‚’åºƒã’å§‹ã‚ã‚‹ã¨ã“ã‚)
+		inline constexpr float MAX_TIME = 5.0f;			// ä¿é™ºã®ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ(ç§’)
 		inline constexpr float KI_COST = 30.0f;
-		inline constexpr bool USE_CHARGE_EFFECT = false;	// •Ïg’†‚É‹C—­‚ß‚ÌƒGƒtƒFƒNƒg‚ào‚·‚©(o‚·‚Æ”š”­‚Æ¬‚´‚é)
-		inline constexpr float BURST_OFFSET_Y = 0.0f;		// ”š”­‚ğo‚·‚‚³(ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚©‚ç‚Ì·B0=‘«Œ³)
+		inline constexpr bool USE_CHARGE_EFFECT = false;	// å¤‰èº«ä¸­ã«æ°—æºœã‚ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚‚å‡ºã™ã‹(å‡ºã™ã¨çˆ†ç™ºã¨æ··ã–ã‚‹)
+		inline constexpr float BURST_OFFSET_Y = 0.0f;		// çˆ†ç™ºã‚’å‡ºã™é«˜ã•(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‹ã‚‰ã®å·®ã€‚0=è¶³å…ƒ)
+		inline constexpr float START_BLEND = 0.35f;	// å¾…æ©Ÿã‹ã‚‰å¤‰èº«ã®æ§‹ãˆã¸æ··ãœã‚‹æ™‚é–“(ç§’)ã€‚
 	}
 
-	// •Ïg’†‚É‘Ì‚Ì‚Ü‚í‚è‚Öo‚·ƒGƒtƒFƒNƒg(BodySpark.efkefc)
+	// å¤‰èº«ä¸­ã«ä½“ã®ã¾ã‚ã‚Šã¸å‡ºã™ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(BodySpark.efkefc)
 	namespace BodySpark
 	{
-		inline constexpr float SCALE = 10.0f;			// ‘å‚«‚³
-		inline constexpr float OFFSET_Y = 60.0f;		// ‘Ì‚Ì’†S‚Ì‚‚³(ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚©‚ç‚Ì·)
+		inline constexpr float SCALE = 10.0f;			// å¤§ãã•
+		inline constexpr float OFFSET_Y = 60.0f;		// ä½“ã®ä¸­å¿ƒã®é«˜ã•(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‹ã‚‰ã®å·®)
 	}
 
-	// ‚‘¬ˆÚ“®E‚‘¬Ú‹ß‚Ì‚Æ‚«‚Éo‚·ƒGƒtƒFƒNƒg(BoostMove.efkefc)
+	// é«˜é€Ÿç§»å‹•ãƒ»é«˜é€Ÿæ¥è¿‘ã®ã¨ãã«å‡ºã™ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(BoostMove.efkefc)
 	namespace BoostMove
 	{
-		inline constexpr float SCALE = 10.0f;			// ‘å‚«‚³
-		inline constexpr float OFFSET_Y = 40.0f;		// ‘Ì‚Ì’†S‚Ì‚‚³(ƒvƒŒƒCƒ„[‚ÌˆÊ’u‚©‚ç‚Ì·)
-		inline constexpr float YAW_OFFSET_DEG = 0.0f;	// i‚ŞŒü‚«‚Æ‚¸‚ê‚ÄŒ©‚¦‚½‚ç 180 ‚È‚Ç‚É‚·‚é(“x)
-		inline constexpr float FORWARD_OFFSET = 40.0f;	// i‚ŞŒü‚«‚Ö‚¸‚ç‚·‹——£(ƒ}ƒCƒiƒX‚ÅŒã‚ë)B—Ö‚Ì’†S‚ÉƒvƒŒƒCƒ„[‚ª—ˆ‚é‚æ‚¤’²®
-		inline constexpr bool ON_CHASE = true;			// ‚‘¬Ú‹ß(SPACE)‚Ì‚Æ‚«
-		inline constexpr bool ON_RUN = true;			// ‚‘¬ˆÚ“®(‘–‚è / ƒpƒbƒh‚Ìƒ_ƒbƒVƒ…)‚Ì‚Æ‚«
-		inline constexpr bool ON_DODGE = true;			// ‰ñ”ğƒXƒeƒbƒv‚Ì‚Æ‚«
+		inline constexpr float SCALE = 10.0f;			// å¤§ãã•
+		inline constexpr float OFFSET_Y = 40.0f;		// ä½“ã®ä¸­å¿ƒã®é«˜ã•(ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½ç½®ã‹ã‚‰ã®å·®)
+		inline constexpr float YAW_OFFSET_DEG = 0.0f;	// é€²ã‚€å‘ãã¨ãšã‚Œã¦è¦‹ãˆãŸã‚‰ 180 ãªã©ã«ã™ã‚‹(åº¦)
+		inline constexpr float FORWARD_OFFSET = 40.0f;	// é€²ã‚€å‘ãã¸ãšã‚‰ã™è·é›¢(ãƒã‚¤ãƒŠã‚¹ã§å¾Œã‚)ã€‚è¼ªã®ä¸­å¿ƒã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ¥ã‚‹ã‚ˆã†èª¿æ•´
+		inline constexpr bool ON_CHASE = true;			// é«˜é€Ÿæ¥è¿‘(SPACE)ã®ã¨ã
+		inline constexpr bool ON_RUN = true;			// é«˜é€Ÿç§»å‹•(èµ°ã‚Š / ãƒ‘ãƒƒãƒ‰ã®ãƒ€ãƒƒã‚·ãƒ¥)ã®ã¨ã
+		inline constexpr bool ON_DODGE = true;			// å›é¿ã‚¹ãƒ†ãƒƒãƒ—ã®ã¨ã
 	}
 
-	// ‚‘¬Ú‹ßiŒÊ‚ğ•`‚¢‚Ä“G‚Ö‹ß‚Ã‚­j
+	// é«˜é€Ÿæ¥è¿‘ï¼ˆå¼§ã‚’æã„ã¦æ•µã¸è¿‘ã¥ãï¼‰
 	namespace Boost
 	{
-		inline constexpr float ARC_ANGLE = 8.0f * 3.14159265f / 180.0f;	// Å‰‚É‰¡‚ÖU‚éŠp“x(rad)
-		inline constexpr float ARC_MIN_DISTANCE = 300.0f;	// ‚±‚êˆÈ‰º‚È‚çŒÊ‚È‚µ
-		inline constexpr float ARC_FULL_DISTANCE = 800.0f;	// ‚±‚êˆÈã‚È‚çŒÊ‚ğÅ‘å‚É
-		inline constexpr float TURN_BASE = 6.0f;			// ‹È‚ª‚é‘¬‚³(1•b‚ ‚½‚è)
+		inline constexpr float ARC_ANGLE = 8.0f * 3.14159265f / 180.0f;	// æœ€åˆã«æ¨ªã¸æŒ¯ã‚‹è§’åº¦(rad)
+		inline constexpr float ARC_MIN_DISTANCE = 300.0f;	// ã“ã‚Œä»¥ä¸‹ãªã‚‰å¼§ãªã—
+		inline constexpr float ARC_FULL_DISTANCE = 800.0f;	// ã“ã‚Œä»¥ä¸Šãªã‚‰å¼§ã‚’æœ€å¤§ã«
+		inline constexpr float TURN_BASE = 6.0f;			// æ›²ãŒã‚‹é€Ÿã•(1ç§’ã‚ãŸã‚Š)
 		inline constexpr float TURN_GROW = 20.0f;
 		inline constexpr float TURN_NEAR = 30.0f;
 		inline constexpr float NEAR_DISTANCE = 300.0f;
-		inline constexpr float COOLDOWN = 0.4f;			// •b
-		inline constexpr float STOP_DISTANCE = 90.0f;		// “G‚Ìè‘O‚Å~‚Ü‚é…•½‹——£
+		inline constexpr float COOLDOWN = 0.4f;			// ç§’
+		inline constexpr float STOP_DISTANCE = 90.0f;		// æ•µã®æ‰‹å‰ã§æ­¢ã¾ã‚‹æ°´å¹³è·é›¢
 		inline constexpr float ARRIVE_MARGIN = 10.0f;
-		inline constexpr float MAX_SPEED = 90.0f;			// 1ƒtƒŒ[ƒ€‚ÌˆÚ“®—Ê‚ÌãŒÀ
-		inline constexpr float DURATION_MIN = 0.35f;		// “’…‚Ü‚Å‚ÌŠÔ(•b)
+		inline constexpr float MAX_SPEED = 90.0f;			// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç§»å‹•é‡ã®ä¸Šé™
+		inline constexpr float DURATION_MIN = 0.35f;		// åˆ°ç€ã¾ã§ã®æ™‚é–“(ç§’)
 		inline constexpr float DURATION_MAX = 0.70f;
 		inline constexpr float DURATION_PER_DISTANCE = 0.0002f;
-		inline constexpr float INITIAL_DELAY = 0.06f;		// •b
-		inline constexpr float MAX_DURATION = 1.0f;		// •ÛŒ¯‚Ìƒ^ƒCƒ€ƒAƒEƒg(•b)
-		inline constexpr float AFTER_IMAGE_INTERVAL = 0.03f;	// •b
-		inline constexpr bool AUTO_ATTACK = true;			// ’…‚¢‚½‚ç‚»‚Ì‚Ü‚Ü1’i–Ú‚ÌUŒ‚‚Ö
+		inline constexpr float INITIAL_DELAY = 0.06f;		// ç§’
+		inline constexpr float MAX_DURATION = 1.0f;		// ä¿é™ºã®ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ(ç§’)
+		inline constexpr float AFTER_IMAGE_INTERVAL = 0.03f;	// ç§’
+		inline constexpr bool AUTO_ATTACK = true;			// ç€ã„ãŸã‚‰ãã®ã¾ã¾1æ®µç›®ã®æ”»æ’ƒã¸
 	}
 
-	// UŒ‚i“Í‚­”ÍˆÍ‚Í GameScene ‚Ì ATTACK_RANGEj
+	// æ”»æ’ƒï¼ˆå±Šãç¯„å›²ã¯ GameScene ã® ATTACK_RANGEï¼‰
 	namespace Attack
 	{
-		inline constexpr float LUNGE_TIME = 0.35f;			// ”ò‚Ñ‚ß‚éÅ‘åŠÔ(•b)
-		inline constexpr float FOLLOW_MAX_DISTANCE = 350.0f;	// ƒRƒ“ƒ{’†‚É‹z‚¢•t‚­‹——£
-		inline constexpr float FOLLOW_MAX_HEIGHT = 120.0f;	// ‚±‚êˆÈã‚‚³‚ª—£‚ê‚½‚ç‹z‚¢•t‚©‚È‚¢
+		inline constexpr float LUNGE_TIME = 0.35f;			// é£›ã³è¾¼ã‚ã‚‹æœ€å¤§æ™‚é–“(ç§’)
+		inline constexpr float FOLLOW_MAX_DISTANCE = 350.0f;	// ã‚³ãƒ³ãƒœä¸­ã«å¸ã„ä»˜ãè·é›¢
+		inline constexpr float FOLLOW_MAX_HEIGHT = 120.0f;	// ã“ã‚Œä»¥ä¸Šé«˜ã•ãŒé›¢ã‚ŒãŸã‚‰å¸ã„ä»˜ã‹ãªã„
 
-		inline constexpr float DISTANCE = 90.0f;			// UŒ‚‚·‚é‚Æ‚«‚Ì“G‚Æ‚Ì…•½‹——£
-		inline constexpr float FOLLOW_RATE = 0.25f;		// 1ƒtƒŒ[ƒ€‚Åk‚ß‚éŠ„‡
-		inline constexpr float NEXT_PLAY_RATE_THRESHOLD = 0.75f;	// Ÿ‚Ì’i‚Öi‚ß‚éƒ‚[ƒVƒ‡ƒ“‚ÌŠ„‡
-		inline constexpr float COMBO8_FOLLOW_END = 0.50f;	// •b
-		inline constexpr float STEP_MAX_TIME = 1.2f;		// 1’i‚ªn‚Ü‚Á‚Ä‚©‚ç‚±‚Ì•b”‚Å•K‚¸I‚í‚ç‚¹‚é
+		inline constexpr float DISTANCE = 90.0f;			// æ”»æ’ƒã™ã‚‹ã¨ãã®æ•µã¨ã®æ°´å¹³è·é›¢
+		inline constexpr float FOLLOW_RATE = 0.25f;		// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§ç¸®ã‚ã‚‹å‰²åˆ
+		inline constexpr float NEXT_PLAY_RATE_THRESHOLD = 1.0f;	// æœ€å¾Œ(è¶³ã®å…¥ã‚Œæ›¿ãˆ)ã¾ã§å†ç”Ÿã—ã¦ã‹ã‚‰æ¬¡ã®æ®µã¸
+		inline constexpr float FINISH_GAP = 0.3f;
 
-		// ƒRƒ“ƒ{’†‚ÌuŠÔˆÚ“®
-		inline constexpr float WARP_DISTANCE = 90.0f;		// 4,6,7’i–Ú
-		inline constexpr float WARP_BACK_DISTANCE = 50.0f;	// 8’i–Ú
-		inline constexpr float WARP_HEIGHT = 130.0f;		// 8’i–Ú
+		// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ã®å†ç”Ÿé€Ÿåº¦
+			inline constexpr float ANIM_SPEED = 40.0f;
+
+		inline constexpr float COMBO8_FOLLOW_END = 15.0f / ANIM_SPEED;	// ç§’
+		inline constexpr float STEP_MAX_TIME = 1.2f;		// 1æ®µãŒå§‹ã¾ã£ã¦ã‹ã‚‰ã“ã®ç§’æ•°ã§å¿…ãšçµ‚ã‚ã‚‰ã›ã‚‹
+
+		// ã‚³ãƒ³ãƒœä¸­ã®ç¬é–“ç§»å‹•
+		inline constexpr float WARP_DISTANCE = 90.0f;		// 4,6,7æ®µç›®
+		inline constexpr float WARP_BACK_DISTANCE = 50.0f;	// 8æ®µç›®
+		inline constexpr float WARP_HEIGHT = 130.0f;		// 8æ®µç›®
+		inline constexpr bool COMBO8_WARP = false;
 
 		inline constexpr int MAX_COMBO = 8;
 
-		// ’i‚²‚Æ‚ÌUŒ‚”»’èŠÔ(•b)
+		// æ®µã”ã¨ã®æ”»æ’ƒåˆ¤å®šæ™‚é–“(ç§’)
+		inline constexpr float HIT_DELAY_F = 2.0f;		// æ‹³ãŒå½“ãŸã£ã¦ã‹ã‚‰ä½•ãƒ•ãƒ¬ãƒ¼ãƒ å¾Œã«åˆ¤å®šã‚’å‡ºã™ã‹
+		inline constexpr float HIT_LENGTH_F = 3.0f;		// åˆ¤å®šã‚’å‡ºã™é•·ã•(ãƒ•ãƒ¬ãƒ¼ãƒ )
+
+		inline constexpr float HIT_FRAME[MAX_COMBO] = { 4.0f, 2.0f, 2.0f, 3.0f, 3.0f, 1.0f, 2.0f, 4.0f };
+
 		struct HitWindow { float start; float end; };
+
+		inline constexpr HitWindow MakeHitWindow(int i)
+		{
+			return { (HIT_FRAME[i] + HIT_DELAY_F) / ANIM_SPEED,
+					 (HIT_FRAME[i] + HIT_DELAY_F + HIT_LENGTH_F) / ANIM_SPEED };
+		}
 
 		inline constexpr HitWindow HIT_WINDOWS[MAX_COMBO] =
 		{
-			{ 0.20f, 0.30f },	// 1
-			{ 0.30f, 0.40f },	// 2
-			{ 0.25f, 0.35f },	// 3
-			{ 0.30f, 0.40f },	// 4
-			{ 0.35f, 0.45f },	// 5
-			{ 0.30f, 0.40f },	// 6
-			{ 0.40f, 0.50f },	// 7
-			{ 0.50f, 0.60f },	// 8
+			MakeHitWindow(0), MakeHitWindow(1), MakeHitWindow(2), MakeHitWindow(3),
+			MakeHitWindow(4), MakeHitWindow(5), MakeHitWindow(6), MakeHitWindow(7),
+		};
+
+		// ã‚¢ãƒ‹ãƒ¡ãŒçµ‚ã‚ã£ã¦ã‹ã‚‰ã€æ¬¡ã®å…¥åŠ›ã‚’å¾…ã¤æ™‚é–“(ç§’)
+		inline constexpr float COMBO_WAIT_TIME = 0.30f;
+
+		// å„æ®µã®ã‚¢ãƒ‹ãƒ¡ã®é•·ã•(ç§’) = ãƒ•ãƒ¬ãƒ¼ãƒ æ•° / ANIM_SPEED
+		inline constexpr float STEP_ANIM_TIME[MAX_COMBO] =
+		{
+			15.0f / ANIM_SPEED,	// 1
+			13.0f / ANIM_SPEED,	// 2
+			 8.0f / ANIM_SPEED,	// 3
+			14.0f / ANIM_SPEED,	// 4
+			14.0f / ANIM_SPEED,	// 5
+			 9.0f / ANIM_SPEED,	// 6
+			10.0f / ANIM_SPEED,	// 7
+			20.0f / ANIM_SPEED,	// 8
 		};
 	}
 
 	namespace SmashHit
 	{
-		constexpr float EFFECT_SCALE = 1.0f;	// 8’i–ÚEƒoƒjƒbƒVƒ…‚Ì–½’†ƒGƒtƒFƒNƒg‚Ì‘å‚«‚³
+		inline constexpr float EFFECT_SCALE = 1.0f;	// 8æ®µç›®ãƒ»ãƒãƒ‹ãƒƒã‚·ãƒ¥ã®å‘½ä¸­ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å¤§ãã•
 	}
 
-	// æs“ü—Í(•b)
+	// å…ˆè¡Œå…¥åŠ›(ç§’)
 	namespace Input
 	{
 		inline constexpr float BOOST_BUFFER = 0.25f;
@@ -108,44 +136,44 @@ namespace PlayerConfig
 		inline constexpr float KI_BUFFER = 0.25f;
 	}
 
-	// ’ÇŒ‚iFƒL[Ú‹ßj
+	// è¿½æ’ƒï¼ˆFã‚­ãƒ¼æ¥è¿‘ï¼‰
 	namespace Chase
 	{
-		inline constexpr float MAX_TIME = 2.5f;			// •b
-		inline constexpr float STUCK_TIME = 0.3f;			// i‚ß‚È‚¢ó‘Ô‚ª‚±‚ê‘±‚¢‚½‚çI—¹(•b)
+		inline constexpr float MAX_TIME = 2.5f;			// ç§’
+		inline constexpr float STUCK_TIME = 0.3f;			// é€²ã‚ãªã„çŠ¶æ…‹ãŒã“ã‚Œç¶šã„ãŸã‚‰çµ‚äº†(ç§’)
 		inline constexpr float STUCK_MIN_MOVE = 1.0f;
 		inline constexpr float ARRIVE_MARGIN = 15.0f;
 		inline constexpr float HEIGHT_TOLERANCE = 50.0f;
-		inline constexpr float SPEED = 18.0f;				// 1ƒtƒŒ[ƒ€‚ÌˆÚ“®—Ê
+		inline constexpr float SPEED = 18.0f;				// 1ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç§»å‹•é‡
 		inline constexpr float STOP_DISTANCE = 80.0f;
 	}
 
-	// ƒK[ƒh
+	// ã‚¬ãƒ¼ãƒ‰
 	namespace Guard
 	{
 		inline constexpr float MAX_HP = 200.0f;
-		inline constexpr float RECOVER_SPEED = 25.0f;		// 1•b‚ ‚½‚è
-		inline constexpr float RECOVER_DELAY = 2.0f;		// •b
-		inline constexpr float BREAK_TIME = 3.0f;			// •b
+		inline constexpr float RECOVER_SPEED = 25.0f;		// 1ç§’ã‚ãŸã‚Š
+		inline constexpr float RECOVER_DELAY = 2.0f;		// ç§’
+		inline constexpr float BREAK_TIME = 3.0f;			// ç§’
 		inline constexpr float BURST_KI_COST = 20.0f;
-		inline constexpr float BURST_TIME = 0.5f;			// •b
+		inline constexpr float BURST_TIME = 0.5f;			// ç§’
 		inline constexpr float BURST_ANIM_END_STEP = 45.0f;
 		inline constexpr float ANIM_HOLD_STEP = 20.0f;
-		inline constexpr float VANISH_WINDOW = 1.0f;		// ƒK[ƒh‚Åó‚¯‚Ä‚©‚çƒoƒjƒbƒVƒ…‚ğo‚¹‚éŠÔ(•b)
+		inline constexpr float VANISH_WINDOW = 1.0f;		// ã‚¬ãƒ¼ãƒ‰ã§å—ã‘ã¦ã‹ã‚‰ãƒãƒ‹ãƒƒã‚·ãƒ¥ã‚’å‡ºã›ã‚‹æ™‚é–“(ç§’)
 		inline constexpr float VANISH_KI_COST = 40.0f;
-		inline constexpr float VANISH_TIME = 0.5f;			// •b
+		inline constexpr float VANISH_TIME = 0.5f;			// ç§’
 	}
 
-	// ƒoƒjƒbƒVƒ…ƒAƒ^ƒbƒNi“G‚Ì”wŒã‚ÖuŠÔˆÚ“®‚µ‚Ä’@‚«—‚Æ‚·j
+	// ãƒãƒ‹ãƒƒã‚·ãƒ¥ã‚¢ã‚¿ãƒƒã‚¯ï¼ˆæ•µã®èƒŒå¾Œã¸ç¬é–“ç§»å‹•ã—ã¦å©ãè½ã¨ã™ï¼‰
 	namespace Vanish
 	{
 		inline constexpr float MAX_RANGE = 1500.0f;
 		inline constexpr float BEHIND_DISTANCE = 140.0f;
 		inline constexpr float ABOVE_HEIGHT = 60.0f;
-		inline constexpr float SIDE_ANGLE_DEG = 40.0f;		// ^Œã‚ë‚©‚ç‚¸‚ç‚·Šp“x(“x)
-		inline constexpr float HIT_DELAY = 0.30f;			// •b
-		inline constexpr float CAMERA_CALM_TIME = 1.0f;	// •b
-		inline constexpr int   DAMAGE_RATE = 3;			// ’ÊíUŒ‚‚Ì”{—¦
+		inline constexpr float SIDE_ANGLE_DEG = 40.0f;		// çœŸå¾Œã‚ã‹ã‚‰ãšã‚‰ã™è§’åº¦(åº¦)
+		inline constexpr float HIT_DELAY = 0.30f;			// ç§’
+		inline constexpr float CAMERA_CALM_TIME = 1.0f;	// ç§’
+		inline constexpr int   DAMAGE_RATE = 3;			// é€šå¸¸æ”»æ’ƒã®å€ç‡
 		inline constexpr float STUN = 30.0f;
 		inline constexpr float KNOCK = 100.0f;
 		inline constexpr float HIT_STOP = 0.10f;
@@ -153,10 +181,10 @@ namespace PlayerConfig
 		inline constexpr float SHAKE_POWER = 8.0f;
 	}
 
-	// ‹C—­‚ß
+	// æ°—æºœã‚
 	namespace Charge
 	{
-		inline constexpr float END_MAX_TIME = 1.5f;		// •ÛŒ¯‚Ìƒ^ƒCƒ€ƒAƒEƒg(•b)
+		inline constexpr float END_MAX_TIME = 1.5f;		// ä¿é™ºã®ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ(ç§’)
 		inline constexpr float VISUAL_YAW_DEG = 0.0f;
 		inline constexpr float ANIM_LOOP_START = 40.0f;
 		inline constexpr float ANIM_LOOP_END = 45.0f;
@@ -164,30 +192,30 @@ namespace PlayerConfig
 		inline constexpr float ANIM_END_STEP = 70.0f;
 	}
 
-	// ‚©‚ß‚Í‚ß”g
+	// ã‹ã‚ã¯ã‚æ³¢
 	namespace Kamehame
 	{
-		inline constexpr float EFFECT_TIME_SCALE = 0.5f;	// ƒGƒtƒFƒNƒg‚ÌÄ¶‘¬“x‚Ì”{—¦
-		inline constexpr float EFFECT_SCALE = 6.0f;		// —­‚ß‚ÌŒõ‚Ì‘å‚«‚³
-		inline constexpr float BEAM_SCALE_XY = 10.0f;		// ƒr[ƒ€‚Ì‘¾‚³
-		inline constexpr float BEAM_SCALE_Z = 66.0f;		// ƒr[ƒ€‚Ì’·‚³(BEAM_LENGTH ‚É‡‚í‚¹‚é)
+		inline constexpr float EFFECT_TIME_SCALE = 0.5f;	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†ç”Ÿé€Ÿåº¦ã®å€ç‡
+		inline constexpr float EFFECT_SCALE = 6.0f;		// æºœã‚ã®å…‰ã®å¤§ãã•
+		inline constexpr float BEAM_SCALE_XY = 10.0f;		// ãƒ“ãƒ¼ãƒ ã®å¤ªã•
+		inline constexpr float BEAM_SCALE_Z = 66.0f;		// ãƒ“ãƒ¼ãƒ ã®é•·ã•(BEAM_LENGTH ã«åˆã‚ã›ã‚‹)
 		inline constexpr float EFFECT_FORWARD = 40.0f;
-		inline constexpr float EFFECT_FIRE_FRAME = 140.0f;	// ƒr[ƒ€‚ªo‚éƒtƒŒ[ƒ€
+		inline constexpr float EFFECT_FIRE_FRAME = 140.0f;	// ãƒ“ãƒ¼ãƒ ãŒå‡ºã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ 
 
-		inline constexpr float SHOT_TIME = 0.8f;			// •b
-		inline constexpr float END_TIME = 2.4f;			// •b
-		inline constexpr float HOLD_MARGIN = 0.2f;			// ‘ŠEŸ•‰’†AI‚í‚é‚±‚Ì•b”‘O‚Å~‚ß‚é
-		inline constexpr float TRANSITION_TIME = 0.12f;	// •b
+		inline constexpr float SHOT_TIME = 0.8f;
+		inline constexpr float END_TIME = 2.4f;
+		inline constexpr float HOLD_MARGIN = 0.2f;			// ç›¸æ®ºå‹è² ä¸­ã€çµ‚ã‚ã‚‹ã“ã®ç§’æ•°å‰ã§æ­¢ã‚ã‚‹
+		inline constexpr float TRANSITION_TIME = 0.12f;
 		inline constexpr float ANIM_LOOP_START = 40.0f;
 		inline constexpr float ANIM_LOOP_END = 45.0f;
 		inline constexpr float ANIM_LOOP_SPEED = 20.0f;
-		inline constexpr float BEAM_LENGTH = 2000.0f;		// “–‚½‚è”»’è
-		inline constexpr float BEAM_RADIUS = 25.0f;		// “–‚½‚è”»’è
+		inline constexpr float BEAM_LENGTH = 4000.0f;		// å½“ãŸã‚Šåˆ¤å®š
+		inline constexpr float BEAM_RADIUS = 25.0f;			// å½“ãŸã‚Šåˆ¤å®š
 		inline constexpr float KI_COST = 30.0f;
-		inline constexpr float ENEMY_CENTER_HEIGHT = 30.0f;	// attackTargetPos_(‘«Œ³+40)‚©‚ç‚Ì‚‚³B“–‚½‚è”»’è‚Ì’†S(‘«Œ³+70)‚É‡‚í‚¹‚é
+		inline constexpr float ENEMY_CENTER_HEIGHT = 30.0f;	// attackTargetPos_(è¶³å…ƒ+40)ã‹ã‚‰ã®é«˜ã•ã€‚å½“ãŸã‚Šåˆ¤å®šã®ä¸­å¿ƒ(è¶³å…ƒ+70)ã«åˆã‚ã›ã‚‹
 	}
 
-	// ˜A‘±ƒGƒlƒ‹ƒM[’e
+	// é€£ç¶šã‚¨ãƒãƒ«ã‚®ãƒ¼å¼¾
 	namespace Barrage
 	{
 		inline constexpr float KI_COST = 20.0f;
@@ -210,86 +238,86 @@ namespace PlayerConfig
 		inline constexpr float STUN = 4.0f;
 	}
 
-	// ‹C’e
+	// æ°—å¼¾
 	namespace KiShot
 	{
-		inline constexpr float AIM_HEIGHT = 30.0f;		// attackTargetPos_(‘«Œ³+40)‚©‚ç‚Ì‚‚³B“–‚½‚è”»’è‚Ì’†S(‘«Œ³+70)‚É‡‚í‚¹‚é
+		inline constexpr float AIM_HEIGHT = 30.0f;		// attackTargetPos_(è¶³å…ƒ+40)ã‹ã‚‰ã®é«˜ã•ã€‚å½“ãŸã‚Šåˆ¤å®šã®ä¸­å¿ƒ(è¶³å…ƒ+70)ã«åˆã‚ã›ã‚‹
 		inline constexpr float HOMING_DELAY = 0.15f;
 		inline constexpr float HOMING_TURN_SPEED = 6.0f;
 		inline constexpr float CHARGE_TIME = 3.0f;
 		inline constexpr float FINISH_MIN_SCALE = 0.6;
 		inline constexpr float HOLD_DECIDE_TIME = 0.08f;
-		inline constexpr float THROW_MAX_TIME = 1.6f;		// •ÛŒ¯B‹C’eƒAƒjƒ(42ƒtƒŒ[ƒ€ / 30fps = 1.4•b)‚ª˜r‚ğ‰º‚ë‚µI‚í‚é‚Ü‚Å‘Ò‚Â
+		inline constexpr float THROW_MAX_TIME = 1.6f;		// ä¿é™ºã€‚æ°—å¼¾ã‚¢ãƒ‹ãƒ¡(42ãƒ•ãƒ¬ãƒ¼ãƒ  / 30fps = 1.4ç§’)ãŒè…•ã‚’ä¸‹ã‚ã—çµ‚ã‚ã‚‹ã¾ã§å¾…ã¤
 		inline constexpr float MIN_CHARGE_TIME = 0.35f;
 
-		// ‹C’eƒAƒjƒ(KiBlast.mv1, 30fps / 42ƒtƒŒ[ƒ€)
-		inline constexpr float ANIM_SPEED = 30.0f;			// InitAnimation ‚Ì’lB30 ‚Åì‚Á‚½‚Æ‚¨‚è‚Ì‘¬‚³
-		inline constexpr float ANIM_FIRE_STEP = 6.0f;		// ˜r‚ªL‚Ñ‚«‚éƒtƒŒ[ƒ€(˜A‘Å‚Í‚±‚±‚©‚çÄ¶‚µ’¼‚·)
-		inline constexpr float CHAIN_QUEUE_DELAY = 0.05f;	// 1”­–Ú‚Ì‘O‚É‰Ÿ‚³‚ê‚½•ª‚ğAŒ‚‚Á‚Ä‚©‚ç‰½•bŒã‚Éo‚·‚©
-		inline constexpr float CHAIN_HOLD_TIME = 0.25f;	// ˜A‘Å‚Ì‚ ‚ÆA‚±‚êˆÈã‰Ÿ‚µ‘±‚¯‚½‚ç—­‚ß‚É“ü‚é(•b)
+		// æ°—å¼¾ã‚¢ãƒ‹ãƒ¡(KiBlast.mv1, 30fps / 42ãƒ•ãƒ¬ãƒ¼ãƒ )
+		inline constexpr float ANIM_SPEED = 30.0f;			// InitAnimation ã®å€¤ã€‚30 ã§ä½œã£ãŸã¨ãŠã‚Šã®é€Ÿã•
+		inline constexpr float ANIM_FIRE_STEP = 6.0f;		// è…•ãŒä¼¸ã³ãã‚‹ãƒ•ãƒ¬ãƒ¼ãƒ (é€£æ‰“ã¯ã“ã“ã‹ã‚‰å†ç”Ÿã—ç›´ã™)
+		inline constexpr float CHAIN_QUEUE_DELAY = 0.05f;	// 1ç™ºç›®ã®å‰ã«æŠ¼ã•ã‚ŒãŸåˆ†ã‚’ã€æ’ƒã£ã¦ã‹ã‚‰ä½•ç§’å¾Œã«å‡ºã™ã‹
+		inline constexpr float CHAIN_HOLD_TIME = 0.25f;	// é€£æ‰“ã®ã‚ã¨ã€ã“ã‚Œä»¥ä¸ŠæŠ¼ã—ç¶šã‘ãŸã‚‰æºœã‚ã«å…¥ã‚‹(ç§’)
 
-		// ‹C’e‚ÌƒGƒtƒFƒNƒg(KiShot_Bullet.efkefc)
-		inline constexpr float IMPACT_EFFECT_SCALE = 4.0f;	// “–‚½‚Á‚½‚Æ‚«‚ÌÕŒ‚ƒGƒtƒFƒNƒg‚Ì‘å‚«‚³
-		inline constexpr float BULLET_EFFECT_SCALE = 4.0f;	// ‘å‚«‚³B’e‚Ì“–‚½‚è”»’è(”¼Œa12)‚ÉŒõ‚Ì‹Ê‚ª‡‚¤’lB‘å‚«‚­Œ©‚¹‚½‚¢‚È‚çã‚°‚é
+		// æ°—å¼¾ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(KiShot_Bullet.efkefc)
+		inline constexpr float IMPACT_EFFECT_SCALE = 4.0f;	// å½“ãŸã£ãŸã¨ãã®è¡æ’ƒã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å¤§ãã•
+		inline constexpr float BULLET_EFFECT_SCALE = 4.0f;	// å¤§ãã•ã€‚å¼¾ã®å½“ãŸã‚Šåˆ¤å®š(åŠå¾„12)ã«å…‰ã®ç‰ãŒåˆã†å€¤ã€‚å¤§ããè¦‹ã›ãŸã„ãªã‚‰ä¸Šã’ã‚‹
 	}
 
-	// ‰ñ”ğƒXƒeƒbƒv
+	// å›é¿ã‚¹ãƒ†ãƒƒãƒ—
 	namespace Step
 	{
 		inline constexpr float SPEED_START = 30.0f;
 		inline constexpr float SPEED_END = 2.0f;
 		inline constexpr float DURATION = 0.20f;
-		inline constexpr float CHAIN_TIME = 0.18f;			// Ÿ‚ÌƒXƒeƒbƒv‚ğo‚¹‚é‚Ü‚Å(•b)
-		inline constexpr float LEAN = 0.15f;			// rad (‰ñ”ğƒAƒjƒ‚Å‘Ì‚ğ‘å‚«‚­“|‚·‚Ì‚Å 0.5 ¨ 0.15BŒ³‚É–ß‚·‚È‚ç 0.5)
+		inline constexpr float CHAIN_TIME = 0.18f;			// æ¬¡ã®ã‚¹ãƒ†ãƒƒãƒ—ã‚’å‡ºã›ã‚‹ã¾ã§(ç§’)
+		inline constexpr float LEAN = 0.15f;			// rad (å›é¿ã‚¢ãƒ‹ãƒ¡ã§ä½“ã‚’å¤§ããå€’ã™ã®ã§ 0.5 â†’ 0.15ã€‚å…ƒã«æˆ»ã™ãªã‚‰ 0.5)
 		inline constexpr float LEAN_SMOOTH = 22.0f;
-		inline constexpr float AFTER_IMAGE_INTERVAL = 0.014f;	// •b
+		inline constexpr float AFTER_IMAGE_INTERVAL = 0.014f;	// ç§’
 
-		// ‰ñ”ğƒAƒjƒ (DodgeLeft/Right/Forward/Back.mv1, 30fps / 14ƒtƒŒ[ƒ€)
-		//   40 ‚ÅÄ¶‚·‚é‚ÆAƒuƒŒ[ƒL(9F)‚Ü‚Å‚ª 0.22•b = DURATION ‚Æ‚Ù‚Ú“¯‚¶‚É‚È‚é
+		// å›é¿ã‚¢ãƒ‹ãƒ¡ (DodgeLeft/Right/Forward/Back.mv1, 30fps / 14ãƒ•ãƒ¬ãƒ¼ãƒ )
+		//   40 ã§å†ç”Ÿã™ã‚‹ã¨ã€ãƒ–ãƒ¬ãƒ¼ã‚­(9F)ã¾ã§ãŒ 0.22ç§’ = DURATION ã¨ã»ã¼åŒã˜ã«ãªã‚‹
 		inline constexpr float DODGE_ANIM_SPEED = 40.0f;
-		inline constexpr float DODGE_CHAIN_STEP = 1.0f;		// “¯‚¶Œü‚«‚Å˜A‘±‚µ‚½‚Æ‚«‚Í‰“®(1F)‚©‚ç‚â‚è’¼‚·
-		inline constexpr bool DODGE_SWAP_LR = false;		// ¶‰E‚ª‹t‚ÉŒ©‚¦‚½‚ç true ‚É‚·‚é
+		inline constexpr float DODGE_CHAIN_STEP = 1.0f;		// åŒã˜å‘ãã§é€£ç¶šã—ãŸã¨ãã¯åˆå‹•(1F)ã‹ã‚‰ã‚„ã‚Šç›´ã™
+		inline constexpr bool DODGE_SWAP_LR = false;		// å·¦å³ãŒé€†ã«è¦‹ãˆãŸã‚‰ true ã«ã™ã‚‹
 	}
 
-	// ƒWƒƒƒXƒg‰ñ”ğ
+	// ã‚¸ãƒ£ã‚¹ãƒˆå›é¿
 	namespace JustDodge
 	{
-		inline constexpr float WINDOW = 0.16f;				// •b
-		inline constexpr float COOLDOWN = 0.6f;			// •b
+		inline constexpr float WINDOW = 0.16f;				// ç§’
+		inline constexpr float COOLDOWN = 0.6f;			// ç§’
 		inline constexpr float KI_GAIN = 20.0f;
-		inline constexpr float BUFF_TIME = 2.0f;			// •b
+		inline constexpr float BUFF_TIME = 2.0f;			// ç§’
 		inline constexpr float DAMAGE_RATE = 1.5f;
-		inline constexpr float SLOW_TIME = 0.4f;			// •b
-		inline constexpr int SLOW_DIV = 3;					// “G‚ğ‰½ƒtƒŒ[ƒ€‚É1‰ñ“®‚©‚·‚©
+		inline constexpr float SLOW_TIME = 0.4f;			// ç§’
+		inline constexpr int SLOW_DIV = 3;					// æ•µã‚’ä½•ãƒ•ãƒ¬ãƒ¼ãƒ ã«1å›å‹•ã‹ã™ã‹
 	}
 
-	// ˆÚ“®
+	// ç§»å‹•
 	namespace Move
 	{
-		inline constexpr float LOCK_BASIS_MIN_DISTANCE = 30.0f;	// ‚±‚êˆÈ‰º‚È‚çƒJƒƒ‰Šî€‚ÅˆÚ“®
+		inline constexpr float LOCK_BASIS_MIN_DISTANCE = 30.0f;	// ã“ã‚Œä»¥ä¸‹ãªã‚‰ã‚«ãƒ¡ãƒ©åŸºæº–ã§ç§»å‹•
 		inline constexpr float DASH_SPEED = 14.0f;
-		inline constexpr float DASH_HOLD_TIME = 0.25f;		// Step::CHAIN_TIME ‚æ‚è’·‚­‚·‚é
+		inline constexpr float DASH_HOLD_TIME = 0.25f;		// Step::CHAIN_TIME ã‚ˆã‚Šé•·ãã™ã‚‹
 	}
 
-	// •‚—V‚ÌŒ©‚½–Úi•`‰æ—p‚Ìs—ñ‚¾‚¯ŒX‚¯‚éj
+	// æµ®éŠã®è¦‹ãŸç›®ï¼ˆæç”»ç”¨ã®è¡Œåˆ—ã ã‘å‚¾ã‘ã‚‹ï¼‰
 	namespace Float
 	{
 		inline constexpr float BOB_AMPLITUDE = 3.0f;
-		inline constexpr float BOB_SPEED = 2.0f;			// rad/•b
+		inline constexpr float BOB_SPEED = 2.0f;			// rad/ç§’
 		inline constexpr float PIVOT_HEIGHT = 70.0f;
 		inline constexpr float LEAN_PER_SPEED = 0.025f;	// rad
 		inline constexpr float VERTICAL_LEAN = 0.02f;
 		inline constexpr float MAX_PITCH = 0.35f;			// rad
 		inline constexpr float MAX_ROLL = 0.25f;			// rad
 		inline constexpr float LEAN_SMOOTH = 8.0f;
-		inline constexpr float ROLL_SIGN = 1.0f;			// ‹t‚ÉŒX‚¢‚½‚ç -1
+		inline constexpr float ROLL_SIGN = 1.0f;			// é€†ã«å‚¾ã„ãŸã‚‰ -1
 	}
 
-	// •‚—VˆÚ“®’†‚Ì‹r‚Ìƒ|[ƒYiŠp“x‚Í“xBF1 ‚Ì’²®ƒ‚[ƒh‚ÅŠm”F‚Å‚«‚éj
+	// æµ®éŠç§»å‹•ä¸­ã®è„šã®ãƒãƒ¼ã‚ºï¼ˆè§’åº¦ã¯åº¦ã€‚F1 ã®èª¿æ•´ãƒ¢ãƒ¼ãƒ‰ã§ç¢ºèªã§ãã‚‹ï¼‰
 	namespace LegPose
 	{
 		inline constexpr float BLEND_SPEED = 6.0f;
-		inline constexpr bool IN_IDLE = false;				// ~‚Ü‚Á‚Ä‚¢‚é‚Æ‚«‚à‚±‚Ìƒ|[ƒY‚É‚·‚é‚©
+		inline constexpr bool IN_IDLE = false;				// æ­¢ã¾ã£ã¦ã„ã‚‹ã¨ãã‚‚ã“ã®ãƒãƒ¼ã‚ºã«ã™ã‚‹ã‹
 
 		inline constexpr float L_THIGH = 45.0f;
 		inline constexpr float L_KNEE = 100.0f;
@@ -303,27 +331,27 @@ namespace PlayerConfig
 		inline constexpr float SIDE_SPREAD = 12.0f;
 		inline constexpr float SWAY = 4.0f;
 
-		// Œü‚«‚ª‹t‚É‚È‚Á‚½‚ç -1
+		// å‘ããŒé€†ã«ãªã£ãŸã‚‰ -1
 		inline constexpr float FORWARD_SIGN = 1.0f;
 		inline constexpr float SIDE_SIGN = 1.0f;
 		inline constexpr float OPEN_SIGN = 1.0f;
 	}
 
-	// ƒeƒ“ƒVƒ‡ƒ“ƒQ[ƒW
+	// ãƒ†ãƒ³ã‚·ãƒ§ãƒ³ã‚²ãƒ¼ã‚¸
 	namespace Tension
 	{
 		inline constexpr float MAX = 100.0f;
 		inline constexpr float GAIN_DEAL = 2.0f;
-		inline constexpr float GAIN_TAKEN_RATE = 0.3f;		// ó‚¯‚½ƒ_ƒ[ƒW x ‚±‚ê
+		inline constexpr float GAIN_TAKEN_RATE = 0.3f;		// å—ã‘ãŸãƒ€ãƒ¡ãƒ¼ã‚¸ x ã“ã‚Œ
 		inline constexpr float GAIN_TAKEN_MAX = 6.0f;
 		inline constexpr float GAIN_GUARD = 1.0f;
 		inline constexpr float GAIN_JUST_DODGE = 25.0f;
 	}
 
-	// ƒq[ƒgƒAƒbƒviŠÔ‚Í•bj
+	// ãƒ’ãƒ¼ãƒˆã‚¢ãƒƒãƒ—ï¼ˆæ™‚é–“ã¯ç§’ï¼‰
 	namespace HeatUp
 	{
-		inline constexpr float ACTIVATE_YAW_DEG = -75.0f;	// “x
+		inline constexpr float ACTIVATE_YAW_DEG = -75.0f;	// åº¦
 		inline constexpr float ACTIVATE_FLASH = 0.8f;
 		inline constexpr float ACTIVATE_BURST_END = 1.3f;
 		inline constexpr float ACTIVATE_CLOSE_END = 2.0f;
@@ -336,69 +364,69 @@ namespace PlayerConfig
 		inline constexpr int CHAIN_MAX = 5;
 	}
 
-	// ’ÇŒ‚i‚Ó‚Á”ò‚Î‚µ‚½‘Šè‚ÖuŠÔˆÚ“®j
+	// è¿½æ’ƒï¼ˆãµã£é£›ã°ã—ãŸç›¸æ‰‹ã¸ç¬é–“ç§»å‹•ï¼‰
 	namespace Pursuit
 	{
-		inline constexpr float WINDOW = 1.6f;				// •b
+		inline constexpr float WINDOW = 1.6f;				// ç§’
 		inline constexpr int CHAIN_MAX = 2;
 		inline constexpr float DISTANCE = 120.0f;
 		inline constexpr float HEIGHT = 30.0f;
 		inline constexpr float MIN_HEIGHT = 100.0f;
-		inline constexpr float HIT_DELAY = 0.50f;			// •b
-		inline constexpr float DASH_SPEED = 2200.0f;		// 1•b‚ ‚½‚è
-		inline constexpr int DAMAGE_RATE = 2;				// ’ÊíUŒ‚‚Ì”{—¦
+		inline constexpr float HIT_DELAY = 0.50f;			// ç§’
+		inline constexpr float DASH_SPEED = 2200.0f;		// 1ç§’ã‚ãŸã‚Š
+		inline constexpr int DAMAGE_RATE = 2;				// é€šå¸¸æ”»æ’ƒã®å€ç‡
 		inline constexpr float STUN = 15.0f;
 		inline constexpr float KNOCK = 60.0f;
 		inline constexpr float HIT_STOP = 0.08f;
 		inline constexpr float SHAKE_TIME = 0.12f;
 		inline constexpr float SHAKE_POWER = 6.0f;
-		inline constexpr float RECOVER_TIME = 0.6f;		// •b
+		inline constexpr float RECOVER_TIME = 0.6f;		// ç§’
 	}
 
-	// ƒuƒŒƒCƒN‚µ‚½uŠÔ
+	// ãƒ–ãƒ¬ã‚¤ã‚¯ã—ãŸç¬é–“
 	namespace Break
 	{
 		inline constexpr float KNOCK = 70.0f;
-		inline constexpr float KNOCK_UP = 0.1f;			// 0‚Å^‰¡
-		inline constexpr float SLOW_TIME = 1.5f;			// •b
+		inline constexpr float KNOCK_UP = 0.1f;			// 0ã§çœŸæ¨ª
+		inline constexpr float SLOW_TIME = 1.5f;			// ç§’
 		inline constexpr float FREEZE_TIME = 1.8f;
 	}
 
-	// ƒtƒBƒjƒbƒVƒ…‹C’e
+	// ãƒ•ã‚£ãƒ‹ãƒƒã‚·ãƒ¥æ°—å¼¾
 	namespace Finish
 	{
-		inline constexpr int COUNT = 4;					// ‰½”­–Ú‚ªƒtƒBƒjƒbƒVƒ…‚©
-		inline constexpr int COUNT_HEAT = 2;				// ƒq[ƒgƒAƒbƒv’†
-		inline constexpr float RESET_TIME = 1.5f;			// •b
+		inline constexpr int COUNT = 4;					// ä½•ç™ºç›®ãŒãƒ•ã‚£ãƒ‹ãƒƒã‚·ãƒ¥ã‹
+		inline constexpr int COUNT_HEAT = 2;				// ãƒ’ãƒ¼ãƒˆã‚¢ãƒƒãƒ—ä¸­
+		inline constexpr float RESET_TIME = 1.5f;			// ç§’
 		inline constexpr int DAMAGE = 6;
 		inline constexpr float STUN = 40.0f;
 		inline constexpr float KNOCK = 40.0f;
 		inline constexpr float RADIUS = 38.0f;
-		inline constexpr float SPEED = 26.0f;				// 1/60•b‚ ‚½‚è
+		inline constexpr float SPEED = 26.0f;				// 1/60ç§’ã‚ãŸã‚Š
 		inline constexpr float LIFE = 3.5f;
-		inline constexpr float TURN = 3.0f;				// 1•b‚ ‚½‚è
+		inline constexpr float TURN = 3.0f;				// 1ç§’ã‚ãŸã‚Š
 		inline constexpr float HOMING_TIME = 1.5f;
 	}
 
-	// ‘ŠEŸ•‰i0=•‰‚¯ 1=Ÿ‚¿j
+	// ç›¸æ®ºå‹è² ï¼ˆ0=è² ã‘ 1=å‹ã¡ï¼‰
 	namespace Clash
 	{
 		inline constexpr float START_RATE = 0.5f;
 		inline constexpr float PUSH_PER_PRESS = 0.065f;
 		inline constexpr float ENEMY_PUSH_PER_SEC = 0.20f;
 		inline constexpr float HEAT_BONUS_PER_SEC = 0.12f;
-		inline constexpr float MAX_TIME = 7.0f;			// ‰ß‚¬‚½‚ç•‰‚¯(•b)
-		inline constexpr int WIN_DAMAGE = 15;				// ’ÊíUŒ‚‚Ì”{—¦
+		inline constexpr float MAX_TIME = 7.0f;			// éããŸã‚‰è² ã‘(ç§’)
+		inline constexpr int WIN_DAMAGE = 15;				// é€šå¸¸æ”»æ’ƒã®å€ç‡
 		inline constexpr float WIN_STUN = 60.0f;
 		inline constexpr float WIN_KNOCK = 100.0f;
 		inline constexpr int LOSE_DAMAGE_RATE = 3;
 		inline constexpr float LOSE_KNOCK = 40.0f;
-		inline constexpr float POINT_MIN = 0.15f;		// ‚Ô‚Â‚©‚éŒõ‚ÌˆÊ’u(0=èŒ³ 1=“G)
+		inline constexpr float POINT_MIN = 0.15f;		// ã¶ã¤ã‹ã‚‹å…‰ã®ä½ç½®(0=æ‰‹å…ƒ 1=æ•µ)
 		inline constexpr float POINT_MAX = 0.85f;
 		inline constexpr float POINT_FOLLOW = 8.0f;
 	}
 
-	// ƒJƒƒ‰‚Ì—h‚ê(TIME = •b, POWER = ‹­‚³)
+	// ã‚«ãƒ¡ãƒ©ã®æºã‚Œ(TIME = ç§’, POWER = å¼·ã•)
 	namespace HitShake
 	{
 		inline constexpr float MELEE_TIME = 0.08f;
@@ -416,12 +444,12 @@ namespace PlayerConfig
 		inline constexpr float BREAK_TIME = 0.25f;
 		inline constexpr float BREAK_POWER = 9.0f;
 
-		// ó‚¯‚½ƒ_ƒ[ƒW‚ª‘å‚«‚¢‚Ù‚Ç‹­‚­E’·‚­
+		// å—ã‘ãŸãƒ€ãƒ¡ãƒ¼ã‚¸ãŒå¤§ãã„ã»ã©å¼·ããƒ»é•·ã
 		inline constexpr float TAKEN_TIME_MIN = 0.10f;
 		inline constexpr float TAKEN_TIME_MAX = 0.30f;
 		inline constexpr float TAKEN_POWER_MIN = 3.0f;
 		inline constexpr float TAKEN_POWER_MAX = 12.0f;
-		inline constexpr float TAKEN_FULL_RATE = 0.05f;	// Å‘åHP‚Ì‚±‚ÌŠ„‡‚ÅÅ‘å‚Ì—h‚ê
+		inline constexpr float TAKEN_FULL_RATE = 0.05f;	// æœ€å¤§HPã®ã“ã®å‰²åˆã§æœ€å¤§ã®æºã‚Œ
 		inline constexpr float BARRAGE_TAKEN_RATE = 0.5f;
 
 		inline constexpr float GUARD_TIME = 0.08f;

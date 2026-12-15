@@ -1,5 +1,6 @@
 #include <cmath>
 #include "EnemyKiBlast.h"
+#include "../../../Manager/EffekseerEffect.h"
 
 namespace
 {
@@ -10,6 +11,9 @@ namespace
 	constexpr float kTailOuterScale = 0.45f;
 	constexpr float kTailInnerScale = 0.2f;
 	constexpr float kTailLength = 7.0f;
+
+	// ビッグバンの弾のエフェクトの大きさ(1.0 = エフェクトを作った大きさ)
+	constexpr float kBigBangBallScale = 1.0f;
 }
 
 EnemyKiBlast::EnemyKiBlast(void)
@@ -23,6 +27,22 @@ EnemyKiBlast::EnemyKiBlast(void)
 	isDead_(true),
 	damage_(3)
 {
+}
+
+void EnemyKiBlast::Kill(void)
+{
+	isDead_ = true;
+	StopBigBangEffect();
+}
+
+void EnemyKiBlast::StopBigBangEffect(void)
+{
+	if (bigBangHandle_ != -1 && EffekseerEffect::GetInstance() != nullptr)
+	{
+		EffekseerEffect::GetInstance()->StopBigBangBall(bigBangHandle_);
+	}
+
+	bigBangHandle_ = -1;
 }
 
 void EnemyKiBlast::Init(const VECTOR& pos, const VECTOR& dir, float speed, float radius, float life)
@@ -77,6 +97,7 @@ void EnemyKiBlast::Update(float deltaTime)
 	// 時間だけ進める
 	if (isFrozen_)
 	{
+		StopBigBangEffect();	// 止めている間は、エフェクトも消す(動いて見えないように)
 		life_ += deltaTime;
 		return;
 	}
@@ -84,6 +105,7 @@ void EnemyKiBlast::Update(float deltaTime)
 	if (time_ >= life_)
 	{
 		isDead_ = true;
+		StopBigBangEffect();
 		return;
 	}
 
@@ -113,11 +135,29 @@ void EnemyKiBlast::Update(float deltaTime)
 
 	// 速さはフレーム時間に合わせて直す
 	pos_ = VAdd(pos_, VScale(dir_, speed_ * deltaTime * 60.0f));
+
+	// ビッグバンの弾: エフェクトを弾に追従させる(出せなければ、Draw が球で代用する)
+	if (isExplodeType_ && EffekseerEffect::GetInstance() != nullptr)
+	{
+		EffekseerEffect::GetInstance()->UpdateBigBangBall(
+			bigBangHandle_, pos_, dir_, kBigBangBallScale);
+	}
 }
 
 void EnemyKiBlast::Draw(void) const
 {
 	if (isDead_ || isFrozen_)
+	{
+		return;
+	}
+
+	if (isExplodeType_)
+	{
+		return;
+	}
+
+	// エフェクトが出ているときは、エフェクトに任せる
+	if (bigBangHandle_ != -1)
 	{
 		return;
 	}
