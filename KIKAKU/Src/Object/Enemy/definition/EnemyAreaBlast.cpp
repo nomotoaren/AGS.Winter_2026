@@ -1,6 +1,11 @@
 #include <cmath>
 #include "EnemyAreaBlast.h"
 
+namespace
+{
+	constexpr bool kDrawHugeSimple = false;
+}
+
 EnemyAreaBlast::EnemyAreaBlast(void)
 	:
 	pos_(VGet(0.0f, 0.0f, 0.0f)),
@@ -57,6 +62,11 @@ bool EnemyAreaBlast::ConsumeExplode(void)
 void EnemyAreaBlast::Draw(void) const
 {
 	if (state_ == State::DEAD)
+	{
+		return;
+	}
+
+	if (isHuge_ && !kDrawHugeSimple)
 	{
 		return;
 	}

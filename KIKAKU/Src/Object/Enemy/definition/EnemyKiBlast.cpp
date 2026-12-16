@@ -97,7 +97,7 @@ void EnemyKiBlast::Update(float deltaTime)
 	// 時間だけ進める
 	if (isFrozen_)
 	{
-		StopBigBangEffect();	// 止めている間は、エフェクトも消す(動いて見えないように)
+		StopBigBangEffect();
 		life_ += deltaTime;
 		return;
 	}
