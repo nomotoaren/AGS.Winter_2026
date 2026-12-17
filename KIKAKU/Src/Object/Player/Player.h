@@ -11,6 +11,7 @@
 #include "definition/PlayerHud.h"
 #include "definition/PlayerConfig.h"
 #include "Skill/PlayerKamehameha.h"
+#include "Skill/PlayerBigBang.h"
 #include "PlayerTransform.h"
 #include "Skill/PlayerBoostChase.h"
 #include "Skill/PlayerGuard.h"
@@ -115,6 +116,7 @@ public:
 		ATTACK08,
 		KI_BLAST,
 		KAMEHAME,
+		BIG_BANG,
 		CHARGE,
 		DAMAGE,
 		GUARD,
@@ -144,8 +146,10 @@ public:
 	void Update(void) override;
 	void Draw(void) override;
 
-	// HUD(2D)。3Dやエフェクトより手前に出すため、Draw とは別に呼ぶ
+	// HUD
 	void DrawHud(void);
+
+	void DrawOnTop(void);
 
 	// ヒートアップ発動の演出中か / 演出が始まってからの経過時間(演出中でなければ -1)
 	bool IsHeatActivating(void) const { return heatActivate_ > 0.0f; }
@@ -218,6 +222,9 @@ public:
 	// 連続エネルギー弾(弾も枠も PlayerBarrage が持つ)
 	PlayerBarrage& GetBarrage(void) { return barrage_; }
 	bool IsBarrageActive(void) const { return barrage_.IsActive(); }
+	// ビッグバンアタック
+	PlayerBigBang& GetBigBang(void) { return bigBang_; }
+	bool IsBigBangActive(void) const { return bigBang_.IsActive(); }
 	float GetBarrageAimYaw(void) const { return barrage_.GetAimYaw(); }
 	float GetBarrageAimPitch(void) const { return barrage_.GetAimPitch(); }
 
@@ -468,6 +475,7 @@ private:
 	bool IsBeforeGold(void) const;		// ヒートアップ発動の演出中で、まだ金色になる前か
 	void UpdateKiBlast(void);
 	void UpdateBarrage(void);
+	void UpdateBigBang(void);
 	void ShotKiBlast(float chargeRate = -1.0f);
 	void ChainKiBlast(void);				// 連打の2発目以降(腕を上げたまま撃つ)
 	void BeginKiHold(void);
@@ -536,6 +544,8 @@ private:
 
 	// 連続エネルギー弾
 	PlayerBarrage barrage_;
+
+	PlayerBigBang bigBang_;
 
 	// 残像
 	MATRIX afterImageMatrix_;

@@ -238,7 +238,7 @@ void MeleeEnemy::DrawTelegraph(void) const
 	}
 
 	// ”ÍˆÍ‘å‹Z‚Ì—­‚ß: “ª‚Ìã‚É‘å‚«‚È‹…‚ğì‚é
-	if (aiState_ == AI_STATE::BIG_CHARGE)
+	if (aiState_ == AI_STATE::BIG_CHARGE && kDrawSimpleBigTelegraph)
 	{
 		const float rate = Saturate(aiTimer_ / kBigChargeTime);
 
@@ -351,7 +351,7 @@ void MeleeEnemy::DrawTelegraph(void) const
 	}
 
 	// ‹C’e‚Ì˜AË‚Ì—­‚ß: ‹¹‚Ì‘O‚É¬‚³‚È‹…
-	if (aiState_ == AI_STATE::KI_BARRAGE && aiTimer_ < kBarrageChargeTime)
+	if (aiState_ == AI_STATE::KI_BARRAGE && barrageBigPhase_ && kDrawSimpleBigTelegraph) 
 	{
 		const float rate = Saturate(aiTimer_ / kBarrageChargeTime);
 		const VECTOR pos = VAdd(GetChestPos(), VScale(transform_.quaRot.GetForward(), 50.0f));

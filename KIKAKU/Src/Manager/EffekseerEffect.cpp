@@ -46,6 +46,8 @@ namespace
     // ビッグバン
     constexpr float BIG_BANG_BALL_AXIS_SIGN = 1.0f;		// 弾の向きが逆に出るときは -1.0f
     constexpr float BIG_BANG_EXPLOSION_SPEED = 1.0f;	// 爆発の再生速度
+    // 大きなエフェクトが出てから、プレイヤーを最前面に描き直す時間(1/60秒単位)
+    constexpr int BIG_EFFECT_FRAMES = 180;
 
     // 再生中のエフェクトに変身の色をかける
     void ApplyTransformColor(int playHandle)
@@ -207,6 +209,8 @@ void EffekseerEffect::Init(void)
     kiImpactId_ = LoadEffect("KiShot_Impact.efkefc");
     bigBangBallId_ = LoadEffect("BigBang_Ball.efkefc");
     bigBangExplosionId_ = LoadEffect("BigBang_Explosion.efkefc");
+    giganticBallId_ = LoadEffect("GiganticMeteor_Ball.efkefc");
+    giganticBlastId_ = LoadEffect("GiganticMeteor_Explosion.efkefc");
 }
 
 void EffekseerEffect::Update(void)
@@ -215,6 +219,11 @@ void EffekseerEffect::Update(void)
     if (AppFlow::IsEffectFrozen())
     {
         return;
+    }
+
+    if (bigEffectFrames_ > 0)
+    {
+        bigEffectFrames_--;
     }
 
     UpdateEffekseer3D();
@@ -272,6 +281,9 @@ void EffekseerEffect::PlayKiImpact(const VECTOR& pos, float scale) const
 
 void EffekseerEffect::UpdateBigBangBall(int& handle, const VECTOR& pos, const VECTOR& dir, float scale) const
 {
+ 
+    bigEffectFrames_ = BIG_EFFECT_FRAMES;
+
     if (bigBangBallId_ == -1)
     {
         handle = -1;
@@ -313,6 +325,8 @@ void EffekseerEffect::StopBigBangBall(int& handle) const
 
 void EffekseerEffect::PlayBigBangExplosion(const VECTOR& pos, float scale) const
 {
+    bigEffectFrames_ = BIG_EFFECT_FRAMES;
+
     // 1回流れて自然に消えるので、ハンドルは覚えない
     PlayOnce(bigBangExplosionId_, pos, 0.0f, scale, BIG_BANG_EXPLOSION_SPEED);
 }
@@ -543,4 +557,20 @@ void EffekseerEffect::UpdateBoostMove(const VECTOR& pos, float yaw, bool active,
         SetPosPlayingEffekseer3DEffect(boostMoveHandle_, pos.x, pos.y, pos.z);
         SetRotationPlayingEffekseer3DEffect(boostMoveHandle_, 0.0f, yaw, 0.0f);
     }
+}
+int EffekseerEffect::PlayGiganticBall(const VECTOR& pos, float scale) const
+{
+    return PlayOnce(giganticBallId_, pos, 0.0f, scale, 1.0f);
+}
+
+void EffekseerEffect::StopGiganticBall(int& handle) const
+{
+    StopHandle(handle);
+}
+
+void EffekseerEffect::PlayGiganticBlast(const VECTOR& pos, float scale) const
+{
+    bigEffectFrames_ = BIG_EFFECT_FRAMES;
+
+    PlayOnce(giganticBlastId_, pos, 0.0f, scale, 1.0f);
 }

@@ -237,6 +237,21 @@ bool Player::IsBeforeGold(void) const
 		GetHeatActivateElapsed() < cfg::HeatUp::ACTIVATE_BURST_END;
 }
 
+// エフェクトに隠れないように、本体だけをもう一度、一番手前に描く
+void Player::DrawOnTop(void)
+{
+
+	ClearDrawScreenZBuffer();
+	SetUseZBuffer3D(TRUE);
+	SetWriteZBuffer3D(TRUE);
+
+	const VECTOR oldLightDir = GetLightDirection();
+	SetLightDirection(GetCameraFrontVector());
+	SetUseLighting(TRUE);
+	MV1DrawModel(transform_.modelId);
+	SetLightDirection(oldLightDir);
+}
+
 void Player::DrawHud(void)
 {
 	hud_.Draw(*this);

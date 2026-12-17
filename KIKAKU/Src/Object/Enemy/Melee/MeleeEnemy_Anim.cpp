@@ -34,7 +34,11 @@ void MeleeEnemy::InitAnimation(void)
 	add(ANIM_TYPE::RUN, { "Running.mv1", "Walk.mv1" }, 20.0f);
 	add(ANIM_TYPE::FAST_RUN, { "Fast Run.mv1", "Running.mv1" }, 20.0f);
 	add(ANIM_TYPE::BOOST_CHASE, { "Flying.mv1", "Fast Run.mv1" }, 40.0f);
-
+	add(ANIM_TYPE::RUN_LEFT, { "FlyLeft.mv1" }, 40.0f);
+	add(ANIM_TYPE::RUN_RIGHT, { "FlyRight.mv1" }, 40.0f);
+	add(ANIM_TYPE::FLY_LEFT, { "LSRunning.mv1" }, 40.0f);
+	add(ANIM_TYPE::FLY_RIGHT, { "RSRunning.mv1" }, 40.0f);
+	
 	// 近接攻撃
 	add(ANIM_TYPE::ATTACK01, { "Attack01.mv1" }, kAttackAnimSpeed);
 	add(ANIM_TYPE::ATTACK02, { "Attack02.mv1" }, kAttackAnimSpeed);
@@ -50,11 +54,13 @@ void MeleeEnemy::InitAnimation(void)
 	add(ANIM_TYPE::CHARGE, { "pawer.mv1" }, 40.0f);
 	add(ANIM_TYPE::BARRAGE, { "Special2.mv1" }, 40.0f);
 	add(ANIM_TYPE::SPECIAL01, { "Special.mv1", "Special01.mv1" }, 40.0f);
+	add(ANIM_TYPE::BROLY_BLAST, { "BrolyBlast.mv1" }, 40.0f);
 
 	// ダメージ・ガード
 	add(ANIM_TYPE::DAMAGE, { "Damage.mv1", "Damege.mv1" }, 60.0f);
 	add(ANIM_TYPE::GUARD, { "Block.mv1" }, 60.0f);
 	add(ANIM_TYPE::GUARD_BREAK, { "GuardBreak.mv1" }, 20.0f);
+	add(ANIM_TYPE::BIG_BANG, { "BigBang.mv1" }, kBigBangAnimSpeed);
 
 	// ギャリック砲の出どころにする手のフレーム
 	leftHandFrame_ = MV1SearchFrame(transform_.modelId, "mixamorig:LeftHand");
@@ -74,6 +80,15 @@ void MeleeEnemy::PlayChargeAnim(void)
 		0.0f, kChargeAnimLoopEnd, false, true);
 	animationController_->SetEndLoop(
 		kChargeAnimLoopStart, kChargeAnimLoopEnd, kChargeAnimLoopSpeed);
+}
+
+void MeleeEnemy::PlayBigBangAnim(void)
+{
+	animationController_->ClearEndLoop();
+	animationController_->Play((int)ANIM_TYPE::BIG_BANG, true,
+		0.0f, kBigBangAnimLoopEnd, false, true);
+	animationController_->SetEndLoop(
+		kBigBangAnimLoopStart, kBigBangAnimLoopEnd, kBigBangAnimLoopSpeed);
 }
 
 bool MeleeEnemy::IsAttackHitTiming(void) const

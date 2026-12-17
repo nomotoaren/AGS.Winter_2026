@@ -3,8 +3,7 @@
 // プレイヤーの調整用の数値（PlayerConfig::機能名::定数名 で参照する）
 namespace PlayerConfig
 {
-	// 変身（変身アニメ Transform.mv1 を1回流し、途中でモデルを差し替える）
-	//   Transform.mv1: 腕を胸の前でクロスして気を溜める → 27F 両腕を広げ始めて光る → 32F 変身 → 構え → 90F 終わり
+	// 変身
 	namespace Transform
 	{
 		inline constexpr float ANIM_SPEED = 30.0f;			// Transform.mv1 は 30fps で作ってある
@@ -213,6 +212,38 @@ namespace PlayerConfig
 		inline constexpr float BEAM_RADIUS = 25.0f;			// 当たり判定
 		inline constexpr float KI_COST = 30.0f;
 		inline constexpr float ENEMY_CENTER_HEIGHT = 30.0f;	// attackTargetPos_(足元+40)からの高さ。当たり判定の中心(足元+70)に合わせる
+	}
+
+	// ビッグバンアタック(大きな気弾を1発。敵へ飛んでいって爆発)
+	namespace BigBang
+	{
+		inline constexpr float KI_COST = 40.0f;
+		inline constexpr int DAMAGE = 2000;				// 一発ぶん(爆発に巻き込んだ敵ごとに1回)
+		inline constexpr float STUN = 10.0f;
+		inline constexpr float KNOCK = 40.0f;
+
+		inline constexpr float CHARGE_TIME = 0.8f;		// 構えてから撃つまで
+		inline constexpr float END_DELAY = 0.8f;		// 撃ったあと、動けるようになるまで
+
+		inline constexpr float SPEED = 2200.0f;			// 弾の速さ
+		inline constexpr float LIFE = 3.0f;				// 当たらなくても、この時間で爆発する
+		inline constexpr float HOMING_TIME = 1.5f;		// 敵を追う時間
+		inline constexpr float TURN = 4.0f;				// 曲がる強さ
+		inline constexpr float RADIUS = 40.0f;			// 弾の当たり判定
+		inline constexpr float BLAST_RADIUS = 260.0f;	// 爆発の範囲
+
+		inline constexpr float HAND_HEIGHT = 100.0f;	// 撃つ位置
+		inline constexpr float FORWARD_OFFSET = 250.0f;	// 撃つ位置
+		inline constexpr float FORWARD_AIM_DIST = 1500.0f;	// 敵がいないとき、正面のこの先を狙う
+
+		inline constexpr float BALL_EFFECT_SCALE = 0.6f;		// 弾のエフェクトの大きさ
+		inline constexpr float EXPLOSION_EFFECT_SCALE = 1.0f;	// 爆発のエフェクトの大きさ
+
+		inline constexpr float ANIM_SPEED = 50.0f;
+		inline constexpr float ANIM_LOOP_START = 15.0f;
+		inline constexpr float ANIM_LOOP_END = 50.0f;
+		inline constexpr float ANIM_LOOP_SPEED = 5.0f;
+		inline constexpr float ANIM_FIRE_STEP = 41.0f;
 	}
 
 	// 連続エネルギー弾

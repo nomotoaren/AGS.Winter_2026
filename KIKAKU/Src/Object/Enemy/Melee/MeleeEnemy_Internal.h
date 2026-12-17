@@ -100,7 +100,10 @@ namespace MeleeEnemyInternal
 	inline constexpr float kChargeAnimLoopStart = 40.0f;
 	inline constexpr float kChargeAnimLoopEnd = 45.0f;
 	inline constexpr float kChargeAnimLoopSpeed = 5.0f;
-
+	inline constexpr float kBigBangAnimSpeed = 40.0f;
+	inline constexpr float kBigBangAnimLoopStart = 40.0f;
+	inline constexpr float kBigBangAnimLoopEnd = 50.0f;
+	inline constexpr float kBigBangAnimLoopSpeed = 5.0f;
 	// 気弾
 	constexpr float kKiChargeTime = 0.8f;			// 気を溜める時間(秒)。この間に避ける・近づける
 	constexpr float kKiSpeed = 10.0f;				// 気弾の速さ(1/60秒あたり)
@@ -262,6 +265,7 @@ namespace MeleeEnemyInternal
 	constexpr int   kBigBangCount = 3;				// 撃つ発数
 	constexpr int   kBigBangCountEnraged = 5;		// HPが半分以下のとき
 	constexpr float kBigBangEffectScale = 1.0f;		// 爆発エフェクトの大きさ(1.0 = エフェクトを作った大きさ)。爆発の範囲(420)に合わせて変える
+	constexpr bool kDrawSimpleBigTelegraph = false;
 	constexpr float kBarrageSpeedVar = 0.4f;		// 連射の弾の速さのばらつき(0.4 で ±40%)
 	constexpr float kBarrageHomingDelayRand = 0.5f;	// 曲がり始めるまでの時間のばらつき(秒)
 	constexpr int   kBarrageDamage = 6;

@@ -384,6 +384,76 @@ void GameScene::UpdateBarrageHit(void)
 	}
 }
 
+// ビッグバンアタック: 弾が敵に近づく / 時間切れで爆発。爆発の範囲の敵に、1回だけダメージ
+void GameScene::UpdateBigBangHit(void)
+{
+	PlayerBigBang& bigBang = player_->GetBigBang();
+
+	if (!bigBang.IsBallFlying())
+	{
+		return;
+	}
+
+	const VECTOR ballPos = bigBang.GetBallPos();
+
+	// 爆発させるか: 敵に当たった / 時間切れ
+	bool explode = bigBang.HasBallExpired();
+
+	if (!explode)
+	{
+		for (auto& enemy : enemies_)
+		{
+			if (!enemy || enemy->IsDead())
+			{
+				continue;
+			}
+
+			if (VSize(VSub(EnemyCenter(*enemy), ballPos)) <=
+				PlayerBigBang::BallRadius() + ENEMY_HIT_RADIUS)
+			{
+				explode = true;
+				break;
+			}
+		}
+	}
+
+	if (!explode)
+	{
+		return;
+	}
+
+	// 弾を消して、爆発のエフェクトを出す
+	bigBang.Explode();
+
+	// 爆発の範囲の敵に、1回ずつダメージ(複数回は当たらない)
+	for (auto& enemy : enemies_)
+	{
+		if (!enemy || enemy->IsDead())
+		{
+			continue;
+		}
+
+		const VECTOR center = EnemyCenter(*enemy);
+
+		if (VSize(VSub(center, ballPos)) > PlayerConfig::BigBang::BLAST_RADIUS + ENEMY_HIT_RADIUS)
+		{
+			continue;
+		}
+
+		DealDamage(*enemy, PlayerConfig::BigBang::DAMAGE, PlayerConfig::BigBang::STUN);
+
+		VECTOR knockDir = VSub(center, ballPos);
+		knockDir.y = 0.0f;
+		enemy->AddKnockBack(NormalizeOr(knockDir, player_->GetForward()), PlayerConfig::BigBang::KNOCK);
+
+		PlaySe(SoundID::SE_HIT_FINISH);
+	}
+
+	ApplyHitImpact(FINISH_BLAST_HIT_STOP, FINISH_BLAST_SHAKE_TIME, FINISH_BLAST_SHAKE_POWER);
+	mainCamera.StartShake(0.5f, 12.0f);
+}
+
+
 // フィニッシュ気弾
 void GameScene::UpdateFinishBlastHit(void)
 {

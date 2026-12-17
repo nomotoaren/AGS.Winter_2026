@@ -92,7 +92,7 @@ void Application::Run(void)
 
 		sceneManager.Draw();
 
-		EffekseerEffect::GetInstance()->Draw();
+		//EffekseerEffect::GetInstance()->Draw();
 
 		ScreenFlip();
 

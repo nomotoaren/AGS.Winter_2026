@@ -205,6 +205,7 @@ private:
 	void UpdateMeleeHit(void);
 	void UpdateKiBlastHit(void);
 	void UpdateBarrageHit(void);
+	void UpdateBigBangHit(void);
 	void UpdateFinishBlastHit(void);
 	void UpdateKamehameHit(float dt);
 

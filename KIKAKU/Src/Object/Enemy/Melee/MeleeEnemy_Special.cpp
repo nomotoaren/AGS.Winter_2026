@@ -211,6 +211,7 @@ void MeleeEnemy::SetBigBlastPos(const VECTOR& pos)
 void MeleeEnemy::CancelAttacksForHeatUp(void)
 {
 	blasts_.clear();
+	for (auto& b : areaBlasts_) { b.StopEffect(); }
 	areaBlasts_.clear();
 
 	EndBeam();
@@ -278,6 +279,8 @@ void MeleeEnemy::LaunchAreaBlasts(const VECTOR& playerPos)
 			kBigRadius,
 			kBigWarnTime + kBigStagger * (float)i,
 			kBigDamage);
+
+		blast.SetGigantic(true);
 
 		areaBlasts_.push_back(blast);
 	}
@@ -483,6 +486,7 @@ bool MeleeEnemy::UpdateKiBarrage(float deltaTime, const VECTOR& playerPos)
 			barrageBigPhase_ = true;
 			ShowSkillName(kNameBarrageBig);
 			barrageBigTimer_ = 0.0f;
+			PlayBigBangAnim();
 		}
 
 		barrageBigTimer_ += deltaTime;

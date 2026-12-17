@@ -170,6 +170,8 @@ void PlayerHud::DrawCommandPanel(const Player& player) const
 			ki >= Player::KAMEHAME_KI_COST, player.IsKamehame() },
 		{ "key_u", { "pad_b" }, 1, false, "連続気弾",
 			ki >= PlayerConfig::Barrage::KI_COST, player.IsBarrageActive() },
+		{ "key_i", { "pad_y" }, 1, false, "ビッグバン",
+			ki >= PlayerConfig::BigBang::KI_COST, player.IsBigBangActive() },
 	};
 
 	// フォームチェンジパレット(H / LT+RT を押している間)

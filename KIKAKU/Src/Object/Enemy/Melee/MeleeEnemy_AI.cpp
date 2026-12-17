@@ -376,7 +376,10 @@ void MeleeEnemy::UpdateAISideMove(const AIContext& ctx)
 
 	OrbitPlayer(ctx, 1.0f, strafeRadius_, strafeHeight_);
 
-	animationController_->Play((int)ANIM_TYPE::RUN);
+	// 横へ動く向きで、左右のアニメを切り替える(sideMoveDir_ が + なら右へ回る)
+	animationController_->Play((int)(sideMoveDir_ > 0.0f
+		? ANIM_TYPE::RUN_RIGHT
+		: ANIM_TYPE::RUN_LEFT));
 
 	// 旋回が終わったら、また次の行動を選ぶ
 	if (aiTimer_ >= kSideMoveTime)

@@ -1,8 +1,12 @@
 #include <cmath>
 #include "EnemyAreaBlast.h"
+#include "../../../Manager/EffekseerEffect.h"
 
 namespace
 {
+	// エフェクトの大きさ
+	constexpr float kGiganticBallScale = 1.0f;
+	constexpr float kGiganticBlastScale = 1.0f;
 	constexpr bool kDrawHugeSimple = false;
 }
 
@@ -43,13 +47,42 @@ void EnemyAreaBlast::Update(float deltaTime)
 		state_ = State::EXPLODE;
 		timer_ = 0.0f;
 		explodeFlag_ = true;
+
+		// 警告の球を止めて、爆発のエフェクトを1回だけ出す
+		if (isGigantic_ && EffekseerEffect::GetInstance() != nullptr)
+		{
+			StopEffect();
+			EffekseerEffect::GetInstance()->PlayGiganticBlast(pos_, kGiganticBlastScale);
+		}
+
 		return;
 	}
 
 	if (state_ == State::EXPLODE && timer_ >= GetExplodeTime())
 	{
 		state_ = State::DEAD;
+		StopEffect();	// 念のため
 	}
+}
+
+void EnemyAreaBlast::SetGigantic(bool gigantic)
+{
+	isGigantic_ = gigantic;
+
+	if (isGigantic_ && ballHandle_ == -1 && EffekseerEffect::GetInstance() != nullptr)
+	{
+		ballHandle_ = EffekseerEffect::GetInstance()->PlayGiganticBall(pos_, kGiganticBallScale);
+	}
+}
+
+void EnemyAreaBlast::StopEffect(void)
+{
+	if (ballHandle_ != -1 && EffekseerEffect::GetInstance() != nullptr)
+	{
+		EffekseerEffect::GetInstance()->StopGiganticBall(ballHandle_);
+	}
+
+	ballHandle_ = -1;
 }
 
 bool EnemyAreaBlast::ConsumeExplode(void)
@@ -62,6 +95,11 @@ bool EnemyAreaBlast::ConsumeExplode(void)
 void EnemyAreaBlast::Draw(void) const
 {
 	if (state_ == State::DEAD)
+	{
+		return;
+	}
+
+	if (isGigantic_)
 	{
 		return;
 	}

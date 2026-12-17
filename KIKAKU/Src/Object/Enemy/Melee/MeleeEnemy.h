@@ -31,6 +31,10 @@ public:
 		IDLE,
 		RUN,
 		FAST_RUN,
+		RUN_LEFT,
+		RUN_RIGHT,		
+		FLY_LEFT,
+		FLY_RIGHT,		
 		ATTACK01,
 		ATTACK02,
 		ATTACK03,
@@ -47,6 +51,8 @@ public:
 		CHARGE,			// 気を溜める
 		BARRAGE,		// 気弾の連射(Special2)
 		BOOST_CHASE,	// 高速接近・突進(Flying)
+		BIG_BANG,
+		BROLY_BLAST,
 	};
 
 	MeleeEnemy(Player& player);
@@ -185,6 +191,7 @@ private:
 	void StartGuard(void);
 	void StartDodge(void);
 	void PlayChargeAnim(void);	// 気を溜めるアニメを始める(終盤の区間をループ。MeleeEnemy_Anim.cpp)
+	void PlayBigBangAnim(void);
 
 	// 攻撃
 	void StartMeleeAttack(void);

@@ -567,10 +567,14 @@ void MeleeEnemy::SetAIState(AI_STATE state)
 	switch (state)
 	{
 	case AI_STATE::KI_CHARGE:
-	case AI_STATE::BIG_CHARGE:
 	case AI_STATE::SLAM_RISE:
 	case AI_STATE::RUSH_READY:
 		PlayChargeAnim();
+		break;
+
+	case AI_STATE::BIG_CHARGE:
+		animationController_->ClearEndLoop();
+		animationController_->Play((int)ANIM_TYPE::BROLY_BLAST, false);
 		break;
 
 	case AI_STATE::KI_BARRAGE:

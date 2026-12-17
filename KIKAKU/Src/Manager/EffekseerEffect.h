@@ -2,6 +2,7 @@
 #include <string>
 #include <DxLib.h>
 #include <EffekseerForDXLib.h>
+#include <functional>
 
 // エフェクト(Effekseer)をまとめて扱うクラス
 //   ・読み込みに失敗しても(ファイルが無い / 版が合わなくて落ちる)ゲームは止まらず、そのエフェクトだけ出ない
@@ -107,9 +108,19 @@ public:
     // ビッグバンの爆発(BigBang_Explosion)。1回流れて自然に消える
     void PlayBigBangExplosion(const VECTOR& pos, float scale) const;
 
+    // ギガンティックボム: 警告の球(着弾点に出し続ける)と、爆発
+    int PlayGiganticBall(const VECTOR& pos, float scale) const;
+    void StopGiganticBall(int& handle) const;
+    void PlayGiganticBlast(const VECTOR& pos, float scale) const;
+
     // 再生中のエフェクトをすべて止める(シーンを切り替えるときに使う)
     void StopAll(void);
 
+    // 大きなエフェクト(ビッグバン・ギガンティックボム)が出ている間 true(プレイヤーを最前面に描き直すのに使う)
+    bool IsBigEffectActive(void) const { return bigEffectFrames_ > 0; }
+
+    // エフェクトを描いた直後に呼ぶ処理(大きなエフェクトが出ている間だけ呼ばれる)
+    void SetAfterDraw(std::function<void(void)> func) { afterDraw_ = std::move(func); }
 private:
 
     // 読み込み: 失敗したら -1(ファイルが無い / 読み込み中に落ちた)
@@ -139,6 +150,8 @@ private:
     int kiImpactId_ = -1;				// 気弾が当たったとき(KiShot_Impact.efkefc)
     int bigBangBallId_ = -1;			// ビッグバンの弾(BigBang_Ball.efkefc)
     int bigBangExplosionId_ = -1;		// ビッグバンの爆発(BigBang_Explosion.efkefc)
+    int giganticBallId_ = -1;			// 警告の球(GiganticMeteor_Ball.efkefc)
+    int giganticBlastId_ = -1;			// 爆発(GiganticMeteor_Shot.efkefc)
 
     // 再生中のハンドル
     int chargeHandle_ = -1;
@@ -146,4 +159,8 @@ private:
     int bodySparkHandle_ = -1;
     int boostMoveHandle_ = -1;
     int smashHitId_ = -1;
+
+    mutable int bigEffectFrames_ = 0;
+
+    std::function<void(void)> afterDraw_;
 };

@@ -23,6 +23,26 @@
 namespace cfg = PlayerConfig;
 using namespace PlayerInternal;
 
+namespace
+{
+	bool IsBigBangPadTrg(void)
+	{
+		static bool prev = false;
+
+		XINPUT_STATE st{};
+		GetJoypadXInputState(DX_INPUT_PAD1, &st);
+
+		const bool now =
+			st.Buttons[XINPUT_BUTTON_LEFT_SHOULDER] != 0 &&
+			st.Buttons[XINPUT_BUTTON_Y] != 0;
+
+		const bool trg = now && !prev;
+		prev = now;
+
+		return trg;
+	}
+}
+
 PlayerAttack::Context Player::MakeAttackContext(void) const
 {
 	PlayerAttack::Context ctx{};
@@ -753,6 +773,79 @@ void Player::UpdateBarrage(void)
 
 	// 1発撃つたびに、腕を突き出し直す
 	barrage_.ConsumeFired();
+
+	// 撃ち終わった
+	if (finished)
+	{
+		isKiBlast_ = false;
+
+		if (!IsMoveKeyDown(ins))
+		{
+			animationController_->Play((int)ANIM_TYPE::IDLE);
+		}
+	}
+}
+
+void Player::UpdateBigBang(void)
+{
+	auto& ins = InputManager::GetInstance();
+
+	const bool padTrg = IsBigBangPadTrg();
+
+	// 構えを始める(TAB を押しながら I / パッドは LB + Y)
+	if (!bigBang_.IsActive() &&
+		!barrage_.IsActive() &&
+		!isKiBlast_ &&
+		!attack_.IsAttack() &&
+		!kamehame_.IsActive() &&
+		!isCharging_ &&
+		!isChargeEnding_ &&
+		!isJump_ &&
+		!attack_.IsChasing() &&
+		!boostChase_.IsActive() &&
+		!isDodge_ &&
+		((ins.IsNew(KEY_INPUT_TAB) && ins.IsTrgDown(KEY_INPUT_I)) || padTrg))
+	{
+		if (UseKi(cfg::BigBang::KI_COST))
+		{
+			bigBang_.Start();
+			isKiBlast_ = true;
+			movePow_ = AsoUtility::VECTOR_ZERO;
+
+			// 溜めのアニメ: 最初から途中まで流して、その終盤を撃つまで繰り返す
+			animationController_->ClearEndLoop();
+			animationController_->Play((int)ANIM_TYPE::BIG_BANG, true,
+				0.0f, cfg::BigBang::ANIM_LOOP_END, false, true);
+			animationController_->SetEndLoop(
+				cfg::BigBang::ANIM_LOOP_START,
+				cfg::BigBang::ANIM_LOOP_END,
+				cfg::BigBang::ANIM_LOOP_SPEED);
+		}
+	}
+
+	// 撃っていなくても、飛んでいる弾は動かし続ける
+	PlayerBigBang::Context ctx{};
+	ctx.deltaTime = scnMng_.GetDeltaTime();
+	ctx.playerPos = transform_.pos;
+	ctx.forward = GetForward();
+	ctx.hasTarget = isLockOn_ && hasAttackTarget_;
+	ctx.targetPos = attackTargetPos_;
+
+	// 構えている間は、狙う方向へ体を向ける
+	if (bigBang_.IsActive() && ctx.hasTarget)
+	{
+		FaceHorizontal(VSub(attackTargetPos_, transform_.pos));
+	}
+
+	const bool finished = bigBang_.Update(ctx);
+
+	// 撃った瞬間に、溜めのループをやめて、撃つ動きへ進める
+	if (bigBang_.ConsumeFired())
+	{
+		animationController_->ClearEndLoop();
+		animationController_->Play((int)ANIM_TYPE::BIG_BANG, false,
+			cfg::BigBang::ANIM_FIRE_STEP, -1.0f, false, true);
+	}
 
 	// 撃ち終わった
 	if (finished)

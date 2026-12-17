@@ -439,6 +439,9 @@ void Player::Damage(int damage)
 	isKiBlastShot_ = false;
 	kiBlastTimer_ = 0.0f;
 	barrage_.Cancel();
+	bigBang_.Cancel();
+
+	animationController_->ClearEndLoop();
 
 	movePow_ = AsoUtility::VECTOR_ZERO;
 

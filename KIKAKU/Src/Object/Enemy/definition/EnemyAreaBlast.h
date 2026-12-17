@@ -2,8 +2,6 @@
 #include <DxLib.h>
 
 // 敵の範囲攻撃(爆発する球)
-//   最初に「警告」として赤い球が出て、時間が来ると爆発する。プレイヤーはその間に範囲の外へ逃げる
-//   当たったかの判定とダメージは、出した敵(MeleeEnemy)が行う
 class EnemyAreaBlast
 {
 public:
@@ -16,6 +14,9 @@ public:
 
 	// 超巨大な爆発にする(ビッグバン用。爆発が長く残り、何層にも広がる)。Init のあとに呼ぶ
 	void SetHuge(bool huge) { isHuge_ = huge; }
+	// ギガンティックボム用にする
+	void SetGigantic(bool gigantic);
+	void StopEffect(void);	// 途中で消すとき
 	bool IsHuge(void) const { return isHuge_; }
 
 	void Update(float deltaTime);
@@ -52,4 +53,6 @@ private:
 	bool explodeFlag_;
 	int damage_;
 	bool isHuge_ = false;
+	bool isGigantic_ = false;
+	int ballHandle_ = -1;
 };

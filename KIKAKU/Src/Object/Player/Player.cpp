@@ -191,6 +191,7 @@ void Player::InitAnimation(const std::string& animDir, bool playIdle)
 	add(ANIM_TYPE::BARRAGE, "Special2.mv1", 40.0f);
 	add(ANIM_TYPE::CHARGE, "pawer.mv1", 40.0f);
 	add(ANIM_TYPE::TRANSFORM, "Transform.mv1", cfg::Transform::ANIM_SPEED);
+	add(ANIM_TYPE::BIG_BANG, "BigBang.mv1", cfg::BigBang::ANIM_SPEED);
 
 	// 回避(4方向)
 	add(ANIM_TYPE::DODGE_LEFT, "DodgeLeft.mv1", cfg::Step::DODGE_ANIM_SPEED);
@@ -626,9 +627,10 @@ void Player::UpdatePlay(void)
 	}
 
 	UpdateBarrage();
+	UpdateBigBang();
 
-	// 連続気弾中は、ほかの行動をすべて受け付けない
-	if (barrage_.IsActive())
+	// 連続気弾・ビッグバン中は、ほかの行動をすべて受け付けない
+	if (barrage_.IsActive() || bigBang_.IsActive())
 	{
 		movePow_ = AsoUtility::VECTOR_ZERO;
 		jumpPow_ = AsoUtility::VECTOR_ZERO;

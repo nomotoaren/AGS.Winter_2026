@@ -53,6 +53,7 @@ void InputManager::Init(void)
 	InputManager::GetInstance().Add(KEY_INPUT_Y);
 	InputManager::GetInstance().Add(KEY_INPUT_V);
 	InputManager::GetInstance().Add(KEY_INPUT_J);
+	InputManager::GetInstance().Add(KEY_INPUT_I);
 	InputManager::GetInstance().Add(KEY_INPUT_TAB);
 	InputManager::GetInstance().Add(KEY_INPUT_ESCAPE);	
 	InputManager::GetInstance().Add(KEY_INPUT_P);

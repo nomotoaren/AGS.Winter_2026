@@ -104,6 +104,14 @@ GameScene::~GameScene(void)
 
 void GameScene::Init(void)
 {
+	EffekseerEffect::GetInstance()->SetAfterDraw([this]()
+		{
+			if (player_)
+			{
+				player_->DrawOnTop();
+			}
+		});
+
 	LogMem("Init start");
 
 	AudioManager::GetInstance()->LoadSceneSound(LoadScene::GAME);
@@ -111,6 +119,13 @@ void GameScene::Init(void)
 	// HUD(自分・敵のHPバーなど)は、エフェクトや弾より手前に出す
 	SceneManager::GetInstance().SetOverlayDraw([this]()
 		{
+			if (player_ && EffekseerEffect::GetInstance() != nullptr &&
+				EffekseerEffect::GetInstance()->IsBigEffectActive())
+			{
+				player_->DrawOnTop();
+				DrawString(20, 250, "ONTOP", GetColor(255, 0, 0));   // ← 追加
+			}
+
 			for (auto& enemy : enemies_)
 			{
 				if (enemy && !enemy->IsDead())
@@ -407,6 +422,7 @@ void GameScene::UpdatePlay(float dt)
 	UpdateMeleeHit();
 	UpdateKiBlastHit();
 	UpdateBarrageHit();
+	UpdateBigBangHit();
 	UpdateFinishBlastHit();
 	UpdateKamehameHit(dt);
 }
