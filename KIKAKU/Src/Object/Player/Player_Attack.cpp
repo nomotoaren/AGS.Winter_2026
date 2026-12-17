@@ -414,6 +414,11 @@ void Player::UpdateKiCharge(void)
 		// 溜めモーションをループさせる
 		PlayChargeLoop();
 
+		if (AudioManager::GetInstance() != nullptr)
+		{
+			AudioManager::GetInstance()->LoopSE(SoundID::SE_CHARGE);
+		}
+
 		// 気溜めのエフェクト
 		EffekseerEffect::GetInstance()->PlayChargeEffect(
 			transform_.pos, form_ == FORM::SUPER);
@@ -483,6 +488,11 @@ void Player::StopCharge(void)
 	isCharging_ = false;
 	isChargeEnding_ = false;
 
+	if (AudioManager::GetInstance() != nullptr)
+	{
+		AudioManager::GetInstance()->StopSE();
+	}
+
 	animationController_->ClearEndLoop();
 
 	EffekseerEffect::GetInstance()->StopChargeEffect();
@@ -493,6 +503,11 @@ void Player::BeginChargeEnding(void)
 	isCharging_ = false;
 	isChargeEnding_ = true;
 	chargeEndTimer_ = 0.0f;
+
+	if (AudioManager::GetInstance() != nullptr)
+	{
+		AudioManager::GetInstance()->StopSE();
+	}
 
 	EffekseerEffect::GetInstance()->StopChargeEffect();
 

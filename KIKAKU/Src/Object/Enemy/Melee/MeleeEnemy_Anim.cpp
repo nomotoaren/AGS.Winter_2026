@@ -31,14 +31,14 @@ void MeleeEnemy::InitAnimation(void)
 
 	// ë“ã@ÅEà⁄ìÆ
 	add(ANIM_TYPE::IDLE, { "FlyIdle.mv1" }, 20.0f);
-	add(ANIM_TYPE::RUN, { "Running.mv1", "Walk.mv1" }, 20.0f);
+	add(ANIM_TYPE::RUN, { "FlyForward.mv1", "Walk.mv1" }, 20.0f);
 	add(ANIM_TYPE::FAST_RUN, { "Fast Run.mv1", "Running.mv1" }, 20.0f);
-	add(ANIM_TYPE::BOOST_CHASE, { "Flying.mv1", "Fast Run.mv1" }, 40.0f);
+	add(ANIM_TYPE::BOOST_CHASE, { "Male Action Pose.mv1", "Fast Run.mv1" }, 40.0f);
 	add(ANIM_TYPE::RUN_LEFT, { "FlyLeft.mv1" }, 40.0f);
-	add(ANIM_TYPE::RUN_RIGHT, { "FlyRight.mv1" }, 40.0f);
+	add(ANIM_TYPE::RUN_RIGHT, { "Male Action Pose.mv1" }, 40.0f);
 	add(ANIM_TYPE::FLY_LEFT, { "LSRunning.mv1" }, 40.0f);
 	add(ANIM_TYPE::FLY_RIGHT, { "RSRunning.mv1" }, 40.0f);
-	
+
 	// ãﬂê⁄çUåÇ
 	add(ANIM_TYPE::ATTACK01, { "Attack01.mv1" }, kAttackAnimSpeed);
 	add(ANIM_TYPE::ATTACK02, { "Attack02.mv1" }, kAttackAnimSpeed);

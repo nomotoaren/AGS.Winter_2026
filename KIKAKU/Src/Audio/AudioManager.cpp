@@ -113,7 +113,7 @@ void AudioManager::PlaySE(SoundID id)
 	const int handle = FindHandle(id);
 	if (handle == -1) return;
 
-	ChangeVolumeSoundMem(CalcVolume(seVolume_), handle);
+	ChangeVolumeSoundMem(CalcVolume(seVolume_, id), handle);
 	PlaySoundMem(handle, DX_PLAYTYPE_BACK, TRUE);
 }
 
@@ -158,9 +158,9 @@ int AudioManager::FindHandle(SoundID id) const
 	return (it != sounds_.end()) ? it->second.handle : -1;
 }
 
-int AudioManager::CalcVolume(int categoryVolume) const
+int AudioManager::CalcVolume(int categoryVolume, SoundID id) const
 {
-	return categoryVolume * masterVolume_ / kMaxVolume;
+	return categoryVolume * masterVolume_ / kMaxVolume * GetSoundGain(id) / kMaxVolume;
 }
 
 void AudioManager::ApplyVolume(SoundID id, int categoryVolume)
@@ -168,7 +168,7 @@ void AudioManager::ApplyVolume(SoundID id, int categoryVolume)
 	const int handle = FindHandle(id);
 	if (handle == -1) return;
 
-	ChangeVolumeSoundMem(CalcVolume(categoryVolume), handle);
+	ChangeVolumeSoundMem(CalcVolume(categoryVolume, id), handle);
 }
 
 void AudioManager::StartLoop(SoundID id, SoundID& current, int categoryVolume)
@@ -183,7 +183,7 @@ void AudioManager::StartLoop(SoundID id, SoundID& current, int categoryVolume)
 	StopLoop(current);
 
 	current = id;
-	ChangeVolumeSoundMem(CalcVolume(categoryVolume), handle);
+	ChangeVolumeSoundMem(CalcVolume(categoryVolume, id), handle);
 	PlaySoundMem(handle, DX_PLAYTYPE_LOOP, TRUE);
 }
 

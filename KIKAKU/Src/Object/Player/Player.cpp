@@ -175,7 +175,7 @@ void Player::InitAnimation(const std::string& animDir, bool playIdle)
 	add(ANIM_TYPE::LOCK_BACK_RUN, "Running Back.mv1", 20.0f);
 	add(ANIM_TYPE::BOOST_CHASE, "Flying.mv1", 40.0f);
 
-	// çUåÇ (ë¨Ç≥ÇÕ PlayerConfig ÇÃ Attack::ANIM_SPEED Ç≈ïœÇ¶ÇÈ)
+	// çUåÇ
 	add(ANIM_TYPE::ATTACK01, "Attack01.mv1", cfg::Attack::ANIM_SPEED);
 	add(ANIM_TYPE::ATTACK02, "Attack02.mv1", cfg::Attack::ANIM_SPEED);
 	add(ANIM_TYPE::ATTACK03, "Attack03.mv1", cfg::Attack::ANIM_SPEED);
@@ -289,6 +289,7 @@ void Player::UpdateTransform(void)
 				cfg::Transform::START_BLEND);
 
 			formChange_.Start(next == FORM::SUPER, transform_.pos);
+			PlaySe(SoundID::SE_TRANSFORM);
 		}
 	}
 

@@ -125,6 +125,12 @@ private:
 	MENU_ACTION confirmAction_;	// 「はい / いいえ」の確認中の内容(NONE なら通常のメニュー)
 	bool isMenuDecided_;		// 決定済みか(フェード中に何度も決定しない)
 
+	// 音量設定(ポーズ中)
+	bool isVolumeMenu_ = false;
+	int volumeCursor_ = 0;		// 0:全体 1:効果音 2:BGM
+	void UpdateVolumeMenu(void);
+	void DrawVolumeMenu(void);
+
 	// ヒットストップ
 	bool isHitStop_;
 	float hitStopTimer_;

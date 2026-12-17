@@ -5,6 +5,7 @@
 #include "../../Manager/PadInput.h"
 #include "../../Manager/SceneManager.h"
 #include "../../Manager/ResourceManager.h"
+#include "../../Audio/AudioManager.h"
 #include "Player.h"
 
 namespace PlayerInternal
@@ -55,5 +56,14 @@ namespace PlayerInternal
 			ins.IsNew(KEY_INPUT_S) ||
 			ins.IsNew(KEY_INPUT_D) ||
 			PadInput::IsStickTilted();
+	}
+
+	// Œø‰Ê‰¹‚ð–Â‚ç‚·(AudioManager ‚ª–³‚¢‚Æ‚«‚Í‰½‚à‚µ‚È‚¢)
+	inline void PlaySe(SoundID id)
+	{
+		if (AudioManager::GetInstance() != nullptr)
+		{
+			AudioManager::GetInstance()->PlaySE(id);
+		}
 	}
 }

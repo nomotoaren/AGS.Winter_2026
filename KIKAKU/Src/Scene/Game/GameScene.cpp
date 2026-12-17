@@ -195,6 +195,7 @@ void GameScene::ResetState(void)
 
 	confirmAction_ = MENU_ACTION::NONE;
 	isMenuDecided_ = false;
+	isVolumeMenu_ = false;
 
 	isHitStop_ = false;
 	hitStopTimer_ = 0.0f;

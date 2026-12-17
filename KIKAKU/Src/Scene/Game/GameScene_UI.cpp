@@ -15,6 +15,7 @@
 #include "../../Manager/PlayRecord.h"
 #include "../../Manager/GameProgress.h"
 #include "../../Manager/StageData.h"
+#include "../../Audio/AudioManager.h"
 #include "../../Common/MenuUI.h"
 #include "../../Object/Common/Capsule.h"
 #include "../../Object/Common/Collider.h"
@@ -274,6 +275,7 @@ void GameScene::StartPause(void)
 {
 	gameState_ = GAME_STATE::PAUSE;
 	isMenuDecided_ = false;
+	isVolumeMenu_ = false;
 
 	// Effekseerの再生も止める(SceneManager::Draw 側で IsEffectFrozen を見る)
 	AppFlow::SetEffectFreeze(true);
@@ -297,7 +299,7 @@ void GameScene::EndPause(void)
 void GameScene::OpenPauseMenu(int cursor)
 {
 	confirmAction_ = MENU_ACTION::NONE;
-	menu_->Open({ "再開", "リトライ", "ステージ選択へ", "タイトルへ戻る", "ゲーム終了" }, cursor);
+	menu_->Open({ "再開", "リトライ", "ステージ選択へ", "タイトルへ戻る", "ゲーム終了", "音量設定" }, cursor);
 }
 
 void GameScene::UpdatePause(void)
@@ -309,6 +311,13 @@ void GameScene::UpdatePause(void)
 
 	if (isMenuDecided_)
 	{
+		return;
+	}
+
+	// 音量設定中
+	if (isVolumeMenu_)
+	{
+		UpdateVolumeMenu();
 		return;
 	}
 
@@ -326,6 +335,14 @@ void GameScene::UpdatePause(void)
 			// 元のメニューへ戻る(さっき選んでいた項目にカーソルを置く)
 			OpenPauseMenu(static_cast<int>(confirmAction_));
 		}
+		return;
+	}
+
+	// 「音量設定」を選んだ
+	if (result == 5)
+	{
+		isVolumeMenu_ = true;
+		volumeCursor_ = 0;
 		return;
 	}
 
@@ -441,13 +458,20 @@ void GameScene::DrawMenuOverlay(void)
 	{
 		MenuUI::DrawDim(150, GetColor(0, 0, 20));
 
+		// 音量設定中は、メニューの代わりにスライダーを出す
+		if (isVolumeMenu_)
+		{
+			DrawVolumeMenu();
+			return;
+		}
+
 		// 確認中は見出しを出さず、質問だけにする
 		if (confirmAction_ == MENU_ACTION::NONE)
 		{
-			menu_->DrawHeading("PAUSE", 150, GetColor(255, 255, 255), 255);
+			menu_->DrawHeading("PAUSE", 100, GetColor(255, 255, 255), 255);
 		}
 
-		menu_->Draw(300);
+		menu_->Draw(200);
 	}
 	else if (gameState_ == GAME_STATE::GAME_OVER)
 	{
@@ -460,5 +484,117 @@ void GameScene::DrawMenuOverlay(void)
 		}
 
 		MenuUI::DrawDim(static_cast<int>(230.0f * dimRate), GetColor(25, 0, 0));
+	}
+}
+
+void GameScene::DrawVolumeMenu(void)
+{
+	AudioManager* audio = AudioManager::GetInstance();
+	if (audio == nullptr)
+	{
+		return;
+	}
+
+	const int cx = Application::SCREEN_SIZE_X / 2;
+	const char* names[3] = { "全体", "効果音", "BGM" };
+	const int values[3] = { audio->GetMasterVolume(), audio->GetSeVolume(), audio->GetBgmVolume() };
+
+	const char* title = "音量設定";
+	DrawString(cx - GetDrawStringWidth(title, -1) / 2, 150, title, GetColor(255, 255, 255));
+
+	constexpr int BAR_W = 300;
+	constexpr int BAR_H = 16;
+
+	for (int i = 0; i < 3; i++)
+	{
+		const int y = 230 + i * 60;
+		const bool selected = (i == volumeCursor_);
+		const int textColor = selected ? GetColor(255, 230, 80) : GetColor(255, 255, 255);
+
+		DrawString(cx - 230, y - 2, names[i], textColor);
+
+		DrawBox(cx - 100, y, cx - 100 + BAR_W, y + BAR_H, GetColor(60, 60, 80), TRUE);
+		DrawBox(cx - 100, y, cx - 100 + BAR_W * values[i] / 255, y + BAR_H,
+			selected ? GetColor(255, 160, 40) : GetColor(200, 200, 220), TRUE);
+		DrawBox(cx - 100, y, cx - 100 + BAR_W, y + BAR_H, textColor, FALSE);
+
+		char buf[16];
+		snprintf(buf, sizeof(buf), "%d%%", values[i] * 100 / 255);
+		DrawString(cx + 220, y - 2, buf, textColor);
+	}
+
+	const char* hint = "↑↓: 項目   ←→: 音量   Esc: もどる";
+	DrawString(cx - GetDrawStringWidth(hint, -1) / 2, 440, hint, GetColor(200, 200, 220));
+}
+
+// 音量設定の操作
+void GameScene::UpdateVolumeMenu(void)
+{
+	InputManager& ins = InputManager::GetInstance();
+	AudioManager* audio = AudioManager::GetInstance();
+
+	if (audio == nullptr)
+	{
+		isVolumeMenu_ = false;
+		return;
+	}
+
+	// 項目の選択(0:全体 1:効果音 2:BGM)
+	if (ins.IsTrgDown(KEY_INPUT_UP) || ins.IsTrgDown(KEY_INPUT_W))
+	{
+		volumeCursor_ = (volumeCursor_ + 2) % 3;
+	}
+	if (ins.IsTrgDown(KEY_INPUT_DOWN) || ins.IsTrgDown(KEY_INPUT_S))
+	{
+		volumeCursor_ = (volumeCursor_ + 1) % 3;
+	}
+
+	// 左右で音量を変える
+	int dir = 0;
+	if (ins.IsTrgDown(KEY_INPUT_LEFT) || ins.IsTrgDown(KEY_INPUT_A))
+	{
+		dir = -1;
+	}
+	if (ins.IsTrgDown(KEY_INPUT_RIGHT) || ins.IsTrgDown(KEY_INPUT_D))
+	{
+		dir = 1;
+	}
+
+	if (dir != 0)
+	{
+		constexpr int STEP = 15;
+
+		int v = 0;
+		if (volumeCursor_ == 0) { v = audio->GetMasterVolume(); }
+		else if (volumeCursor_ == 1) { v = audio->GetSeVolume(); }
+		else { v = audio->GetBgmVolume(); }
+
+		v += dir * STEP;
+		if (v < 0) { v = 0; }
+		if (v > 255) { v = 255; }
+
+		if (volumeCursor_ == 0) { audio->SetMasterVolume(v); }
+		else if (volumeCursor_ == 1) { audio->SetSeVolume(v); }
+		else { audio->SetBgmVolume(v); }
+
+		// 全体と効果音は、音を鳴らして確かめられるようにする
+		if (volumeCursor_ < 2)
+		{
+			audio->PlaySE(SoundID::SE_HIT_LIGHT);
+		}
+	}
+
+	// もどる
+	const bool back =
+		ins.IsTrgDown(KEY_INPUT_ESCAPE) ||
+		ins.IsTrgDown(KEY_INPUT_P) ||
+		ins.IsTrgDown(KEY_INPUT_RETURN) ||
+		PadInput::IsTrg(PadInput::BTN::OPTIONS) ||
+		PadInput::IsTrg(PadInput::BTN::CROSS);
+
+	if (back)
+	{
+		isVolumeMenu_ = false;
+		OpenPauseMenu(5);
 	}
 }

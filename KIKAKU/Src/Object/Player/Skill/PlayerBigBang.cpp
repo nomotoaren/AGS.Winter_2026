@@ -1,6 +1,7 @@
 #include <cmath>
 #include "../definition/PlayerConfig.h"
 #include "../../../Manager/EffekseerEffect.h"
+#include "../../../Audio/AudioManager.h"
 #include "PlayerBigBang.h"
 
 namespace cfg = PlayerConfig;
@@ -171,6 +172,11 @@ void PlayerBigBang::Explode(void)
 	{
 		EffekseerEffect::GetInstance()->PlayBigBangExplosion(
 			ballPos_, cfg::BigBang::EXPLOSION_EFFECT_SCALE);
+
+		if (AudioManager::GetInstance() != nullptr)
+		{
+			AudioManager::GetInstance()->PlaySE(SoundID::SE_EXPLOSION);
+		}
 	}
 
 	ballAlive_ = false;

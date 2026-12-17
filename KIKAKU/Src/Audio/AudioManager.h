@@ -35,6 +35,7 @@ public:
 	int GetSeVolume(void) const { return seVolume_; }
 	int GetMasterVolume(void) const { return masterVolume_; }
 
+
 private:
 	AudioManager(void);
 	~AudioManager(void);
@@ -53,7 +54,7 @@ private:
 	};
 
 	int  FindHandle(SoundID id) const;						// 未読み込みなら -1
-	int  CalcVolume(int categoryVolume) const;				// マスター音量を掛けた実音量
+	int  CalcVolume(int categoryVolume, SoundID id) const;
 	void ApplyVolume(SoundID id, int categoryVolume);		// 再生中サウンドへ音量反映
 	void StartLoop(SoundID id, SoundID& current, int categoryVolume);
 	void StopLoop(SoundID& current);

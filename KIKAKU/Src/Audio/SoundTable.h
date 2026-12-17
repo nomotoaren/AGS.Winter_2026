@@ -1,11 +1,11 @@
-#pragma once
+﻿#pragma once
 #include <string>
 #include <unordered_map>
 
-// �T�E���hID
+// サウンドID
 enum class SoundID
 {
-	NONE = -1,	// ���Đ��E�����l
+	NONE = -1,	// 未再生・無効値
 
 	BGM_TITLE,
 	BGM_GAME,
@@ -22,6 +22,11 @@ enum class SoundID
 	SE_KI_HIT,
 	SE_BEAM_TICK,
 
+	SE_TELEPORT,	// 回避・瞬間移動
+	SE_CHARGE,		// 気を溜める(ループ)
+	SE_TRANSFORM,	// 変身
+	SE_EXPLOSION,	// ビッグバンの爆発
+
 	SE_WALK,
 	SE_HAVE_IRON,
 	SE_HAVE_WOOD,
@@ -35,19 +40,22 @@ enum class SoundID
 	SE_GAME_OVER,
 };
 
-// �ǂݍ��ރV�[��
+// 読み込むシーン
 enum class LoadScene
 {
-	SYSTEM,			// �V�X�e��
-	TITLE,			// �^�C�g��
-	GAME,			// �Q�[��
-	GAME_CLEAR,		// �Q�[���N���A
-	GAME_OVER,		// �Q�[���I�[�o�[
-	GAME_TUTORIAL,	// �`���[�g���A��
+	SYSTEM,			// システム
+	TITLE,			// タイトル
+	GAME,			// ゲーム
+	GAME_CLEAR,		// ゲームクリア
+	GAME_OVER,		// ゲームオーバー
+	GAME_TUTORIAL,	// チュートリアル
 };
 
-// �T�E���hID �� �t�@�C���p�X
+// サウンドID → ファイルパス
 using SoundPathTable = std::unordered_map<SoundID, std::string>;
 
-// �w��V�[���̃T�E���h�e�[�u�����擾�i���݂��Ȃ���� nullptr�j
+// 指定シーンのサウンドテーブルを取得（存在しなければ nullptr）
 const SoundPathTable* GetSoundTable(LoadScene scene);
+
+// 音ごとの基本音量(0〜255)。表にない音は 255
+int GetSoundGain(SoundID id);

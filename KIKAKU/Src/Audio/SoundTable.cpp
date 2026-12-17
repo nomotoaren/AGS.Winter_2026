@@ -1,8 +1,8 @@
-#include "SoundTable.h"
+ï»¿#include "SoundTable.h"
 
 namespace
 {
-	// ƒVƒXƒeƒ€—p
+	// ã‚·ã‚¹ãƒ†ãƒ ç”¨
 	const SoundPathTable kSystemTable =
 	{
 		{ SoundID::SE_MENU_DECISION, "Data/Sound/SE/Menu_Decision_SE.mp3" },
@@ -10,12 +10,12 @@ namespace
 		{ SoundID::SE_MENU_OPEN,     "Data/Sound/SE/Menu_Open_SE.mp3" },
 	};
 
-	// ƒ^ƒCƒgƒ‹‰æ–Ê—p
+	// ã‚¿ã‚¤ãƒˆãƒ«ç”»é¢ç”¨
 	const SoundPathTable kTitleTable =
 	{
 	};
 
-	// ƒQ[ƒ€‰æ–Ê—p
+	// ã‚²ãƒ¼ãƒ ç”»é¢ç”¨
 	const SoundPathTable kGameTable =
 	{
 		{ SoundID::BGM_GAME,         "Data/Sound/BGM/GameScene_BGM.mp3" },
@@ -26,21 +26,42 @@ namespace
 		{ SoundID::SE_BROKE,         "Data/Sound/SE/Broke_SE.mp3" },
 		{ SoundID::SE_WARNING,       "Data/Sound/SE/Warning_SE.mp3" },
 		{ SoundID::SE_SUCCESS,       "Data/Sound/SE/Success_SE.mp3" },
-		{ SoundID::SE_HIT_LIGHT,     "Data/Sound/SE/punch_light.mp3" },
-		{ SoundID::SE_HIT_MEDIUM,	 "Data/Sound/SE/punch_mid.mp3" },
-		{ SoundID::SE_HIT_FINISH,	 "Data/Sound/SE/punch_heavy.mp3" },
-		{ SoundID::SE_GUARD,         "Data/Sound/SE/Guard_SE.mp3" },
+		{ SoundID::SE_HIT_LIGHT,     "Data/Sound/SE/punch_weak.mp3" },
+		{ SoundID::SE_HIT_MEDIUM,	 "Data/Sound/SE/punch_weak.mp3" },
+		{ SoundID::SE_HIT_FINISH,	 "Data/Sound/SE/punch_strong.mp3" },		{ SoundID::SE_GUARD,         "Data/Sound/SE/Guard_SE.mp3" },
 		{ SoundID::SE_KI_HIT,        "Data/Sound/SE/Ki_Hit_SE.mp3" },
 		{ SoundID::SE_BEAM_TICK,     "Data/Sound/SE/Beam_Tick_SE.mp3" },
+		{ SoundID::SE_TELEPORT,      "Data/Sound/SE/teleport.mp3" },
+		{ SoundID::SE_CHARGE,        "Data/Sound/SE/charge.mp3" },
+		{ SoundID::SE_TRANSFORM,     "Data/Sound/SE/transform.mp3" },
+		{ SoundID::SE_EXPLOSION,     "Data/Sound/SE/explosion.mp3" },
 	};
 
-	// ƒQ[ƒ€ƒNƒŠƒA—p
+	// éŸ³ã”ã¨ã®åŸºæœ¬éŸ³é‡(0ã€œ255)ã€‚è¿«åŠ›ã®æŠ€ã¯å¤§ãã‚ã€UIãƒ»å¼±ã„éŸ³ã¯å°ã•ã‚
+	const std::unordered_map<SoundID, int> kGainTable =
+	{
+		{ SoundID::SE_MENU_DECISION, 180 },
+		{ SoundID::SE_MENU_CHOICE,   180 },
+		{ SoundID::SE_MENU_OPEN,     180 },
+		{ SoundID::SE_HIT_LIGHT,     200 },
+		{ SoundID::SE_HIT_MEDIUM,    220 },
+		{ SoundID::SE_HIT_FINISH,    255 },
+		{ SoundID::SE_GUARD,         200 },
+		{ SoundID::SE_KI_HIT,        200 },
+		{ SoundID::SE_BEAM_TICK,     140 },
+		{ SoundID::SE_TELEPORT,      200 },
+		{ SoundID::SE_CHARGE,        180 },
+		{ SoundID::SE_TRANSFORM,     255 },
+		{ SoundID::SE_EXPLOSION,     255 },
+	};
+
+	// ã‚²ãƒ¼ãƒ ã‚¯ãƒªã‚¢ç”¨
 	const SoundPathTable kGameClearTable =
 	{
 		{ SoundID::SE_GAME_CLEAR, "Data/Sound/SE/Game_Clear_SE.mp3" },
 	};
 
-	// ƒQ[ƒ€ƒI[ƒo[—p
+	// ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼ç”¨
 	const SoundPathTable kGameOverTable =
 	{
 		{ SoundID::SE_GAME_OVER, "Data/Sound/SE/GameOver_SE.mp3" },
@@ -59,4 +80,10 @@ const SoundPathTable* GetSoundTable(LoadScene scene)
 	case LoadScene::GAME_OVER:     return &kGameOverTable;
 	}
 	return nullptr;
+}
+
+int GetSoundGain(SoundID id)
+{
+	auto it = kGainTable.find(id);
+	return (it != kGainTable.end()) ? it->second : 255;
 }

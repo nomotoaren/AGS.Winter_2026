@@ -658,6 +658,7 @@ void Player::StartStep(void)
 	else { dodgeDir_ = VScale(forward, -1.0f); }
 
 	isDodge_ = true;
+	PlaySe(SoundID::SE_TELEPORT);
 	dodgeTimer_ = 0.0f;
 	stepAfterImageTimer_ = 0.0f;
 
@@ -723,6 +724,7 @@ void Player::DashStepTo(const VECTOR& pos, const VECTOR& targetPos)
 
 void Player::VanishTo(const VECTOR& pos, const VECTOR& targetPos)
 {
+	PlaySe(SoundID::SE_TELEPORT);
 	// c‘œ‚ğc‚µ‚ÄuŠÔˆÚ“®
 	AddBoostAfterImage();
 	MoveAndFace(pos, targetPos);
