@@ -37,22 +37,22 @@ namespace
 		{ SoundID::SE_EXPLOSION,     "Data/Sound/SE/explosion.mp3" },
 	};
 
-	// 音ごとの基本音量(0〜255)。迫力の技は大きめ、UI・弱い音は小さめ
+	// 音ごとの基本音量。迫力の技は大きめ、UI・弱い音は小さめ
 	const std::unordered_map<SoundID, int> kGainTable =
 	{
-		{ SoundID::SE_MENU_DECISION, 180 },
-		{ SoundID::SE_MENU_CHOICE,   180 },
-		{ SoundID::SE_MENU_OPEN,     180 },
-		{ SoundID::SE_HIT_LIGHT,     200 },
-		{ SoundID::SE_HIT_MEDIUM,    220 },
-		{ SoundID::SE_HIT_FINISH,    255 },
-		{ SoundID::SE_GUARD,         200 },
-		{ SoundID::SE_KI_HIT,        200 },
-		{ SoundID::SE_BEAM_TICK,     140 },
-		{ SoundID::SE_TELEPORT,      200 },
-		{ SoundID::SE_CHARGE,        180 },
-		{ SoundID::SE_TRANSFORM,     255 },
-		{ SoundID::SE_EXPLOSION,     255 },
+		{ SoundID::SE_MENU_DECISION, 100 },
+		{ SoundID::SE_MENU_CHOICE,   100 },
+		{ SoundID::SE_MENU_OPEN,     100 },
+		{ SoundID::SE_HIT_LIGHT,     150 },
+		{ SoundID::SE_HIT_MEDIUM,    150 },
+		{ SoundID::SE_HIT_FINISH,    150 },
+		{ SoundID::SE_GUARD,         100 },
+		{ SoundID::SE_KI_HIT,        100 },
+		{ SoundID::SE_BEAM_TICK,     100 },
+		{ SoundID::SE_TELEPORT,      100 },
+		{ SoundID::SE_CHARGE,        100 },
+		{ SoundID::SE_TRANSFORM,     100 },
+		{ SoundID::SE_EXPLOSION,     100 },
 	};
 
 	// ゲームクリア用
